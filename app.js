@@ -165,6 +165,74 @@ const lessons = [
       { prompt: "A customer says “ഒരു വെള്ളം വേണം”. What do they want?", choices: ["One water", "One tea", "A greeting"], answer: "One water" },
     ],
   },
+  {
+    id: "small-talk-call",
+    level: 7,
+    title: "Small-talk video call",
+    description: "Practice chatting about weekend plans and dinner.",
+    icon: "📹",
+    callSimulation: true,
+    cards: [],
+    questions: [
+      {
+        prompt: "Reply aloud in Malayalam: “I'm well, thank you.”",
+        answer: "സുഖമാണ്, നന്ദി",
+        roman: "sukhamaanu nandi",
+        spoken: true,
+        partnerLine: "നമസ്കാരം! സുഖമാണോ?",
+        partnerRoman: "namaskaaram! sukhamaano?",
+        partnerMeaning: "Hello! How are you?",
+      },
+      {
+        prompt: "How will you say “I'm going to watch a movie”?",
+        choices: ["ഞാൻ സിനിമ കാണാൻ പോകുന്നു.", "എനിക്ക് ചായ വേണം.", "നമസ്കാരം, നന്ദി."],
+        choiceRoman: ["njaan cinema kaanaan pokunnu", "enikku chaaya venam", "namaskaaram, nandi"],
+        answer: "ഞാൻ സിനിമ കാണാൻ പോകുന്നു.",
+        script: true,
+        partnerLine: "ഈ വാരാന്ത്യത്തിൽ എന്താണ് ചെയ്യുന്നത്?",
+        partnerRoman: "ee vaaranthyatthil enthaanu cheyyunnathu?",
+        partnerMeaning: "What are you doing this weekend?",
+      },
+      {
+        prompt: "Choose the reply: “Yes, I like movies.”",
+        choices: ["അതെ, എനിക്ക് സിനിമകൾ ഇഷ്ടമാണ്.", "ഇല്ല, വെള്ളം വേണം.", "സുഖമാണ്, നന്ദി."],
+        choiceRoman: ["athe, enikku cinemakal ishtamaanu", "illa, vellam venam", "sukhamaanu, nandi"],
+        answer: "അതെ, എനിക്ക് സിനിമകൾ ഇഷ്ടമാണ്.",
+        script: true,
+        partnerLine: "നല്ലത്! നിനക്ക് സിനിമകൾ ഇഷ്ടമാണോ?",
+        partnerRoman: "nallathu! ninakku cinemakal ishtamaano?",
+        partnerMeaning: "Nice! Do you like movies?",
+      },
+      {
+        prompt: "Answer aloud in Malayalam: “Let's make dosa.”",
+        answer: "നമുക്ക് ദോശ ഉണ്ടാക്കാം.",
+        roman: "namukku dosha undaakkaam",
+        spoken: true,
+        partnerLine: "ഇന്ന് രാത്രി എന്ത് പാചകം ചെയ്യാം?",
+        partnerRoman: "innu raathri enthu paachakam cheyyaam?",
+        partnerMeaning: "What shall we cook tonight?",
+      },
+      {
+        prompt: "Choose a friendly answer: “Yes, I want one tea.”",
+        choices: ["അതെ, ഒരു ചായ വേണം.", "ഇല്ല, ഒരു വെള്ളം വേണം.", "നമസ്കാരം, നന്ദി."],
+        choiceRoman: ["athe, oru chaaya venam", "illa, oru vellam venam", "namaskaaram, nandi"],
+        answer: "അതെ, ഒരു ചായ വേണം.",
+        script: true,
+        partnerLine: "നിനക്ക് ചായ വേണോ?",
+        partnerRoman: "ninakku chaaya veno?",
+        partnerMeaning: "Would you like tea?",
+      },
+      {
+        prompt: "Say goodbye aloud in Malayalam.",
+        answer: "പിന്നെ കാണാം",
+        roman: "pinne kaanaam",
+        spoken: true,
+        partnerLine: "ശരി, പിന്നെ കാണാം!",
+        partnerRoman: "shari, pinne kaanaam!",
+        partnerMeaning: "Okay, see you later!",
+      },
+    ],
+  },
 ];
 
 const malayalamVowels = [
@@ -306,7 +374,9 @@ function renderHome() {
               <span class="lesson-icon" aria-hidden="true">${lesson.icon}</span>
               <div>
                 <h3 class="lesson-title">${escapeHtml(lesson.title)}</h3>
-                <p class="lesson-meta">Level ${lesson.level} · ${lesson.cards.length} words · about 3 min</p>
+                <p class="lesson-meta">${lesson.callSimulation
+                  ? `Level ${lesson.level} · ${lesson.questions.length} call turns · about 5 min`
+                  : `Level ${lesson.level} · ${lesson.cards.length} words · about 3 min`}</p>
               </div>
               ${locked
                 ? '<span class="lesson-state locked">🔒 Locked</span>'
@@ -336,7 +406,8 @@ function startLesson(lessonId) {
   cardIndex = 0;
   questionIndex = 0;
   correctAnswers = 0;
-  renderCard();
+  if (activeLesson.callSimulation) renderQuestion();
+  else renderCard();
 }
 
 function lessonProgressMarkup(step, total) {
@@ -739,6 +810,35 @@ function renderQuestion() {
   answerLocked = false;
   const question = activeLesson.questions[questionIndex];
   const step = activeLesson.cards.length + questionIndex + 1;
+  const callMarkup = activeLesson.callSimulation
+    ? `
+      <section class="call-simulation" aria-label="Scripted video call">
+        <div class="call-header">
+          <span class="call-status"><span aria-hidden="true"></span> SIMULATED CALL</span>
+          <span class="call-turn">Turn ${questionIndex + 1} of ${activeLesson.questions.length}</span>
+        </div>
+        <div class="call-stage">
+          <div class="call-avatar" aria-hidden="true">👩</div>
+          <p class="call-person">Maya</p>
+          <p class="call-person-role">Malayalam practice partner</p>
+          <div class="call-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+        <div class="call-transcript">
+          <p class="call-line-malayalam" lang="ml">${escapeHtml(question.partnerLine)}</p>
+          <p class="call-line-roman">${escapeHtml(question.partnerRoman)}</p>
+          <p class="call-line-meaning">${escapeHtml(question.partnerMeaning)}</p>
+          <div class="call-actions">
+            <button class="button secondary" id="hear-partner-line" type="button">🔊 Hear the line</button>
+            <button class="call-end-button" id="end-call" type="button">End call</button>
+          </div>
+          <p class="call-feedback" id="call-feedback" aria-live="polite"></p>
+        </div>
+        <p class="call-disclaimer">Scripted role-play with an illustrated avatar; no live person or video stream.</p>
+      </section>`
+    : "";
+  const practicePrompt = activeLesson.callSimulation
+    ? question.spoken ? "Your turn · say it aloud" : "Your turn · choose a reply"
+    : question.spoken ? "Speak your answer" : "Choose the best answer";
   const answerMarkup = question.spoken
     ? `
       <div class="oral-controls">
@@ -749,20 +849,33 @@ function renderQuestion() {
     : `
       <div class="quiz-answers" role="group" aria-label="Answer choices">
         ${question.choices.map((choice, index) => `
-          <button class="answer${question.script ? " malayalam" : ""}" data-choice="${index}" ${question.script ? 'lang="ml"' : ""}>${escapeHtml(choice)}</button>
+          <button class="answer${question.script ? " malayalam" : ""}" data-choice="${index}" ${question.script ? 'lang="ml"' : ""}>${escapeHtml(choice)}${question.choiceRoman?.[index] ? `<span class="answer-roman" lang="en">${escapeHtml(question.choiceRoman[index])}</span>` : ""}</button>
         `).join("")}
       </div>`;
   app.innerHTML = `
     <section class="lesson-screen">
       ${lessonProgressMarkup(step, activeLesson.cards.length + activeLesson.questions.length)}
       <p class="eyebrow">${escapeHtml(activeLesson.title)} · Quick practice</p>
-      <p class="quiz-prompt">${question.spoken ? "Speak your answer" : "Choose the best answer"}</p>
+      ${callMarkup}
+      <p class="quiz-prompt">${practicePrompt}</p>
       <h1 class="quiz-question">${escapeHtml(question.prompt)}</h1>
       ${answerMarkup}
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <div class="quiz-footer"><button class="button" id="continue" disabled>${questionIndex === activeLesson.questions.length - 1 ? "Finish lesson" : "Continue"}</button></div>
     </section>`;
   wireExit();
+
+  if (activeLesson.callSimulation) {
+    const callFeedback = document.querySelector("#call-feedback");
+    const setCallFeedback = (message, state = "") => {
+      callFeedback.textContent = message;
+      callFeedback.className = `call-feedback${state ? ` ${state}` : ""}`;
+    };
+    document.querySelector("#hear-partner-line").addEventListener("click", () => {
+      speakMalayalam(question.partnerLine, setCallFeedback);
+    });
+    document.querySelector("#end-call").addEventListener("click", renderHome);
+  }
 
   if (question.spoken) {
     const microphoneButton = document.querySelector("#speak-answer");
@@ -811,7 +924,9 @@ function renderQuestion() {
         if (isCorrect) correctAnswers += 1;
         buttons.forEach((option) => {
           option.disabled = true;
-          if (option.textContent === question.answer) option.classList.add("correct");
+          if (Number(option.dataset.choice) === question.choices.indexOf(question.answer)) {
+            option.classList.add("correct");
+          }
         });
         if (!isCorrect) button.classList.add("incorrect");
         const feedback = document.querySelector("#feedback");
