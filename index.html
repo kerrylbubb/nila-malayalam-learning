@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#fffaf1">
+    <meta name="description" content="Build a daily Malayalam learning habit with short lessons and friendly quizzes.">
+    <title>Nila - Learn Malayalam</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Nila home">
+          <span class="brand-mark" aria-hidden="true">ന</span>
+          <span>Nila</span>
+        </a>
+        <div class="top-stats" aria-label="Your learning stats">
+          <span class="stat-pill"><span aria-hidden="true">🔥</span> <span id="streak-count">0</span></span>
+          <span class="stat-pill"><span aria-hidden="true">✨</span> <span id="xp-count">0 XP</span></span>
+        </div>
+      </header>
+
+      <main id="app" class="main-content" aria-live="polite"></main>
+
+      <footer class="footer-note">Made for curious learners <span aria-hidden="true">·</span> Malayalam for real life</footer>
+    </div>
+    <script src="audio-manifest.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>

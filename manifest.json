@@ -1,0 +1,17 @@
+{
+  "name": "Nila - Learn Malayalam",
+  "short_name": "Nila",
+  "description": "Build a daily Malayalam learning habit with short lessons and friendly quizzes.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffaf1",
+  "theme_color": "#fffaf1",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

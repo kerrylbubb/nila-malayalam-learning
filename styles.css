@@ -1,0 +1,388 @@
+:root {
+  color-scheme: light;
+  --ink: #20302b;
+  --muted: #78827c;
+  --green: #18795b;
+  --green-dark: #116348;
+  --green-light: #e6f4ec;
+  --cream: #fffaf1;
+  --line: #e9e9df;
+  --orange: #f2a64a;
+  font-family: "DM Sans", "Noto Sans Malayalam", sans-serif;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 86% 12%, rgba(245, 220, 167, .27), transparent 28rem),
+    var(--cream);
+  color: var(--ink);
+}
+
+button, a { font: inherit; }
+button { color: inherit; }
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+}
+
+.topbar {
+  width: min(100% - 36px, 1080px);
+  margin: 0 auto;
+  padding: 21px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(32, 48, 43, .08);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: -.04em;
+}
+
+.brand-mark {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--green);
+  color: white;
+  font-family: "Noto Sans Malayalam", sans-serif;
+  font-size: 1.25rem;
+}
+
+.top-stats { display: flex; gap: 9px; }
+.stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .7);
+  font-size: .83rem;
+  font-weight: 700;
+}
+
+.main-content {
+  width: min(100% - 36px, 760px);
+  flex: 1;
+  margin: 0 auto;
+  padding: 38px 0 56px;
+}
+
+.welcome {
+  margin: 0 auto 34px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 9px;
+  color: var(--green);
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+h1, h2, p { margin-top: 0; }
+h1 {
+  margin-bottom: 10px;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -.055em;
+}
+
+.welcome p, .lesson-description {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.path-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.path-heading h2 { margin: 0; font-size: 1.17rem; }
+.path-heading span { color: var(--muted); font-size: .85rem; }
+
+.lesson-list { display: grid; gap: 12px; }
+.lesson-tile {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .82);
+  box-shadow: 0 7px 22px rgba(34, 52, 45, .035);
+}
+
+.lesson-icon {
+  display: grid;
+  width: 50px;
+  height: 50px;
+  place-items: center;
+  border-radius: 15px;
+  background: var(--green-light);
+  font-size: 1.45rem;
+}
+
+.lesson-title { margin: 0 0 4px; font-size: 1rem; }
+.lesson-meta { margin: 0; color: var(--muted); font-size: .82rem; }
+.lesson-state { color: var(--green); font-size: .8rem; font-weight: 700; }
+.lesson-state.locked { color: #a0a59e; }
+.lesson-tile .button { min-height: 40px; padding: 0 13px; border-radius: 10px; box-shadow: none; font-size: .84rem; }
+
+.script-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #d5e9db;
+  border-radius: 18px;
+  background: var(--green-light);
+}
+.script-callout h3 { margin: 0 0 4px; font-size: 1rem; }
+.script-callout p { margin: 0; color: var(--muted); font-size: .84rem; line-height: 1.45; }
+
+.button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--green);
+  box-shadow: 0 4px 0 var(--green-dark);
+  color: white;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform .12s, background .12s;
+}
+
+.button:hover { background: var(--green-dark); }
+.button:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--green-dark); }
+.button:focus-visible, .answer:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.button:disabled { cursor: not-allowed; opacity: .48; }
+.button.secondary {
+  border: 1px solid var(--line);
+  background: white;
+  box-shadow: none;
+  color: var(--ink);
+}
+
+.lesson-screen, .complete-screen {
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+
+.script-explorer { width: min(100%, 760px); margin: 0 auto; }
+.script-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.script-heading .eyebrow { margin-bottom: 5px; }
+.script-heading h1 { margin: 0; font-size: clamp(1.8rem, 6vw, 2.6rem); }
+.script-intro, .script-note { color: var(--muted); font-size: .92rem; line-height: 1.65; }
+.script-section { margin-top: 27px; }
+.script-section h2 { margin: 0 0 12px; font-size: 1.1rem; }
+.letter-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; }
+.consonant-grid { display: grid; gap: 8px; }
+.consonant-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.letter-choice, .syllable-choice {
+  display: flex;
+  min-width: 0;
+  min-height: 72px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 4px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: white;
+  cursor: pointer;
+  font: inherit;
+}
+.letter-choice:hover, .syllable-choice:hover { border-color: var(--green); }
+.letter-choice.selected { border-color: var(--green); background: var(--green-light); box-shadow: inset 0 0 0 1px var(--green); }
+.letter-choice:focus-visible, .syllable-choice:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.letter-glyph, .syllable-letter { color: var(--green-dark); font-family: "Noto Sans Malayalam", sans-serif; font-size: 1.55rem; line-height: 1.3; }
+.letter-roman, .syllable-roman { color: var(--muted); font-size: .73rem; }
+.syllable-choice { min-height: 83px; }
+.syllable-letter { font-size: 1.45rem; }
+.script-feedback { min-height: 1.3em; margin: 18px 0 6px; color: var(--green-dark); font-size: .9rem; font-weight: 700; }
+.script-feedback.error { color: #b64c43; }
+.script-note { margin: 0; font-size: .78rem; }
+.voice-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 24px;
+  padding: 16px;
+  border: 1px solid #d5e9db;
+  border-radius: 16px;
+  background: var(--green-light);
+}
+.voice-preview h2 { margin: 0 0 4px; font-size: 1rem; }
+.voice-preview p { margin: 0; color: var(--muted); font-size: .83rem; line-height: 1.5; }
+.voice-preview .button { flex: 0 0 auto; }
+
+.lesson-topline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.back-button {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  cursor: pointer;
+  font-size: 1.1rem;
+}
+
+.progress-track {
+  height: 9px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e8e9df;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transition: width .25s ease;
+}
+
+.lesson-prompt { margin: 0 0 18px; font-size: 1.1rem; }
+.word-card {
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 22px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 12px 32px rgba(34, 52, 45, .06);
+  text-align: center;
+}
+
+.word-malayalam {
+  margin: 0 0 8px;
+  color: var(--green-dark);
+  font-family: "Noto Sans Malayalam", sans-serif;
+  font-size: clamp(2.2rem, 10vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.word-roman { margin: 0 0 12px; color: var(--muted); font-size: 1.03rem; }
+.word-meaning { margin: 0; font-size: 1.3rem; font-weight: 700; }
+.pronunciation-controls { display: flex; justify-content: center; gap: 9px; margin-top: 21px; flex-wrap: wrap; }
+.pronunciation-controls .button { min-height: 42px; padding: 0 13px; font-size: .85rem; }
+.pronunciation-feedback { min-height: 1.3em; margin: 12px 0 0; color: var(--green-dark); font-size: .88rem; font-weight: 700; }
+.pronunciation-feedback.error { color: #b64c43; }
+.pronunciation-feedback.success { color: var(--green); }
+.privacy-note { max-width: 430px; margin: 10px 0 0; color: var(--muted); font-size: .72rem; line-height: 1.5; }
+.lesson-footer { display: flex; justify-content: flex-end; margin-top: 21px; }
+
+.quiz-question {
+  margin: 0 0 24px;
+  font-size: clamp(1.45rem, 5vw, 2rem);
+  line-height: 1.25;
+}
+
+.quiz-prompt { margin-bottom: 7px; color: var(--muted); font-size: .92rem; }
+.quiz-answers { display: grid; gap: 11px; }
+.answer {
+  min-height: 58px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  cursor: pointer;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.answer:hover:not(:disabled) { border-color: var(--green); }
+.answer.correct { border-color: #70b58e; background: #eaf7ef; }
+.answer.incorrect { border-color: #e9a29a; background: #fff0ee; }
+.answer:disabled { cursor: default; }
+.answer.malayalam { font-family: "Noto Sans Malayalam", sans-serif; }
+.feedback { min-height: 28px; margin: 14px 0 0; font-size: .93rem; font-weight: 700; }
+.feedback.good { color: var(--green); }
+.feedback.try-again { color: #b64c43; }
+
+.quiz-footer { display: flex; justify-content: flex-end; margin-top: 18px; }
+.complete-screen { padding-top: 12px; text-align: center; }
+.complete-emoji { margin-bottom: 12px; font-size: 3.6rem; }
+.complete-screen h1 { font-size: clamp(2rem, 7vw, 2.8rem); }
+.complete-summary { color: var(--muted); line-height: 1.65; }
+.score-card {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 24px 0;
+  padding: 17px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+}
+.score-card strong { display: block; font-size: 1.2rem; }
+.score-card span { color: var(--muted); font-size: .8rem; }
+.complete-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.footer-note {
+  padding: 18px;
+  color: var(--muted);
+  text-align: center;
+  font-size: .78rem;
+}
+
+@media (max-width: 480px) {
+  .topbar { width: min(100% - 28px, 1080px); padding: 15px 0; }
+  .main-content { width: min(100% - 28px, 760px); padding-top: 29px; }
+  .lesson-tile { grid-template-columns: 46px 1fr auto; gap: 11px; padding: 14px; }
+  .lesson-icon { width: 44px; height: 44px; }
+  .lesson-state { grid-column: 3; }
+  .script-callout { align-items: flex-start; flex-direction: column; }
+  .script-callout .button { width: 100%; }
+  .voice-preview { align-items: flex-start; flex-direction: column; }
+  .voice-preview .button { width: 100%; }
+  .stat-pill { padding: 7px 9px; font-size: .77rem; }
+  .word-card { min-height: 250px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}

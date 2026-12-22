@@ -1,0 +1,807 @@
+const lessons = [
+  {
+    id: "first-words",
+    level: 1,
+    title: "Your first words",
+    description: "Start a conversation with a few friendly essentials.",
+    icon: "🌱",
+    cards: [
+      { word: "നമസ്കാരം", roman: "namaskaaram", meaning: "Hello" },
+      { word: "നന്ദി", roman: "nandi", meaning: "Thank you" },
+      { word: "അതെ", roman: "athe", meaning: "Yes" },
+      { word: "ഇല്ല", roman: "illa", meaning: "No" },
+    ],
+    questions: [
+      { prompt: "How do you say “Hello”?", choices: ["നമസ്കാരം", "നന്ദി", "ഇല്ല"], answer: "നമസ്കാരം", script: true },
+      { prompt: "What does “nandi” mean?", choices: ["Yes", "Thank you", "Hello"], answer: "Thank you" },
+      { prompt: "Choose “Yes” in Malayalam.", choices: ["ഇല്ല", "അതെ", "നന്ദി"], answer: "അതെ", script: true },
+      { prompt: "What does “illa” mean?", choices: ["No", "Hello", "Thank you"], answer: "No" },
+      { prompt: "Which Malayalam word matches “nandi”?", choices: ["അതെ", "നന്ദി", "ഇല്ല"], answer: "നന്ദി", script: true },
+      { prompt: "Choose the pair meaning “Yes, No” in that order.", choices: ["അതെ, ഇല്ല", "ഇല്ല, അതെ", "അതെ, നന്ദി"], answer: "അതെ, ഇല്ല", script: true },
+      { prompt: "What does “ഇല്ല, നന്ദി” mean?", choices: ["No, thank you", "Yes, hello", "Thank you, no"], answer: "No, thank you" },
+      { prompt: "Choose the Malayalam for “Hello, thank you”.", choices: ["നമസ്കാരം, നന്ദി", "നന്ദി, ഇല്ല", "അതെ, നമസ്കാരം"], answer: "നമസ്കാരം, നന്ദി", script: true },
+      { prompt: "Which answer correctly matches both words in “അതെ, ഇല്ല”?", choices: ["Yes, no", "No, yes", "Yes, thank you"], answer: "Yes, no" },
+    ],
+  },
+  {
+    id: "how-are-you",
+    level: 2,
+    title: "How are you?",
+    description: "Ask how someone is and share how you are doing.",
+    icon: "💬",
+    cards: [
+      { word: "സുഖമാണോ?", roman: "sukhamaano?", meaning: "How are you? / Are you well?" },
+      { word: "സുഖമാണ്", roman: "sukhamaanu", meaning: "I'm well" },
+      { word: "നല്ലത്", roman: "nallathu", meaning: "Good" },
+      { word: "വളരെ", roman: "valare", meaning: "Very" },
+    ],
+    questions: [
+      { prompt: "How do you ask “How are you?”", choices: ["സുഖമാണോ?", "നല്ലത്", "വളരെ"], answer: "സുഖമാണോ?", script: true },
+      { prompt: "What does “sukhamaanu” mean?", choices: ["I'm well", "Very", "Good"], answer: "I'm well" },
+      { prompt: "Choose “Good” in Malayalam.", choices: ["വളരെ", "നല്ലത്", "സുഖമാണ്"], answer: "നല്ലത്", script: true },
+      { prompt: "What does “valare” mean?", choices: ["How are you?", "Very", "I'm well"], answer: "Very" },
+      { prompt: "Which Malayalam word matches “nallathu”?", choices: ["സുഖമാണ്", "വളരെ", "നല്ലത്"], answer: "നല്ലത്", script: true },
+      { prompt: "Someone asks “സുഖമാണോ?” Which reply means “I'm well”?", choices: ["നല്ലത്", "സുഖമാണ്", "വളരെ"], answer: "സുഖമാണ്", script: true },
+      { prompt: "What does “വളരെ നല്ലത്” mean when the words are combined?", choices: ["Very good", "I'm very well", "How are you?"], answer: "Very good", script: true },
+      { prompt: "Which word makes “നല്ലത്” mean “very good”?", choices: ["സുഖമാണ്", "വളരെ", "സുഖമാണോ?"], answer: "വളരെ", script: true },
+      { prompt: "Choose the best translation of “സുഖമാണോ? — സുഖമാണ്”.", choices: ["How are you? — I'm well.", "I'm well — How are you?", "Very good — Good."], answer: "How are you? — I'm well." },
+      { prompt: "Someone says “വളരെ നല്ലത്”. Which meaning fits?", choices: ["Very good", "How are you?", "I'm well"], answer: "Very good" },
+    ],
+  },
+  {
+    id: "at-the-cafe",
+    level: 3,
+    title: "At the cafe",
+    description: "Order a drink using a few useful words.",
+    icon: "☕",
+    cards: [
+      { word: "ചായ", roman: "chaaya", meaning: "Tea" },
+      { word: "വെള്ളം", roman: "vellam", meaning: "Water" },
+      { word: "ഒരു", roman: "oru", meaning: "One / a" },
+      { word: "വേണം", roman: "venam", meaning: "Want / need" },
+    ],
+    questions: [
+      { prompt: "What does “chaaya” mean?", choices: ["Water", "Tea", "One"], answer: "Tea" },
+      { prompt: "Choose “Water” in Malayalam.", choices: ["ചായ", "ഒരു", "വെള്ളം"], answer: "വെള്ളം", script: true },
+      { prompt: "What does “oru” mean?", choices: ["Want / need", "One / a", "Tea"], answer: "One / a" },
+      { prompt: "Choose “Want / need” in Malayalam.", choices: ["വേണം", "വെള്ളം", "ചായ"], answer: "വേണം", script: true },
+      { prompt: "Which two words mean “one tea”?", choices: ["ഒരു ചായ", "ചായ വെള്ളം", "വേണം ഒരു"], answer: "ഒരു ചായ", script: true },
+      { prompt: "Which phrase combines “water” and “want / need”?", choices: ["ചായ വേണം", "വെള്ളം വേണം", "ഒരു വെള്ളം"], answer: "വെള്ളം വേണം", script: true },
+      { prompt: "Choose the phrase combining “one”, “tea”, and “want / need”.", choices: ["ഒരു ചായ വേണം", "വെള്ളം ഒരു ചായ", "വേണം ചായ ഒരു"], answer: "ഒരു ചായ വേണം", script: true },
+      { prompt: "Which word means “one” in “ഒരു ചായ വേണം”?", choices: ["ചായ", "ഒരു", "വേണം"], answer: "ഒരു", script: true },
+      { prompt: "What does “വെള്ളം വേണം” communicate?", choices: ["I want water", "One tea", "I want tea"], answer: "I want water" },
+      { prompt: "Choose the Malayalam for “I want one water.”", choices: ["ഒരു വെള്ളം വേണം", "വെള്ളം ഒരു", "ഒരു ചായ വേണം"], answer: "ഒരു വെള്ളം വേണം", script: true },
+    ],
+  },
+  {
+    id: "greetings-review",
+    level: 4,
+    title: "Remember the basics",
+    description: "Bring your first Malayalam words together from memory.",
+    icon: "🧠",
+    cards: [
+      { word: "നമസ്കാരം", roman: "namaskaaram", meaning: "Hello" },
+      { word: "നന്ദി", roman: "nandi", meaning: "Thank you" },
+      { word: "അതെ", roman: "athe", meaning: "Yes" },
+      { word: "ഇല്ല", roman: "illa", meaning: "No" },
+    ],
+    questions: [
+      { prompt: "Someone says “നന്ദി”. What did they say?", choices: ["Hello", "Thank you", "No"], answer: "Thank you" },
+      { prompt: "Which word would you use to greet someone?", choices: ["ഇല്ല", "നമസ്കാരം", "അതെ"], answer: "നമസ്കാരം", script: true },
+      { prompt: "Choose the correct translation of “അതെ, നന്ദി”.", choices: ["Yes, thank you", "No, thank you", "Hello, yes"], answer: "Yes, thank you" },
+      { prompt: "Which pair means “No, yes” in that order?", choices: ["അതെ, ഇല്ല", "ഇല്ല, അതെ", "നന്ദി, അതെ"], answer: "ഇല്ല, അതെ", script: true },
+      { prompt: "You are answering “No”. Which word do you choose?", choices: ["നന്ദി", "അതെ", "ഇല്ല"], answer: "ഇല്ല", script: true },
+      { prompt: "Choose the Malayalam for “Hello, thank you”.", choices: ["നന്ദി, നമസ്കാരം", "നമസ്കാരം, നന്ദി", "അതെ, ഇല്ല"], answer: "നമസ്കാരം, നന്ദി", script: true },
+      { prompt: "Which response says “Yes, thank you”?", choices: ["അതെ, നന്ദി", "ഇല്ല, നന്ദി", "നന്ദി, അതെ"], answer: "അതെ, നന്ദി", script: true },
+      { prompt: "What does “നന്ദി, നമസ്കാരം” say in that order?", choices: ["Thank you, hello", "Hello, thank you", "Yes, no"], answer: "Thank you, hello" },
+      { prompt: "Choose the pair meaning “No, thank you”.", choices: ["നമസ്കാരം, ഇല്ല", "ഇല്ല, നന്ദി", "നന്ദി, അതെ"], answer: "ഇല്ല, നന്ദി", script: true },
+    ],
+  },
+  {
+    id: "conversation-review",
+    level: 5,
+    title: "Keep the conversation going",
+    description: "Read a short exchange and choose a fitting reply.",
+    icon: "💭",
+    cards: [
+      { word: "സുഖമാണോ?", roman: "sukhamaano?", meaning: "How are you? / Are you well?" },
+      { word: "സുഖമാണ്", roman: "sukhamaanu", meaning: "I'm well" },
+      { word: "നല്ലത്", roman: "nallathu", meaning: "Good" },
+      { word: "വളരെ", roman: "valare", meaning: "Very" },
+    ],
+    questions: [
+      { prompt: "You hear “സുഖമാണോ?” What are they asking?", choices: ["How are you?", "Are you thirsty?", "Where are you?"], answer: "How are you?" },
+      { prompt: "Choose a reply meaning “I'm well”.", choices: ["വളരെ", "സുഖമാണ്", "സുഖമാണോ?"], answer: "സുഖമാണ്", script: true },
+      { prompt: "What does “വളരെ നല്ലത്” mean?", choices: ["Very good", "How are you?", "I'm well"], answer: "Very good" },
+      { prompt: "Which word means “good”?", choices: ["സുഖമാണോ?", "വളരെ", "നല്ലത്"], answer: "നല്ലത്", script: true },
+      { prompt: "Someone replies “സുഖമാണ്”. How are they?", choices: ["They are well", "They are asking how you are", "They are saying no"], answer: "They are well" },
+      { prompt: "Choose the phrase that means “very good”.", choices: ["നല്ലത് സുഖമാണ്", "വളരെ നല്ലത്", "സുഖമാണോ വളരെ"], answer: "വളരെ നല്ലത്", script: true },
+      { prompt: "Which word means “very” in “വളരെ നല്ലത്”?", choices: ["നല്ലത്", "സുഖമാണ്", "വളരെ"], answer: "വളരെ", script: true },
+      { prompt: "Choose the best reply to “സുഖമാണോ?”", choices: ["സുഖമാണ്", "വളരെ", "നല്ലത്"], answer: "സുഖമാണ്", script: true },
+      { prompt: "Put the exchange in the correct order: “How are you?” then “I'm well.”", choices: ["സുഖമാണോ? — സുഖമാണ്", "സുഖമാണ് — സുഖമാണോ?", "വളരെ — നല്ലത്"], answer: "സുഖമാണോ? — സുഖമാണ്", script: true },
+    ],
+  },
+  {
+    id: "cafe-challenge",
+    level: 6,
+    title: "Order at the cafe",
+    description: "Understand and build a simple cafe order.",
+    icon: "🥤",
+    cards: [
+      { word: "ചായ", roman: "chaaya", meaning: "Tea" },
+      { word: "വെള്ളം", roman: "vellam", meaning: "Water" },
+      { word: "ഒരു", roman: "oru", meaning: "One / a" },
+      { word: "വേണം", roman: "venam", meaning: "Want / need" },
+    ],
+    questions: [
+      { prompt: "You want tea. Which word means “tea”?", choices: ["ചായ", "വെള്ളം", "വേണം"], answer: "ചായ", script: true },
+      { prompt: "Which phrase means “I want water”?", choices: ["ഒരു ചായ", "വെള്ളം വേണം", "ചായ വെള്ളം"], answer: "വെള്ളം വേണം", script: true },
+      { prompt: "Choose the Malayalam for “I want one tea.”", choices: ["ഒരു ചായ വേണം", "വെള്ളം വേണം", "ചായ ഒരു വെള്ളം"], answer: "ഒരു ചായ വേണം", script: true },
+      { prompt: "In “ഒരു ചായ വേണം”, what does “ഒരു” mean?", choices: ["Water", "One / a", "Want / need"], answer: "One / a" },
+      { prompt: "Which phrase asks for water rather than tea?", choices: ["ചായ വേണം", "ഒരു ചായ", "വെള്ളം വേണം"], answer: "വെള്ളം വേണം", script: true },
+      { prompt: "Put the words in the order used for “one water, please”.", choices: ["വെള്ളം ഒരു വേണം", "ഒരു വെള്ളം വേണം", "വേണം ഒരു വെള്ളം"], answer: "ഒരു വെള്ളം വേണം", script: true },
+      { prompt: "Which phrase means “I want one tea”?", choices: ["ഒരു ചായ വേണം", "ഒരു വെള്ളം വേണം", "ചായ വെള്ളം"], answer: "ഒരു ചായ വേണം", script: true },
+      { prompt: "Choose the full phrase for “Hello, I want one tea.”", choices: ["നമസ്കാരം, ഒരു ചായ വേണം", "നന്ദി, വെള്ളം വേണം", "അതെ, ഒരു വെള്ളം"], answer: "നമസ്കാരം, ഒരു ചായ വേണം", script: true },
+      { prompt: "A customer says “ഒരു വെള്ളം വേണം”. What do they want?", choices: ["One water", "One tea", "A greeting"], answer: "One water" },
+    ],
+  },
+];
+
+const malayalamVowels = [
+  { letter: "അ", roman: "a" },
+  { letter: "ആ", roman: "aa" },
+  { letter: "ഇ", roman: "i" },
+  { letter: "ഈ", roman: "ii" },
+  { letter: "ഉ", roman: "u" },
+  { letter: "ഊ", roman: "uu" },
+  { letter: "ഋ", roman: "r̥" },
+  { letter: "എ", roman: "e" },
+  { letter: "ഏ", roman: "ee" },
+  { letter: "ഐ", roman: "ai" },
+  { letter: "ഒ", roman: "o" },
+  { letter: "ഓ", roman: "oo" },
+  { letter: "ഔ", roman: "au" },
+];
+
+const malayalamConsonants = [
+  { letter: "ക", roman: "ka" }, { letter: "ഖ", roman: "kha" },
+  { letter: "ഗ", roman: "ga" }, { letter: "ഘ", roman: "gha" },
+  { letter: "ങ", roman: "nga" }, { letter: "ച", roman: "cha" },
+  { letter: "ഛ", roman: "chha" }, { letter: "ജ", roman: "ja" },
+  { letter: "ഝ", roman: "jha" }, { letter: "ഞ", roman: "nya" },
+  { letter: "ട", roman: "ṭa" }, { letter: "ഠ", roman: "ṭha" },
+  { letter: "ഡ", roman: "ḍa" }, { letter: "ഢ", roman: "ḍha" },
+  { letter: "ണ", roman: "ṇa" }, { letter: "ത", roman: "ta" },
+  { letter: "ഥ", roman: "tha" }, { letter: "ദ", roman: "da" },
+  { letter: "ധ", roman: "dha" }, { letter: "ന", roman: "na" },
+  { letter: "പ", roman: "pa" }, { letter: "ഫ", roman: "pha" },
+  { letter: "ബ", roman: "ba" }, { letter: "ഭ", roman: "bha" },
+  { letter: "മ", roman: "ma" }, { letter: "യ", roman: "ya" },
+  { letter: "ര", roman: "ra" }, { letter: "ല", roman: "la" },
+  { letter: "വ", roman: "va" }, { letter: "ശ", roman: "śa" },
+  { letter: "ഷ", roman: "ṣa" }, { letter: "സ", roman: "sa" },
+  { letter: "ഹ", roman: "ha" }, { letter: "ള", roman: "ḷa" },
+  { letter: "ഴ", roman: "ḻa" }, { letter: "റ", roman: "ṟa" },
+];
+
+const consonantRows = [
+  { name: "Ka group", letters: ["ക", "ഖ", "ഗ", "ഘ", "ങ"] },
+  { name: "Cha group", letters: ["ച", "ഛ", "ജ", "ഝ", "ഞ"] },
+  { name: "Retroflex Ta group", letters: ["ട", "ഠ", "ഡ", "ഢ", "ണ"] },
+  { name: "Dental Ta group", letters: ["ത", "ഥ", "ദ", "ധ", "ന"] },
+  { name: "Pa group", letters: ["പ", "ഫ", "ബ", "ഭ", "മ"] },
+  { name: "Other consonants", letters: ["യ", "ര", "ല", "വ", "ശ", "ഷ", "സ", "ഹ", "ള", "ഴ", "റ"] },
+];
+
+const vowelModifiers = [
+  { sign: "", label: "a · inherent", roman: "a" },
+  { sign: "ാ", label: "aa", roman: "aa" },
+  { sign: "ി", label: "i", roman: "i" },
+  { sign: "ീ", label: "ii", roman: "ii" },
+  { sign: "ു", label: "u", roman: "u" },
+  { sign: "ൂ", label: "uu", roman: "uu" },
+  { sign: "ൃ", label: "r̥", roman: "r̥" },
+  { sign: "െ", label: "e", roman: "e" },
+  { sign: "േ", label: "ee", roman: "ee" },
+  { sign: "ൈ", label: "ai", roman: "ai" },
+  { sign: "ൊ", label: "o", roman: "o" },
+  { sign: "ോ", label: "oo", roman: "oo" },
+  { sign: "ൗ", label: "au", roman: "au" },
+  { sign: "്", label: "no vowel", roman: " (no vowel)" },
+];
+
+const STORAGE_KEY = "nila-learning-progress-v1";
+const app = document.querySelector("#app");
+let progress = loadProgress();
+let activeLesson = null;
+let cardIndex = 0;
+let questionIndex = 0;
+let correctAnswers = 0;
+let answerLocked = false;
+let activeRecognition = null;
+let activeUtterance = null;
+let activeVoiceWait = null;
+let activeAudio = null;
+
+function loadProgress() {
+  const saved = localStorage.getItem(STORAGE_KEY);
+  if (!saved) return { xp: 0, streak: 0, lastStudyDate: null, completedLessons: [] };
+  const parsed = JSON.parse(saved);
+  return {
+    xp: Number.isFinite(parsed.xp) ? parsed.xp : 0,
+    streak: Number.isFinite(parsed.streak) ? parsed.streak : 0,
+    lastStudyDate: typeof parsed.lastStudyDate === "string" ? parsed.lastStudyDate : null,
+    completedLessons: Array.isArray(parsed.completedLessons) ? parsed.completedLessons : [],
+  };
+}
+
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+  updateStats();
+}
+
+function updateStats() {
+  document.querySelector("#streak-count").textContent = progress.streak;
+  document.querySelector("#xp-count").textContent = `${progress.xp} XP`;
+}
+
+function localDateKey(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (character) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+  })[character]);
+}
+
+function renderHome() {
+  stopPronunciation();
+  activeLesson = null;
+  const nextLessonIndex = lessons.findIndex((lesson) => !progress.completedLessons.includes(lesson.id));
+  app.innerHTML = `
+    <section class="welcome">
+      <p class="eyebrow">A little Malayalam, every day</p>
+      <h1>നമസ്കാരം! Hello!</h1>
+      <p>Meet the Malayalam script from your very first lesson.<br>Read each word first; use transliteration as a pronunciation guide.</p>
+    </section>
+    <section aria-labelledby="path-title">
+      <div class="path-heading">
+        <h2 id="path-title">Your learning path</h2>
+        <span>${progress.completedLessons.length} of ${lessons.length} lessons</span>
+      </div>
+      <div class="lesson-list">
+        ${lessons.map((lesson, index) => {
+          const completed = progress.completedLessons.includes(lesson.id);
+          const locked = !completed && index > nextLessonIndex;
+          return `
+            <article class="lesson-tile">
+              <span class="lesson-icon" aria-hidden="true">${lesson.icon}</span>
+              <div>
+                <h3 class="lesson-title">${escapeHtml(lesson.title)}</h3>
+                <p class="lesson-meta">Level ${lesson.level} · ${lesson.cards.length} words · about 3 min</p>
+              </div>
+              ${locked
+                ? '<span class="lesson-state locked">🔒 Locked</span>'
+                : `<button class="button lesson-start" data-lesson="${lesson.id}" aria-label="${completed ? "Review" : "Start"} ${escapeHtml(lesson.title)}">${completed ? "Review" : "Start"}</button>`}
+            </article>
+          `;
+        }).join("")}
+      </div>
+      <article class="script-callout">
+        <div>
+          <h3>Explore Malayalam letters</h3>
+          <p>Tap consonants, vowels, and vowel signs to hear each sound.</p>
+        </div>
+        <button class="button secondary" id="open-script-explorer" type="button">Explore script</button>
+      </article>
+    </section>`;
+
+  app.querySelectorAll(".lesson-start").forEach((button) => {
+    button.addEventListener("click", () => startLesson(button.dataset.lesson));
+  });
+  document.querySelector("#open-script-explorer").addEventListener("click", () => renderScriptExplorer());
+}
+
+function startLesson(lessonId) {
+  activeLesson = lessons.find((lesson) => lesson.id === lessonId);
+  if (!activeLesson) return;
+  cardIndex = 0;
+  questionIndex = 0;
+  correctAnswers = 0;
+  renderCard();
+}
+
+function lessonProgressMarkup(step, total) {
+  return `
+    <div class="lesson-topline">
+      <button class="back-button" id="exit-lesson" aria-label="Exit lesson">←</button>
+      <div class="progress-track" role="progressbar" aria-label="Lesson progress" aria-valuenow="${step}" aria-valuemin="0" aria-valuemax="${total}">
+        <div class="progress-fill" style="width:${Math.round(step / total * 100)}%"></div>
+      </div>
+      <span>${step}/${total}</span>
+    </div>`;
+}
+
+function wireExit() {
+  document.querySelector("#exit-lesson").addEventListener("click", renderHome);
+}
+
+function stopPronunciation() {
+  if (activeAudio) {
+    activeAudio.onended = null;
+    activeAudio.onerror = null;
+    activeAudio.pause();
+    activeAudio.currentTime = 0;
+    activeAudio = null;
+  }
+  if (activeVoiceWait) {
+    const cancelVoiceWait = activeVoiceWait;
+    activeVoiceWait = null;
+    cancelVoiceWait();
+  }
+  if (activeRecognition) {
+    const recognition = activeRecognition;
+    activeRecognition = null;
+    recognition.onresult = null;
+    recognition.onerror = null;
+    recognition.onend = null;
+    recognition.abort();
+  }
+  if (activeUtterance) {
+    activeUtterance.onend = null;
+    activeUtterance.onerror = null;
+    activeUtterance = null;
+  }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+}
+
+function setPronunciationFeedback(message, state = "") {
+  const feedback = document.querySelector("#pronunciation-feedback");
+  if (!feedback) return;
+  feedback.textContent = message;
+  feedback.className = `pronunciation-feedback${state ? ` ${state}` : ""}`;
+}
+
+function findMalayalamVoice(synthesis) {
+  return synthesis.getVoices().find((voice) => /^ml(?:[-_]|$)/i.test(voice.lang)) || null;
+}
+
+function waitForMalayalamVoice(synthesis) {
+  const availableVoice = findMalayalamVoice(synthesis);
+  if (availableVoice) return Promise.resolve(availableVoice);
+
+  return new Promise((resolve) => {
+    let timeoutId;
+    const finish = (voice) => {
+      synthesis.removeEventListener("voiceschanged", onVoicesChanged);
+      window.clearTimeout(timeoutId);
+      if (activeVoiceWait === cancelWait) activeVoiceWait = null;
+      resolve(voice);
+    };
+    const onVoicesChanged = () => {
+      const voice = findMalayalamVoice(synthesis);
+      if (voice) finish(voice);
+    };
+    const cancelWait = () => finish(null);
+
+    activeVoiceWait = cancelWait;
+    synthesis.addEventListener("voiceschanged", onVoicesChanged);
+    timeoutId = window.setTimeout(() => finish(findMalayalamVoice(synthesis)), 5000);
+    onVoicesChanged();
+  });
+}
+
+function speakMalayalam(text, setFeedback) {
+  stopPronunciation();
+  const generatedAudioPath = window.NILA_AUDIO?.[text];
+  if (generatedAudioPath) {
+    const audio = new Audio(generatedAudioPath);
+    activeAudio = audio;
+    audio.onended = () => {
+      if (activeAudio !== audio) return;
+      activeAudio = null;
+      setFeedback("Pronunciation played using eSpeak NG.");
+    };
+    audio.onerror = () => {
+      if (activeAudio !== audio) return;
+      activeAudio = null;
+      setFeedback("Couldn't load the generated audio. Run python3 generate_audio.py again.", "error");
+    };
+    setFeedback("Playing Malayalam pronunciation (eSpeak NG)…");
+    audio.play().catch((error) => {
+      if (activeAudio !== audio) return;
+      activeAudio = null;
+      setFeedback(`Couldn't play the generated audio (${error.name}).`, "error");
+    });
+    return;
+  }
+
+  const SpeechUtterance = window.SpeechSynthesisUtterance;
+  if (!window.speechSynthesis || !SpeechUtterance) {
+    setFeedback("No generated audio or browser speech is available. Run python3 generate_audio.py.", "error");
+    return;
+  }
+
+  const utterance = new SpeechUtterance(text);
+  activeUtterance = utterance;
+  utterance.rate = 0.82;
+  setFeedback("Looking for a Malayalam voice…");
+  waitForMalayalamVoice(window.speechSynthesis).then((malayalamVoice) => {
+    if (activeUtterance !== utterance) return;
+    if (!malayalamVoice) {
+      activeUtterance = null;
+      setFeedback("Chrome doesn't expose a Malayalam voice here. Run python3 generate_audio.py to use eSpeak NG audio.", "error");
+      return;
+    }
+
+    utterance.voice = malayalamVoice;
+    utterance.lang = malayalamVoice.lang;
+    utterance.onend = () => {
+      if (activeUtterance !== utterance) return;
+      activeUtterance = null;
+      setFeedback("Pronunciation played.");
+    };
+    utterance.onerror = () => {
+      if (activeUtterance !== utterance) return;
+      activeUtterance = null;
+      setFeedback("Couldn't play the Malayalam voice. Check your device's speech settings.", "error");
+    };
+    setFeedback(`Using ${malayalamVoice.name} (${malayalamVoice.lang})…`);
+    try {
+      window.speechSynthesis.speak(utterance);
+    } catch (error) {
+      activeUtterance = null;
+      setFeedback(`Couldn't start audio playback (${error.name}).`, "error");
+    }
+  }).catch((error) => {
+    if (activeUtterance !== utterance) return;
+    activeUtterance = null;
+    setFeedback(`Couldn't load Malayalam voices (${error.name}).`, "error");
+  });
+}
+
+function playPronunciation(card) {
+  speakMalayalam(card.word, setPronunciationFeedback);
+}
+
+function setScriptFeedback(message, state = "") {
+  const feedback = document.querySelector("#script-feedback");
+  if (!feedback) return;
+  feedback.textContent = message;
+  feedback.className = `script-feedback${state ? ` ${state}` : ""}`;
+}
+
+function renderScriptExplorer(selectedConsonant = malayalamConsonants[0], playSelection = false) {
+  stopPronunciation();
+  activeLesson = null;
+  const modifierForms = vowelModifiers.map((modifier) => {
+    const form = selectedConsonant.letter + modifier.sign;
+    const roman = selectedConsonant.roman.slice(0, -1) + modifier.roman;
+    return `
+      <button class="syllable-choice" type="button" data-form="${escapeHtml(form)}" aria-label="Play ${escapeHtml(form)} ${escapeHtml(roman)}">
+        <span class="syllable-letter" lang="ml">${escapeHtml(form)}</span>
+        <span class="syllable-roman">${escapeHtml(roman)}</span>
+      </button>`;
+  }).join("");
+
+  app.innerHTML = `
+    <section class="script-explorer">
+      <div class="script-heading">
+        <button class="back-button" id="script-back" aria-label="Back to learning path">←</button>
+        <div>
+          <p class="eyebrow">Listen and explore</p>
+          <h1>Malayalam letters</h1>
+        </div>
+      </div>
+      <p class="script-intro">Tap a consonant to hear its basic sound, then tap a form below to hear it with a vowel sign. The base consonant has an inherent “a” sound; <span lang="ml">്</span> removes that vowel.</p>
+      <section class="script-section" aria-labelledby="vowels-title">
+        <h2 id="vowels-title">Independent vowels</h2>
+        <div class="letter-grid">
+          ${malayalamVowels.map((vowel) => `
+            <button class="letter-choice" type="button" data-vowel="${escapeHtml(vowel.letter)}" aria-label="Play ${escapeHtml(vowel.letter)} ${escapeHtml(vowel.roman)}">
+              <span class="letter-glyph" lang="ml">${escapeHtml(vowel.letter)}</span>
+              <span class="letter-roman">${escapeHtml(vowel.roman)}</span>
+            </button>`).join("")}
+        </div>
+      </section>
+      <section class="voice-preview" aria-labelledby="voice-preview-title">
+        <div>
+          <h2 id="voice-preview-title">Try a more natural voice</h2>
+          <p>Preview a Malayalam voice generated locally with Indic Parler-TTS.</p>
+        </div>
+        <button class="button secondary" id="play-neural-preview" type="button">🎧 Play sample</button>
+      </section>
+      <p class="script-feedback" id="preview-feedback" aria-live="polite"></p>
+      <section class="script-section" aria-labelledby="consonants-title">
+        <h2 id="consonants-title">Consonants</h2>
+        <div class="consonant-grid">
+          ${consonantRows.map((row) => `
+            <div class="consonant-row" role="group" aria-label="${escapeHtml(row.name)}">
+              ${row.letters.map((letter) => {
+                const consonant = malayalamConsonants.find((item) => item.letter === letter);
+                if (!consonant) return "";
+                return `
+                  <button class="letter-choice${consonant === selectedConsonant ? " selected" : ""}" type="button" data-consonant="${escapeHtml(consonant.letter)}" aria-pressed="${consonant === selectedConsonant}">
+                    <span class="letter-glyph" lang="ml">${escapeHtml(consonant.letter)}</span>
+                    <span class="letter-roman">${escapeHtml(consonant.roman)}</span>
+                  </button>`;
+              }).join("")}
+            </div>`).join("")}
+        </div>
+      </section>
+      <section class="script-section" aria-labelledby="forms-title">
+        <h2 id="forms-title">Forms of <span lang="ml">${escapeHtml(selectedConsonant.letter)}</span></h2>
+        <div class="letter-grid syllable-grid">${modifierForms}</div>
+      </section>
+      <p class="script-feedback" id="script-feedback" aria-live="polite"></p>
+      <p class="script-note">Generated eSpeak NG audio is used when available; otherwise playback requires a Malayalam voice exposed by your browser.</p>
+    </section>`;
+
+  document.querySelector("#script-back").addEventListener("click", renderHome);
+  document.querySelector("#play-neural-preview").addEventListener("click", playNeuralPreview);
+  app.querySelectorAll("[data-vowel]").forEach((button) => {
+    button.addEventListener("click", () => speakMalayalam(button.dataset.vowel, setScriptFeedback));
+  });
+  app.querySelectorAll("[data-consonant]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const consonant = malayalamConsonants.find((item) => item.letter === button.dataset.consonant);
+      if (!consonant) return;
+      renderScriptExplorer(consonant, true);
+    });
+  });
+  app.querySelectorAll("[data-form]").forEach((button) => {
+    button.addEventListener("click", () => speakMalayalam(button.dataset.form, setScriptFeedback));
+  });
+  if (playSelection) {
+    app.querySelector(`[data-consonant="${selectedConsonant.letter}"]`).focus();
+    speakMalayalam(selectedConsonant.letter, setScriptFeedback);
+  }
+}
+
+function playNeuralPreview() {
+  stopPronunciation();
+  const audio = new Audio("./audio/indic-parler-preview.wav");
+  activeAudio = audio;
+  audio.onended = () => {
+    if (activeAudio !== audio) return;
+    activeAudio = null;
+    setPreviewFeedback("Preview finished.");
+  };
+  audio.onerror = () => {
+    if (activeAudio !== audio) return;
+    activeAudio = null;
+    setPreviewFeedback("Generate the preview first with python3 generate_indic_preview.py.", "error");
+  };
+  setPreviewFeedback("Playing the local Malayalam voice preview…");
+  audio.play().catch((error) => {
+    if (activeAudio !== audio) return;
+    activeAudio = null;
+    setPreviewFeedback(`Couldn't play the preview (${error.name}).`, "error");
+  });
+}
+
+function setPreviewFeedback(message, state = "") {
+  const feedback = document.querySelector("#preview-feedback");
+  if (!feedback) return;
+  feedback.textContent = message;
+  feedback.className = `script-feedback${state ? ` ${state}` : ""}`;
+}
+
+function normalizeSpeechText(text) {
+  return text.normalize("NFC").toLocaleLowerCase().replace(/[\s.,!?;:।]/g, "");
+}
+
+function listenForPronunciation(card) {
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!Recognition) {
+    setPronunciationFeedback("Speech recognition isn't supported in this browser. Try a current version of Chrome.", "error");
+    return;
+  }
+  if (!window.isSecureContext) {
+    setPronunciationFeedback("Microphone practice requires HTTPS or localhost.", "error");
+    return;
+  }
+
+  stopPronunciation();
+  const recognition = new Recognition();
+  recognition.lang = "ml-IN";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 3;
+  activeRecognition = recognition;
+
+  const button = document.querySelector("#practice-pronunciation");
+  button.disabled = true;
+  button.textContent = "Listening…";
+  setPronunciationFeedback("Say the Malayalam word now…");
+
+  recognition.onresult = (event) => {
+    if (activeRecognition !== recognition) return;
+    const alternatives = Array.from(event.results[0], (result) => result.transcript);
+    const heard = alternatives[0] || "";
+    const expected = [card.word, card.roman].map(normalizeSpeechText);
+    const matches = alternatives.some((alternative) => expected.includes(normalizeSpeechText(alternative)));
+    activeRecognition = null;
+    button.disabled = false;
+    button.textContent = "🎙️ Try saying it";
+    setPronunciationFeedback(
+      matches
+        ? `The browser recognized “${heard}”. Nice!`
+        : heard
+          ? `The browser heard “${heard}”. It didn't match exactly—listen and try again.`
+          : "No clear word was recognized. Try again.",
+      matches ? "success" : "error",
+    );
+  };
+  recognition.onerror = (event) => {
+    if (activeRecognition !== recognition) return;
+    activeRecognition = null;
+    button.disabled = false;
+    button.textContent = "🎙️ Try saying it";
+    const messages = {
+      "not-allowed": "Microphone permission was denied. Allow microphone access in your browser settings.",
+      "service-not-allowed": "The browser's speech recognition service isn't available.",
+      "no-speech": "No speech was detected. Try again and speak clearly.",
+      "audio-capture": "No microphone could be accessed.",
+      network: "Speech recognition needs a network connection in this browser.",
+      "language-not-supported": "Malayalam speech recognition isn't supported by this browser.",
+    };
+    setPronunciationFeedback(messages[event.error] || "Speech recognition failed. Please try again.", "error");
+  };
+  recognition.onend = () => {
+    if (activeRecognition !== recognition) return;
+    activeRecognition = null;
+    button.disabled = false;
+    button.textContent = "🎙️ Try saying it";
+    setPronunciationFeedback("No clear word was recognized. Try again.", "error");
+  };
+
+  try {
+    recognition.start();
+  } catch (error) {
+    activeRecognition = null;
+    button.disabled = false;
+    button.textContent = "🎙️ Try saying it";
+    setPronunciationFeedback(`Couldn't start microphone practice (${error.name}).`, "error");
+  }
+}
+
+function renderCard() {
+  stopPronunciation();
+  const card = activeLesson.cards[cardIndex];
+  const totalSteps = activeLesson.cards.length + activeLesson.questions.length;
+  app.innerHTML = `
+    <section class="lesson-screen">
+      ${lessonProgressMarkup(cardIndex + 1, totalSteps)}
+      <p class="eyebrow">${escapeHtml(activeLesson.title)} · New word</p>
+      <h1 class="lesson-prompt">Read this in Malayalam</h1>
+      <article class="word-card">
+        <p class="word-malayalam" lang="ml">${escapeHtml(card.word)}</p>
+        <p class="word-roman">${escapeHtml(card.roman)}</p>
+        <p class="word-meaning">${escapeHtml(card.meaning)}</p>
+        <div class="pronunciation-controls">
+          <button class="button secondary" id="play-pronunciation" type="button">🔊 Hear it</button>
+          <button class="button secondary" id="practice-pronunciation" type="button">🎙️ Try saying it</button>
+        </div>
+        <p class="pronunciation-feedback" id="pronunciation-feedback" aria-live="polite"></p>
+        <p class="privacy-note">This is an approximate browser speech-recognition check, not a pronunciation score. Your browser may process microphone audio with its speech service; Nila doesn't store recordings.</p>
+      </article>
+      <div class="lesson-footer"><button class="button" id="next-card">${cardIndex === activeLesson.cards.length - 1 ? "Practice these words" : "Got it"}</button></div>
+    </section>`;
+  wireExit();
+  document.querySelector("#play-pronunciation").addEventListener("click", () => playPronunciation(card));
+  document.querySelector("#practice-pronunciation").addEventListener("click", () => listenForPronunciation(card));
+  document.querySelector("#next-card").addEventListener("click", () => {
+    if (cardIndex < activeLesson.cards.length - 1) {
+      cardIndex += 1;
+      renderCard();
+    } else {
+      renderQuestion();
+    }
+  });
+}
+
+function renderQuestion() {
+  answerLocked = false;
+  const question = activeLesson.questions[questionIndex];
+  const step = activeLesson.cards.length + questionIndex + 1;
+  app.innerHTML = `
+    <section class="lesson-screen">
+      ${lessonProgressMarkup(step, activeLesson.cards.length + activeLesson.questions.length)}
+      <p class="eyebrow">${escapeHtml(activeLesson.title)} · Quick practice</p>
+      <p class="quiz-prompt">Choose the best answer</p>
+      <h1 class="quiz-question">${escapeHtml(question.prompt)}</h1>
+      <div class="quiz-answers" role="group" aria-label="Answer choices">
+        ${question.choices.map((choice, index) => `
+          <button class="answer${question.script ? " malayalam" : ""}" data-choice="${index}" ${question.script ? 'lang="ml"' : ""}>${escapeHtml(choice)}</button>
+        `).join("")}
+      </div>
+      <p class="feedback" id="feedback" aria-live="polite"></p>
+      <div class="quiz-footer"><button class="button" id="continue" disabled>${questionIndex === activeLesson.questions.length - 1 ? "Finish lesson" : "Continue"}</button></div>
+    </section>`;
+  wireExit();
+
+  const buttons = [...app.querySelectorAll(".answer")];
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (answerLocked) return;
+      answerLocked = true;
+      const selected = question.choices[Number(button.dataset.choice)];
+      const isCorrect = selected === question.answer;
+      if (isCorrect) correctAnswers += 1;
+      buttons.forEach((option) => {
+        option.disabled = true;
+        if (option.textContent === question.answer) option.classList.add("correct");
+      });
+      if (!isCorrect) button.classList.add("incorrect");
+      const feedback = document.querySelector("#feedback");
+      feedback.className = `feedback ${isCorrect ? "good" : "try-again"}`;
+      feedback.textContent = isCorrect ? "Correct! Nice work." : `Not quite. The answer is ${question.answer}.`;
+      document.querySelector("#continue").disabled = false;
+    });
+  });
+  document.querySelector("#continue").addEventListener("click", () => {
+    if (questionIndex < activeLesson.questions.length - 1) {
+      questionIndex += 1;
+      renderQuestion();
+    } else {
+      finishLesson();
+    }
+  });
+}
+
+function finishLesson() {
+  const isNewCompletion = !progress.completedLessons.includes(activeLesson.id);
+  const earnedXp = correctAnswers * 10 + (isNewCompletion ? 20 : 0);
+  progress.xp += earnedXp;
+  if (isNewCompletion) progress.completedLessons.push(activeLesson.id);
+
+  const today = localDateKey(new Date());
+  if (progress.lastStudyDate !== today) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yesterdayKey = localDateKey(yesterday);
+    progress.streak = progress.lastStudyDate === yesterdayKey ? progress.streak + 1 : 1;
+    progress.lastStudyDate = today;
+  }
+  saveProgress();
+  renderComplete(earnedXp);
+}
+
+function renderComplete(earnedXp) {
+  app.innerHTML = `
+    <section class="complete-screen">
+      <div class="complete-emoji" aria-hidden="true">🎉</div>
+      <p class="eyebrow">Lesson complete</p>
+      <h1>നന്നായി! Well done!</h1>
+      <p class="complete-summary">You finished <strong>${escapeHtml(activeLesson.title)}</strong>. Every new word is a step closer to a real conversation.</p>
+      <div class="score-card">
+        <div><strong>+${earnedXp} ✨</strong><span>XP earned</span></div>
+        <div><strong>${correctAnswers}/${activeLesson.questions.length}</strong><span>answers correct</span></div>
+        <div><strong>${progress.streak} 🔥</strong><span>day streak</span></div>
+      </div>
+      <div class="complete-actions">
+        <button class="button secondary" id="review-lesson">Review lesson</button>
+        <button class="button" id="back-home">Back to path</button>
+      </div>
+    </section>`;
+  document.querySelector("#review-lesson").addEventListener("click", () => startLesson(activeLesson.id));
+  document.querySelector("#back-home").addEventListener("click", renderHome);
+}
+
+updateStats();
+renderHome();
+
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  navigator.serviceWorker.addEventListener("controllerchange", () => window.location.reload());
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
