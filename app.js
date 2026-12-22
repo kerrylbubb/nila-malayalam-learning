@@ -18,6 +18,8 @@ const lessons = [
       { prompt: "What does “illa” mean?", choices: ["No", "Hello", "Thank you"], answer: "No" },
       { prompt: "Which Malayalam word matches “nandi”?", choices: ["അതെ", "നന്ദി", "ഇല്ല"], answer: "നന്ദി", script: true },
       { prompt: "Choose the pair meaning “Yes, No” in that order.", choices: ["അതെ, ഇല്ല", "ഇല്ല, അതെ", "അതെ, നന്ദി"], answer: "അതെ, ഇല്ല", script: true },
+      { prompt: "Translate “അതെ, നന്ദി” in order.", choices: ["Yes, thank you", "No, thank you", "Thank you, yes"], answer: "Yes, thank you" },
+      { prompt: "Which phrase means “No, thank you”?", choices: ["ഇല്ല, നന്ദി", "അതെ, നന്ദി", "നമസ്കാരം, നന്ദി"], answer: "ഇല്ല, നന്ദി", script: true },
       { prompt: "What does “ഇല്ല, നന്ദി” mean?", choices: ["No, thank you", "Yes, hello", "Thank you, no"], answer: "No, thank you" },
       { prompt: "Choose the Malayalam for “Hello, thank you”.", choices: ["നമസ്കാരം, നന്ദി", "നന്ദി, ഇല്ല", "അതെ, നമസ്കാരം"], answer: "നമസ്കാരം, നന്ദി", script: true },
       { prompt: "Which answer correctly matches both words in “അതെ, ഇല്ല”?", choices: ["Yes, no", "No, yes", "Yes, thank you"], answer: "Yes, no" },
@@ -43,6 +45,9 @@ const lessons = [
       { prompt: "Which Malayalam word matches “nallathu”?", choices: ["സുഖമാണ്", "വളരെ", "നല്ലത്"], answer: "നല്ലത്", script: true },
       { prompt: "Someone asks “സുഖമാണോ?” Which reply means “I'm well”?", choices: ["നല്ലത്", "സുഖമാണ്", "വളരെ"], answer: "സുഖമാണ്", script: true },
       { prompt: "What does “വളരെ നല്ലത്” mean when the words are combined?", choices: ["Very good", "I'm very well", "How are you?"], answer: "Very good", script: true },
+      { prompt: "In “സുഖമാണോ? — സുഖമാണ്”, what does the first speaker ask?", choices: ["How are you?", "Do you want tea?", "Are you saying no?"], answer: "How are you?" },
+      { prompt: "Someone answers “സുഖമാണ്”. Which translation fits?", choices: ["I'm well", "Very good", "How are you?"], answer: "I'm well" },
+      { prompt: "Choose the Malayalam for “very good”.", choices: ["വളരെ നല്ലത്", "നല്ലത് വളരെ", "സുഖമാണോ?"], answer: "വളരെ നല്ലത്", script: true },
       { prompt: "Which word makes “നല്ലത്” mean “very good”?", choices: ["സുഖമാണ്", "വളരെ", "സുഖമാണോ?"], answer: "വളരെ", script: true },
       { prompt: "Choose the best translation of “സുഖമാണോ? — സുഖമാണ്”.", choices: ["How are you? — I'm well.", "I'm well — How are you?", "Very good — Good."], answer: "How are you? — I'm well." },
       { prompt: "Someone says “വളരെ നല്ലത്”. Which meaning fits?", choices: ["Very good", "How are you?", "I'm well"], answer: "Very good" },
@@ -68,6 +73,9 @@ const lessons = [
       { prompt: "Which two words mean “one tea”?", choices: ["ഒരു ചായ", "ചായ വെള്ളം", "വേണം ഒരു"], answer: "ഒരു ചായ", script: true },
       { prompt: "Which phrase combines “water” and “want / need”?", choices: ["ചായ വേണം", "വെള്ളം വേണം", "ഒരു വെള്ളം"], answer: "വെള്ളം വേണം", script: true },
       { prompt: "Choose the phrase combining “one”, “tea”, and “want / need”.", choices: ["ഒരു ചായ വേണം", "വെള്ളം ഒരു ചായ", "വേണം ചായ ഒരു"], answer: "ഒരു ചായ വേണം", script: true },
+      { prompt: "At a cafe, how do you say you want one tea?", choices: ["ഒരു ചായ വേണം", "ഒരു വെള്ളം വേണം", "ചായ വേണം"], answer: "ഒരു ചായ വേണം", script: true },
+      { prompt: "Which phrase asks for water rather than tea?", choices: ["വെള്ളം വേണം", "ചായ വേണം", "ഒരു ചായ"], answer: "വെള്ളം വേണം", script: true },
+      { prompt: "What does “ഒരു വെള്ളം വേണം” mean?", choices: ["I want one water", "I want tea", "How are you?"], answer: "I want one water" },
       { prompt: "Which word means “one” in “ഒരു ചായ വേണം”?", choices: ["ചായ", "ഒരു", "വേണം"], answer: "ഒരു", script: true },
       { prompt: "What does “വെള്ളം വേണം” communicate?", choices: ["I want water", "One tea", "I want tea"], answer: "I want water" },
       { prompt: "Choose the Malayalam for “I want one water.”", choices: ["ഒരു വെള്ളം വേണം", "വെള്ളം ഒരു", "ഒരു ചായ വേണം"], answer: "ഒരു വെള്ളം വേണം", script: true },
@@ -92,6 +100,10 @@ const lessons = [
       { prompt: "Which pair means “No, yes” in that order?", choices: ["അതെ, ഇല്ല", "ഇല്ല, അതെ", "നന്ദി, അതെ"], answer: "ഇല്ല, അതെ", script: true },
       { prompt: "You are answering “No”. Which word do you choose?", choices: ["നന്ദി", "അതെ", "ഇല്ല"], answer: "ഇല്ല", script: true },
       { prompt: "Choose the Malayalam for “Hello, thank you”.", choices: ["നന്ദി, നമസ്കാരം", "നമസ്കാരം, നന്ദി", "അതെ, ഇല്ല"], answer: "നമസ്കാരം, നന്ദി", script: true },
+      { prompt: "Which response says “No, thank you”?", choices: ["ഇല്ല, നന്ദി", "അതെ, നന്ദി", "നമസ്കാരം, അതെ"], answer: "ഇല്ല, നന്ദി", script: true },
+      { prompt: "A friend greets you with “നമസ്കാരം”. Which reply matches the greeting?", choices: ["നമസ്കാരം", "ഇല്ല", "വളരെ"], answer: "നമസ്കാരം", script: true },
+      { prompt: "Answer aloud in Malayalam: “Thank you.”", answer: "നന്ദി", roman: "nandi", spoken: true },
+      { prompt: "Choose the meaning of “നമസ്കാരം, നന്ദി”.", choices: ["Hello, thank you", "Thank you, hello", "Yes, thank you"], answer: "Hello, thank you" },
       { prompt: "Which response says “Yes, thank you”?", choices: ["അതെ, നന്ദി", "ഇല്ല, നന്ദി", "നന്ദി, അതെ"], answer: "അതെ, നന്ദി", script: true },
       { prompt: "What does “നന്ദി, നമസ്കാരം” say in that order?", choices: ["Thank you, hello", "Hello, thank you", "Yes, no"], answer: "Thank you, hello" },
       { prompt: "Choose the pair meaning “No, thank you”.", choices: ["നമസ്കാരം, ഇല്ല", "ഇല്ല, നന്ദി", "നന്ദി, അതെ"], answer: "ഇല്ല, നന്ദി", script: true },
@@ -116,6 +128,10 @@ const lessons = [
       { prompt: "Which word means “good”?", choices: ["സുഖമാണോ?", "വളരെ", "നല്ലത്"], answer: "നല്ലത്", script: true },
       { prompt: "Someone replies “സുഖമാണ്”. How are they?", choices: ["They are well", "They are asking how you are", "They are saying no"], answer: "They are well" },
       { prompt: "Choose the phrase that means “very good”.", choices: ["നല്ലത് സുഖമാണ്", "വളരെ നല്ലത്", "സുഖമാണോ വളരെ"], answer: "വളരെ നല്ലത്", script: true },
+      { prompt: "A asks “സുഖമാണോ?” B replies “സുഖമാണ്.” What does B mean?", choices: ["I'm well", "How are you?", "Very good"], answer: "I'm well" },
+      { prompt: "How do you say “very good” in Malayalam?", choices: ["വളരെ നല്ലത്", "സുഖമാണ്", "നല്ലത് സുഖമാണോ"], answer: "വളരെ നല്ലത്", script: true },
+      { prompt: "Reply aloud in Malayalam: “I'm well.”", answer: "സുഖമാണ്", roman: "sukhamaanu", spoken: true },
+      { prompt: "Say “very good” aloud in Malayalam.", answer: "വളരെ നല്ലത്", roman: "valare nallathu", spoken: true },
       { prompt: "Which word means “very” in “വളരെ നല്ലത്”?", choices: ["നല്ലത്", "സുഖമാണ്", "വളരെ"], answer: "വളരെ", script: true },
       { prompt: "Choose the best reply to “സുഖമാണോ?”", choices: ["സുഖമാണ്", "വളരെ", "നല്ലത്"], answer: "സുഖമാണ്", script: true },
       { prompt: "Put the exchange in the correct order: “How are you?” then “I'm well.”", choices: ["സുഖമാണോ? — സുഖമാണ്", "സുഖമാണ് — സുഖമാണോ?", "വളരെ — നല്ലത്"], answer: "സുഖമാണോ? — സുഖമാണ്", script: true },
@@ -140,6 +156,10 @@ const lessons = [
       { prompt: "In “ഒരു ചായ വേണം”, what does “ഒരു” mean?", choices: ["Water", "One / a", "Want / need"], answer: "One / a" },
       { prompt: "Which phrase asks for water rather than tea?", choices: ["ചായ വേണം", "ഒരു ചായ", "വെള്ളം വേണം"], answer: "വെള്ളം വേണം", script: true },
       { prompt: "Put the words in the order used for “one water, please”.", choices: ["വെള്ളം ഒരു വേണം", "ഒരു വെള്ളം വേണം", "വേണം ഒരു വെള്ളം"], answer: "ഒരു വെള്ളം വേണം", script: true },
+      { prompt: "A customer says “ഒരു ചായ വേണം.” What do they want?", choices: ["One tea", "One water", "A greeting"], answer: "One tea" },
+      { prompt: "Choose the Malayalam for “Hello, I want one tea.”", choices: ["നമസ്കാരം, ഒരു ചായ വേണം", "നന്ദി, വെള്ളം വേണം", "അതെ, ഒരു വെള്ളം"], answer: "നമസ്കാരം, ഒരു ചായ വേണം", script: true },
+      { prompt: "Which request is for water?", choices: ["ഒരു ചായ വേണം", "വെള്ളം വേണം", "നമസ്കാരം, നന്ദി"], answer: "വെള്ളം വേണം", script: true },
+      { prompt: "Say “I want one tea” aloud in Malayalam.", answer: "ഒരു ചായ വേണം", roman: "oru chaaya venam", spoken: true },
       { prompt: "Which phrase means “I want one tea”?", choices: ["ഒരു ചായ വേണം", "ഒരു വെള്ളം വേണം", "ചായ വെള്ളം"], answer: "ഒരു ചായ വേണം", script: true },
       { prompt: "Choose the full phrase for “Hello, I want one tea.”", choices: ["നമസ്കാരം, ഒരു ചായ വേണം", "നന്ദി, വെള്ളം വേണം", "അതെ, ഒരു വെള്ളം"], answer: "നമസ്കാരം, ഒരു ചായ വേണം", script: true },
       { prompt: "A customer says “ഒരു വെള്ളം വേണം”. What do they want?", choices: ["One water", "One tea", "A greeting"], answer: "One water" },
@@ -599,14 +619,19 @@ function normalizeSpeechText(text) {
   return text.normalize("NFC").toLocaleLowerCase().replace(/[\s.,!?;:।]/g, "");
 }
 
-function listenForPronunciation(card) {
+function listenForPronunciation(card, options = {}) {
+  const button = options.button || document.querySelector("#practice-pronunciation");
+  const setFeedback = options.setFeedback || setPronunciationFeedback;
+  const buttonLabel = options.buttonLabel || "🎙️ Try saying it";
+  const instruction = options.instruction || "Say the Malayalam word now…";
+  const onMatch = options.onMatch || (() => {});
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Recognition) {
-    setPronunciationFeedback("Speech recognition isn't supported in this browser. Try a current version of Chrome.", "error");
+    setFeedback("Speech recognition isn't supported in this browser. Try a current version of Chrome.", "error");
     return;
   }
   if (!window.isSecureContext) {
-    setPronunciationFeedback("Microphone practice requires HTTPS or localhost.", "error");
+    setFeedback("Microphone practice requires HTTPS or localhost.", "error");
     return;
   }
 
@@ -617,25 +642,27 @@ function listenForPronunciation(card) {
   recognition.maxAlternatives = 3;
   activeRecognition = recognition;
 
-  const button = document.querySelector("#practice-pronunciation");
   button.disabled = true;
   button.textContent = "Listening…";
-  setPronunciationFeedback("Say the Malayalam word now…");
+  setFeedback(instruction);
 
   recognition.onresult = (event) => {
     if (activeRecognition !== recognition) return;
     const alternatives = Array.from(event.results[0], (result) => result.transcript);
     const heard = alternatives[0] || "";
-    const expected = [card.word, card.roman].map(normalizeSpeechText);
+    const expected = [card.word, card.roman]
+      .filter(Boolean)
+      .map(normalizeSpeechText);
     const matches = alternatives.some((alternative) => expected.includes(normalizeSpeechText(alternative)));
     activeRecognition = null;
     button.disabled = false;
-    button.textContent = "🎙️ Try saying it";
-    setPronunciationFeedback(
+    button.textContent = buttonLabel;
+    if (matches) onMatch();
+    setFeedback(
       matches
         ? `The browser recognized “${heard}”. Nice!`
         : heard
-          ? `The browser heard “${heard}”. It didn't match exactly—listen and try again.`
+          ? `The browser heard “${heard}”. It didn't match exactly—try again.`
           : "No clear word was recognized. Try again.",
       matches ? "success" : "error",
     );
@@ -644,7 +671,7 @@ function listenForPronunciation(card) {
     if (activeRecognition !== recognition) return;
     activeRecognition = null;
     button.disabled = false;
-    button.textContent = "🎙️ Try saying it";
+    button.textContent = buttonLabel;
     const messages = {
       "not-allowed": "Microphone permission was denied. Allow microphone access in your browser settings.",
       "service-not-allowed": "The browser's speech recognition service isn't available.",
@@ -653,14 +680,14 @@ function listenForPronunciation(card) {
       network: "Speech recognition needs a network connection in this browser.",
       "language-not-supported": "Malayalam speech recognition isn't supported by this browser.",
     };
-    setPronunciationFeedback(messages[event.error] || "Speech recognition failed. Please try again.", "error");
+    setFeedback(messages[event.error] || "Speech recognition failed. Please try again.", "error");
   };
   recognition.onend = () => {
     if (activeRecognition !== recognition) return;
     activeRecognition = null;
     button.disabled = false;
-    button.textContent = "🎙️ Try saying it";
-    setPronunciationFeedback("No clear word was recognized. Try again.", "error");
+    button.textContent = buttonLabel;
+    setFeedback("No clear word was recognized. Try again.", "error");
   };
 
   try {
@@ -668,8 +695,8 @@ function listenForPronunciation(card) {
   } catch (error) {
     activeRecognition = null;
     button.disabled = false;
-    button.textContent = "🎙️ Try saying it";
-    setPronunciationFeedback(`Couldn't start microphone practice (${error.name}).`, "error");
+    button.textContent = buttonLabel;
+    setFeedback(`Couldn't start microphone practice (${error.name}).`, "error");
   }
 }
 
@@ -712,41 +739,88 @@ function renderQuestion() {
   answerLocked = false;
   const question = activeLesson.questions[questionIndex];
   const step = activeLesson.cards.length + questionIndex + 1;
-  app.innerHTML = `
-    <section class="lesson-screen">
-      ${lessonProgressMarkup(step, activeLesson.cards.length + activeLesson.questions.length)}
-      <p class="eyebrow">${escapeHtml(activeLesson.title)} · Quick practice</p>
-      <p class="quiz-prompt">Choose the best answer</p>
-      <h1 class="quiz-question">${escapeHtml(question.prompt)}</h1>
+  const answerMarkup = question.spoken
+    ? `
+      <div class="oral-controls">
+        <button class="button secondary" id="speak-answer" type="button">🎙️ Say your answer</button>
+        <button class="button secondary" id="reveal-answer" type="button">Show answer and continue</button>
+      </div>
+      <p class="privacy-note">Speech recognition compares a transcript, not pronunciation quality. Your browser may process microphone audio with its speech service; Nila doesn't save recordings.</p>`
+    : `
       <div class="quiz-answers" role="group" aria-label="Answer choices">
         ${question.choices.map((choice, index) => `
           <button class="answer${question.script ? " malayalam" : ""}" data-choice="${index}" ${question.script ? 'lang="ml"' : ""}>${escapeHtml(choice)}</button>
         `).join("")}
-      </div>
+      </div>`;
+  app.innerHTML = `
+    <section class="lesson-screen">
+      ${lessonProgressMarkup(step, activeLesson.cards.length + activeLesson.questions.length)}
+      <p class="eyebrow">${escapeHtml(activeLesson.title)} · Quick practice</p>
+      <p class="quiz-prompt">${question.spoken ? "Speak your answer" : "Choose the best answer"}</p>
+      <h1 class="quiz-question">${escapeHtml(question.prompt)}</h1>
+      ${answerMarkup}
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <div class="quiz-footer"><button class="button" id="continue" disabled>${questionIndex === activeLesson.questions.length - 1 ? "Finish lesson" : "Continue"}</button></div>
     </section>`;
   wireExit();
 
-  const buttons = [...app.querySelectorAll(".answer")];
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      if (answerLocked) return;
-      answerLocked = true;
-      const selected = question.choices[Number(button.dataset.choice)];
-      const isCorrect = selected === question.answer;
-      if (isCorrect) correctAnswers += 1;
-      buttons.forEach((option) => {
-        option.disabled = true;
-        if (option.textContent === question.answer) option.classList.add("correct");
-      });
-      if (!isCorrect) button.classList.add("incorrect");
-      const feedback = document.querySelector("#feedback");
-      feedback.className = `feedback ${isCorrect ? "good" : "try-again"}`;
-      feedback.textContent = isCorrect ? "Correct! Nice work." : `Not quite. The answer is ${question.answer}.`;
-      document.querySelector("#continue").disabled = false;
+  if (question.spoken) {
+    const microphoneButton = document.querySelector("#speak-answer");
+    const revealButton = document.querySelector("#reveal-answer");
+    const feedback = document.querySelector("#feedback");
+    const continueButton = document.querySelector("#continue");
+    const setQuizFeedback = (message, state = "") => {
+      feedback.className = `feedback${state === "success" ? " good" : state === "error" ? " try-again" : ""}`;
+      feedback.textContent = message;
+    };
+    microphoneButton.addEventListener("click", () => {
+      listenForPronunciation(
+        { word: question.answer, roman: question.roman },
+        {
+          button: microphoneButton,
+          buttonLabel: "🎙️ Try again",
+          instruction: "Say your Malayalam answer now…",
+          onMatch: () => {
+            if (answerLocked) return;
+            answerLocked = true;
+            correctAnswers += 1;
+            revealButton.disabled = true;
+            continueButton.disabled = false;
+          },
+          setFeedback: setQuizFeedback,
+        },
+      );
     });
-  });
+    revealButton.addEventListener("click", () => {
+      if (answerLocked) return;
+      stopPronunciation();
+      answerLocked = true;
+      microphoneButton.disabled = true;
+      revealButton.disabled = true;
+      setQuizFeedback(`Answer: ${question.answer}. This self-check doesn't add to your correct-answer points.`);
+      continueButton.disabled = false;
+    });
+  } else {
+    const buttons = [...app.querySelectorAll(".answer")];
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        if (answerLocked) return;
+        answerLocked = true;
+        const selected = question.choices[Number(button.dataset.choice)];
+        const isCorrect = selected === question.answer;
+        if (isCorrect) correctAnswers += 1;
+        buttons.forEach((option) => {
+          option.disabled = true;
+          if (option.textContent === question.answer) option.classList.add("correct");
+        });
+        if (!isCorrect) button.classList.add("incorrect");
+        const feedback = document.querySelector("#feedback");
+        feedback.className = `feedback ${isCorrect ? "good" : "try-again"}`;
+        feedback.textContent = isCorrect ? "Correct! Nice work." : `Not quite. The answer is ${question.answer}.`;
+        document.querySelector("#continue").disabled = false;
+      });
+    });
+  }
   document.querySelector("#continue").addEventListener("click", () => {
     if (questionIndex < activeLesson.questions.length - 1) {
       questionIndex += 1;

@@ -324,6 +324,7 @@ h1 {
 
 .quiz-prompt { margin-bottom: 7px; color: var(--muted); font-size: .92rem; }
 .quiz-answers { display: grid; gap: 11px; }
+.oral-controls { display: flex; flex-wrap: wrap; gap: 10px; }
 .answer {
   min-height: 58px;
   padding: 12px 16px;
