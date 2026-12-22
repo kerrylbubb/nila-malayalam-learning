@@ -166,8 +166,188 @@ const lessons = [
     ],
   },
   {
-    id: "small-talk-call",
+    id: "time-for-plans",
     level: 7,
+    title: "Time for plans",
+    description: "Talk about today, tomorrow, and the weekend.",
+    icon: "🗓️",
+    cards: [
+      { word: "ഇന്ന്", roman: "innu", meaning: "Today" },
+      { word: "നാളെ", roman: "naale", meaning: "Tomorrow" },
+      { word: "ഈ വാരാന്ത്യത്തിൽ", roman: "ee vaaranthyatthil", meaning: "This weekend" },
+    ],
+    questions: [
+      { prompt: "Which word means “tomorrow”?", choices: ["ഇന്ന്", "നാളെ", "വാരാന്ത്യം"], answer: "നാളെ", script: true },
+      { prompt: "Choose “today” in Malayalam.", choices: ["നാളെ", "ഇന്ന്", "ഈ വാരാന്ത്യത്തിൽ"], answer: "ഇന്ന്", script: true },
+      { prompt: "What does “ഈ വാരാന്ത്യത്തിൽ” mean?", choices: ["Today", "Tomorrow", "This weekend"], answer: "This weekend" },
+      { prompt: "Say “tomorrow” aloud in Malayalam.", answer: "നാളെ", roman: "naale", spoken: true },
+    ],
+  },
+  {
+    id: "weekend-activities",
+    level: 8,
+    title: "Weekend activities",
+    description: "Say where you might spend a quiet day.",
+    icon: "🏡",
+    cards: [
+      { word: "വീട്ടിൽ", roman: "veettil", meaning: "At home" },
+      { word: "വിശ്രമിക്കുക", roman: "vishramikkuka", meaning: "To rest / relax" },
+      { word: "നടക്കാൻ", roman: "nadakkaan", meaning: "To walk" },
+    ],
+    questions: [
+      { prompt: "What does “വീട്ടിൽ” mean?", choices: ["At home", "At a cafe", "Tomorrow"], answer: "At home" },
+      { prompt: "Choose the Malayalam word meaning “to relax”.", choices: ["നടക്കാൻ", "വിശ്രമിക്കുക", "വീട്ടിൽ"], answer: "വിശ്രമിക്കുക", script: true },
+      { prompt: "Which word means “to walk”?", choices: ["വിശ്രമിക്കുക", "വാരാന്ത്യം", "നടക്കാൻ"], answer: "നടക്കാൻ", script: true },
+      { prompt: "Say “at home” aloud in Malayalam.", answer: "വീട്ടിൽ", roman: "veettil", spoken: true },
+    ],
+  },
+  {
+    id: "movie-plans",
+    level: 9,
+    title: "Make a movie plan",
+    description: "Build a simple sentence about watching a movie.",
+    icon: "🎬",
+    cards: [
+      { word: "സിനിമ", roman: "cinema", meaning: "Movie / film" },
+      { word: "കാണാൻ", roman: "kaanaan", meaning: "To see / watch" },
+      { word: "പോകുന്നു", roman: "pokunnu", meaning: "Am going" },
+    ],
+    questions: [
+      { prompt: "What does “സിനിമ” mean?", choices: ["Dinner", "Movie", "Weekend"], answer: "Movie" },
+      { prompt: "Choose the word meaning “to watch”.", choices: ["പോകുന്നു", "കാണാൻ", "ഇഷ്ടമാണ്"], answer: "കാണാൻ", script: true },
+      { prompt: "Which phrase means “I'm going to watch a movie”?", choices: ["ഞാൻ സിനിമ കാണാൻ പോകുന്നു.", "എനിക്ക് ചായ വേണം.", "ഞാൻ വീട്ടിൽ വിശ്രമിക്കുന്നു."], answer: "ഞാൻ സിനിമ കാണാൻ പോകുന്നു.", script: true },
+      { prompt: "Say “movie” aloud in Malayalam.", answer: "സിനിമ", roman: "cinema", spoken: true },
+    ],
+  },
+  {
+    id: "talk-about-likes",
+    level: 10,
+    title: "Talk about what you like",
+    description: "Share the activities and movies you enjoy.",
+    icon: "⭐",
+    cards: [
+      { word: "എനിക്ക്", roman: "enikku", meaning: "To me / I (in “I like…”)" },
+      { word: "ഇഷ്ടമാണ്", roman: "ishtamaanu", meaning: "Like / is liked" },
+      { word: "സിനിമകൾ", roman: "cinemakal", meaning: "Movies" },
+    ],
+    questions: [
+      { prompt: "Which phrase means “I like movies”?", choices: ["എനിക്ക് സിനിമകൾ ഇഷ്ടമാണ്.", "സിനിമ കാണാൻ പോകുന്നു.", "ഇന്ന് രാത്രി അത്താഴം."], answer: "എനിക്ക് സിനിമകൾ ഇഷ്ടമാണ്.", script: true },
+      { prompt: "In “എനിക്ക് സിനിമകൾ ഇഷ്ടമാണ്”, which word means “movies”?", choices: ["എനിക്ക്", "സിനിമകൾ", "ഇഷ്ടമാണ്"], answer: "സിനിമകൾ", script: true },
+      { prompt: "What does “ഇഷ്ടമാണ്” express in “എനിക്ക് സിനിമകൾ ഇഷ്ടമാണ്”?", choices: ["I am going", "I like it", "Tomorrow"], answer: "I like it" },
+      { prompt: "Say “I like movies” aloud in Malayalam.", answer: "എനിക്ക് സിനിമകൾ ഇഷ്ടമാണ്", roman: "enikku cinemakal ishtamaanu", spoken: true },
+    ],
+  },
+  {
+    id: "dinner-time",
+    level: 11,
+    title: "Talk about dinner",
+    description: "Ask what to make for dinner tonight.",
+    icon: "🍽️",
+    cards: [
+      { word: "ഇന്ന് രാത്രി", roman: "innu raathri", meaning: "Tonight" },
+      { word: "അത്താഴം", roman: "aththaazham", meaning: "Dinner" },
+      { word: "പാചകം", roman: "paachakam", meaning: "Cooking" },
+    ],
+    questions: [
+      { prompt: "What does “ഇന്ന് രാത്രി” mean?", choices: ["This weekend", "Tonight", "Tomorrow morning"], answer: "Tonight" },
+      { prompt: "Choose the Malayalam word for “dinner”.", choices: ["അത്താഴം", "സിനിമ", "വാരാന്ത്യം"], answer: "അത്താഴം", script: true },
+      { prompt: "Which word is about cooking?", choices: ["പോകുന്നു", "പാചകം", "നാളെ"], answer: "പാചകം", script: true },
+      { prompt: "What does “ഇന്ന് രാത്രി എന്ത് പാചകം ചെയ്യാം?” ask?", choices: ["What shall we cook tonight?", "Do you like movies?", "Are you going home tomorrow?"], answer: "What shall we cook tonight?" },
+    ],
+  },
+  {
+    id: "dinner-foods",
+    level: 12,
+    title: "Choose something to eat",
+    description: "Recognize a few familiar dinner foods.",
+    icon: "🥘",
+    cards: [
+      { word: "ദോശ", roman: "dosha", meaning: "Dosa" },
+      { word: "അരി", roman: "ari", meaning: "Rice" },
+      { word: "കറി", roman: "kari", meaning: "Curry" },
+    ],
+    questions: [
+      { prompt: "Which word means “dosa”?", choices: ["കറി", "ദോശ", "അരി"], answer: "ദോശ", script: true },
+      { prompt: "What does “അരി” mean?", choices: ["Rice", "Curry", "Tea"], answer: "Rice" },
+      { prompt: "Choose “curry” in Malayalam.", choices: ["ദോശ", "അരി", "കറി"], answer: "കറി", script: true },
+      { prompt: "Your friend suggests “ദോശ”. What food are they suggesting?", choices: ["Dosa", "Rice", "Curry"], answer: "Dosa" },
+    ],
+  },
+  {
+    id: "cook-together",
+    level: 13,
+    title: "Cook something together",
+    description: "Invite someone to make and eat dinner with you.",
+    icon: "👩‍🍳",
+    cards: [
+      { word: "നമുക്ക്", roman: "namukku", meaning: "Let's / we (together)" },
+      { word: "ഉണ്ടാക്കാം", roman: "undaakkaam", meaning: "Let's make" },
+      { word: "കഴിക്കാം", roman: "kazhikkaam", meaning: "Let's eat" },
+    ],
+    questions: [
+      { prompt: "Which word means “let's make”?", choices: ["നമുക്ക്", "കഴിക്കാം", "ഉണ്ടാക്കാം"], answer: "ഉണ്ടാക്കാം", script: true },
+      { prompt: "What does “കഴിക്കാം” mean?", choices: ["Let's eat", "Let's watch", "Let's go"], answer: "Let's eat" },
+      { prompt: "Choose the phrase meaning “Let's make dosa.”", choices: ["നമുക്ക് ദോശ ഉണ്ടാക്കാം.", "നമുക്ക് സിനിമ കാണാം.", "ഇന്ന് രാത്രി അത്താഴം."], answer: "നമുക്ക് ദോശ ഉണ്ടാക്കാം.", script: true },
+      { prompt: "Say “Let's make dosa” aloud in Malayalam.", answer: "നമുക്ക് ദോശ ഉണ്ടാക്കാം", roman: "namukku dosha undaakkaam", spoken: true },
+    ],
+  },
+  {
+    id: "offer-a-drink",
+    level: 14,
+    title: "Offer someone a drink",
+    description: "Ask a friend if they would like tea or water.",
+    icon: "🫖",
+    cards: [
+      { word: "നിനക്ക്", roman: "ninakku", meaning: "To you (informal)" },
+      { word: "വേണോ", roman: "veno", meaning: "Would you like? / Do you want?" },
+      { word: "ചായ", roman: "chaaya", meaning: "Tea" },
+    ],
+    questions: [
+      { prompt: "What does “വേണോ?” turn a request into?", choices: ["A question like “Would you like…?”", "A greeting", "A past-tense statement"], answer: "A question like “Would you like…?”" },
+      { prompt: "Choose the Malayalam question “Would you like tea?”", choices: ["നിനക്ക് ചായ വേണോ?", "ഒരു ചായ വേണം.", "ചായ കാണാൻ."], answer: "നിനക്ക് ചായ വേണോ?", script: true },
+      { prompt: "In “നിനക്ക് ചായ വേണോ?”, what is being offered?", choices: ["Water", "Tea", "Dinner"], answer: "Tea" },
+      { prompt: "Say “Would you like tea?” aloud in Malayalam.", answer: "നിനക്ക് ചായ വേണോ", roman: "ninakku chaaya veno", spoken: true },
+    ],
+  },
+  {
+    id: "invite-to-a-movie",
+    level: 15,
+    title: "Invite a friend out",
+    description: "Turn a movie plan into a friendly invitation.",
+    icon: "🍿",
+    cards: [
+      { word: "കൂടെ", roman: "koode", meaning: "Together / with" },
+      { word: "പോകാമോ?", roman: "pokaamo?", meaning: "Shall we go? / Can we go?" },
+      { word: "നാളെ", roman: "naale", meaning: "Tomorrow" },
+    ],
+    questions: [
+      { prompt: "What does “കൂടെ” add to an invitation?", choices: ["Together / with", "Tomorrow", "Dinner"], answer: "Together / with" },
+      { prompt: "Choose the question meaning “Shall we go?”", choices: ["പോകുന്നു.", "പോകാമോ?", "പോകാൻ."], answer: "പോകാമോ?", script: true },
+      { prompt: "What does “നാളെ സിനിമ കാണാൻ പോകാമോ?” mean?", choices: ["Shall we go watch a movie tomorrow?", "I watched a movie yesterday.", "What shall we cook tonight?"], answer: "Shall we go watch a movie tomorrow?" },
+      { prompt: "Say “Shall we go tomorrow?” aloud in Malayalam.", answer: "നാളെ പോകാമോ", roman: "naale pokaamo", spoken: true },
+    ],
+  },
+  {
+    id: "plan-dinner",
+    level: 16,
+    title: "Plan dinner together",
+    description: "Combine questions, food, and invitations into a short exchange.",
+    icon: "🍲",
+    cards: [
+      { word: "എന്ത്", roman: "enthu", meaning: "What" },
+      { word: "ഇന്ന് രാത്രി", roman: "innu raathri", meaning: "Tonight" },
+      { word: "ഉണ്ടാക്കാം", roman: "undaakkaam", meaning: "Let's make" },
+    ],
+    questions: [
+      { prompt: "What does “എന്ത്” mean?", choices: ["When", "What", "Where"], answer: "What" },
+      { prompt: "Choose the natural question “What shall we cook tonight?”", choices: ["ഇന്ന് രാത്രി എന്ത് പാചകം ചെയ്യാം?", "നാളെ സിനിമ കാണാൻ പോകാമോ?", "നിനക്ക് ചായ വേണോ?"], answer: "ഇന്ന് രാത്രി എന്ത് പാചകം ചെയ്യാം?", script: true },
+      { prompt: "Your friend asks “ഇന്ന് രാത്രി എന്ത് പാചകം ചെയ്യാം?” Which answer suggests making dosa?", choices: ["നമുക്ക് ദോശ ഉണ്ടാക്കാം.", "സിനിമ കാണാൻ പോകുന്നു.", "നിനക്ക് ചായ വേണോ?"], answer: "നമുക്ക് ദോശ ഉണ്ടാക്കാം.", script: true },
+      { prompt: "Say “What shall we cook tonight?” aloud in Malayalam.", answer: "ഇന്ന് രാത്രി എന്ത് പാചകം ചെയ്യാം", roman: "innu raathri enthu paachakam cheyyaam", spoken: true },
+    ],
+  },
+  {
+    id: "small-talk-call",
+    level: 17,
     title: "Small-talk video call",
     description: "Practice chatting about weekend plans and dinner.",
     icon: "📹",
@@ -353,7 +533,10 @@ function escapeHtml(value) {
 function renderHome() {
   stopPronunciation();
   activeLesson = null;
-  const nextLessonIndex = lessons.findIndex((lesson) => !progress.completedLessons.includes(lesson.id));
+  const pathLessons = lessons.filter((lesson) => !lesson.callSimulation);
+  const nextLessonIndex = pathLessons.findIndex((lesson) => !progress.completedLessons.includes(lesson.id));
+  const completedPathLessons = pathLessons.filter((lesson) => progress.completedLessons.includes(lesson.id)).length;
+  const callCompleted = progress.completedLessons.includes("small-talk-call");
   app.innerHTML = `
     <section class="welcome">
       <p class="eyebrow">A little Malayalam, every day</p>
@@ -363,10 +546,10 @@ function renderHome() {
     <section aria-labelledby="path-title">
       <div class="path-heading">
         <h2 id="path-title">Your learning path</h2>
-        <span>${progress.completedLessons.length} of ${lessons.length} lessons</span>
+        <span>${completedPathLessons} of ${pathLessons.length} lessons</span>
       </div>
       <div class="lesson-list">
-        ${lessons.map((lesson, index) => {
+        ${pathLessons.map((lesson, index) => {
           const completed = progress.completedLessons.includes(lesson.id);
           const locked = !completed && index > nextLessonIndex;
           return `
@@ -374,9 +557,7 @@ function renderHome() {
               <span class="lesson-icon" aria-hidden="true">${lesson.icon}</span>
               <div>
                 <h3 class="lesson-title">${escapeHtml(lesson.title)}</h3>
-                <p class="lesson-meta">${lesson.callSimulation
-                  ? `Level ${lesson.level} · ${lesson.questions.length} call turns · about 5 min`
-                  : `Level ${lesson.level} · ${lesson.cards.length} words · about 3 min`}</p>
+                <p class="lesson-meta">Level ${lesson.level} · ${lesson.cards.length} words · about 3 min</p>
               </div>
               ${locked
                 ? '<span class="lesson-state locked">🔒 Locked</span>'
@@ -385,6 +566,13 @@ function renderHome() {
           `;
         }).join("")}
       </div>
+      <article class="script-callout call-callout">
+        <div>
+          <h3>Small-talk video call</h3>
+          <p>Practice weekend plans and dinner with Maya. Available anytime.</p>
+        </div>
+        <button class="button secondary" id="open-small-talk-call" type="button">${callCompleted ? "Replay call" : "Start call"}</button>
+      </article>
       <article class="script-callout">
         <div>
           <h3>Explore Malayalam letters</h3>
@@ -397,6 +585,7 @@ function renderHome() {
   app.querySelectorAll(".lesson-start").forEach((button) => {
     button.addEventListener("click", () => startLesson(button.dataset.lesson));
   });
+  document.querySelector("#open-small-talk-call").addEventListener("click", () => startLesson("small-talk-call"));
   document.querySelector("#open-script-explorer").addEventListener("click", () => renderScriptExplorer());
 }
 
