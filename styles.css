@@ -370,14 +370,11 @@ h1 {
   width: 76px;
   height: 76px;
   place-items: center;
-  border: 3px solid rgba(255, 255, 255, .7);
-  border-radius: 50%;
-  background: #f1d2b8;
-  box-shadow: 0 0 0 7px rgba(255, 255, 255, .12);
-  overflow: hidden;
+  font-size: 3.3rem;
   animation: call-pulse 2.6s ease-in-out infinite;
 }
-.call-avatar svg { display: block; width: 100%; height: 100%; }
+.call-avatar::before { content: "👩🏽‍🦱"; }
+.call-avatar svg { display: none; }
 .call-person { margin: 13px 0 2px; font-size: 1rem; font-weight: 800; }
 .call-person-role { margin: 0; color: rgba(255, 255, 255, .78); font-size: .78rem; }
 .call-waveform { display: flex; height: 18px; align-items: center; gap: 4px; margin-top: 10px; }
