@@ -1003,7 +1003,39 @@ function renderQuestion() {
           <span class="call-turn">Turn ${questionIndex + 1} of ${activeLesson.questions.length}</span>
         </div>
         <div class="call-stage">
-          <div class="call-avatar" aria-hidden="true">👩</div>
+          <div class="call-avatar" aria-hidden="true">
+            <svg viewBox="0 0 96 96" role="presentation">
+              <defs>
+                <clipPath id="maya-avatar-clip"><circle cx="48" cy="48" r="46" /></clipPath>
+              </defs>
+              <g clip-path="url(#maya-avatar-clip)">
+                <circle cx="48" cy="48" r="46" fill="#e9cbb3" />
+                <path d="M11 99c2-20 13-31 31-34h12c18 3 29 14 31 34" fill="#315c4d" />
+                <path d="m41 62 7 11 8-11 12 7-14 30H39L27 69z" fill="#fff9e9" />
+                <path d="m27 67 21 9 21-9 4 5-18 37H40L23 72z" fill="#c59a43" />
+                <path d="m30 70 18 8-12 26h-6L21 75z" fill="#fff9e9" />
+                <path d="M39 54h18v14c-5 7-13 7-18 0z" fill="#986047" />
+                <path d="M28 34c0-17 8-27 21-27 15 0 23 12 22 29l-4 23-10 8H38l-9-9z" fill="#29201d" />
+                <path d="M31 34c0-14 7-23 18-23 12 0 19 9 18 23l-2 17c-1 11-8 18-16 18s-15-7-16-18z" fill="#a96e50" />
+                <path d="M30 37c-2-15 5-30 20-30 15 0 23 12 21 29l-8-10c-6 1-13-2-17-7-3 6-8 9-16 10z" fill="#29201d" />
+                <path d="M31 36c-4 4-4 12 1 15M66 36c4 4 4 12-1 15" fill="none" stroke="#29201d" stroke-width="5" stroke-linecap="round" />
+                <path d="M39 43h4m10 0h4" fill="none" stroke="#35231e" stroke-width="2.5" stroke-linecap="round" />
+                <path d="m47 45-2 8 4 1" fill="none" stroke="#86553f" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M42 59c3 3 8 3 11 0" fill="none" stroke="#713e36" stroke-width="2" stroke-linecap="round" />
+                <circle cx="49" cy="35" r="1.5" fill="#b84c43" />
+                <path d="M65 19c-2 9-1 16 3 22 3-9 2-17-3-22z" fill="#29201d" />
+                <g fill="#fffdf5" stroke="#e5d7bd" stroke-width=".7">
+                  <circle cx="69" cy="25" r="3" /><circle cx="74" cy="27" r="3" />
+                  <circle cx="70" cy="31" r="3" /><circle cx="76" cy="33" r="3" />
+                  <circle cx="72" cy="37" r="3" />
+                </g>
+                <g fill="#d2a848">
+                  <circle cx="48" cy="82" r="1.4" /><circle cx="45" cy="87" r="1.4" />
+                  <circle cx="42" cy="92" r="1.4" /><circle cx="58" cy="81" r="1.4" />
+                </g>
+              </g>
+            </svg>
+          </div>
           <p class="call-person">Maya</p>
           <p class="call-person-role">Malayalam practice partner</p>
           <div class="call-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
