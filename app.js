@@ -1003,7 +1003,7 @@ function renderQuestion() {
           <span class="call-turn">Turn ${questionIndex + 1} of ${activeLesson.questions.length}</span>
         </div>
         <div class="call-stage">
-          <div class="call-avatar" aria-hidden="true">
+          <div class="call-avatar" aria-hidden="true">👩🏽‍🦱
             <svg viewBox="0 0 96 96" role="presentation">
               <defs>
                 <clipPath id="maya-avatar-clip"><circle cx="48" cy="48" r="46" /></clipPath>
