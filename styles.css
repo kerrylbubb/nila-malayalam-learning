@@ -373,7 +373,6 @@ h1 {
   font-size: 3.3rem;
   animation: call-pulse 2.6s ease-in-out infinite;
 }
-.call-avatar svg { display: none; }
 .call-person { margin: 13px 0 2px; font-size: 1rem; font-weight: 800; }
 .call-person-role { margin: 0; color: rgba(255, 255, 255, .78); font-size: .78rem; }
 .call-waveform { display: flex; height: 18px; align-items: center; gap: 4px; margin-top: 10px; }
