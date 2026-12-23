@@ -534,7 +534,6 @@ function renderHome() {
   stopPronunciation();
   activeLesson = null;
   const pathLessons = lessons.filter((lesson) => !lesson.callSimulation);
-  const nextLessonIndex = pathLessons.findIndex((lesson) => !progress.completedLessons.includes(lesson.id));
   const completedPathLessons = pathLessons.filter((lesson) => progress.completedLessons.includes(lesson.id)).length;
   const callCompleted = progress.completedLessons.includes("small-talk-call");
   app.innerHTML = `
@@ -549,9 +548,8 @@ function renderHome() {
         <span>${completedPathLessons} of ${pathLessons.length} lessons</span>
       </div>
       <div class="lesson-list">
-        ${pathLessons.map((lesson, index) => {
+        ${pathLessons.map((lesson) => {
           const completed = progress.completedLessons.includes(lesson.id);
-          const locked = !completed && index > nextLessonIndex;
           return `
             <article class="lesson-tile">
               <span class="lesson-icon" aria-hidden="true">${lesson.icon}</span>
@@ -559,9 +557,7 @@ function renderHome() {
                 <h3 class="lesson-title">${escapeHtml(lesson.title)}</h3>
                 <p class="lesson-meta">Level ${lesson.level} · ${lesson.cards.length} words · about 3 min</p>
               </div>
-              ${locked
-                ? '<span class="lesson-state locked">🔒 Locked</span>'
-                : `<button class="button lesson-start" data-lesson="${lesson.id}" aria-label="${completed ? "Review" : "Start"} ${escapeHtml(lesson.title)}">${completed ? "Review" : "Start"}</button>`}
+              <button class="button lesson-start" data-lesson="${lesson.id}" aria-label="${completed ? "Review" : "Start"} ${escapeHtml(lesson.title)}">${completed ? "Review" : "Start"}</button>
             </article>
           `;
         }).join("")}
