@@ -1201,7 +1201,7 @@ function renderLetterWritingPractice() {
   const isLastLetter = letterPracticeIndex === targets.length - 1;
   const strokeGuideMarkup = unit === "word" ? "" : `
         <div class="letter-writing-controls">
-          <button class="button secondary" id="show-writing-stroke" type="button">✍️ Show how it's written</button>
+          <button class="button secondary" id="show-writing-stroke" type="button">✍️ Show strokes</button>
           <button class="button secondary" id="hear-writing-target" type="button">🔊 Hear it</button>
           <button class="button secondary" id="say-writing-target" type="button">🎙️ Say it</button>
         </div>
