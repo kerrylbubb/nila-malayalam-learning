@@ -306,20 +306,6 @@ h1 {
 .double-consonant-word strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 .double-consonant-meaning { color: var(--muted); font-size: .8rem; }
 .script-feedback.success { color: var(--green); }
-.voice-preview {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  margin-top: 24px;
-  padding: 16px;
-  border: 1px solid #d5e9db;
-  border-radius: 16px;
-  background: var(--green-light);
-}
-.voice-preview h2 { margin: 0 0 4px; font-size: 1rem; }
-.voice-preview p { margin: 0; color: var(--muted); font-size: .83rem; line-height: 1.5; }
-.voice-preview .button { flex: 0 0 auto; }
 
 .lesson-topline {
   display: flex;
@@ -580,8 +566,6 @@ h1 {
   .lesson-state { grid-column: 3; }
   .script-callout { align-items: flex-start; flex-direction: column; }
   .script-callout .button { width: 100%; }
-  .voice-preview { align-items: flex-start; flex-direction: column; }
-  .voice-preview .button { width: 100%; }
   .stat-pill { padding: 7px 9px; font-size: .77rem; }
   .word-card { min-height: 250px; }
 }

@@ -979,14 +979,6 @@ function renderScriptExplorer(selectedConsonant = malayalamConsonants[0], playSe
             </button>`).join("")}
         </div>
       </section>
-      <section class="voice-preview" aria-labelledby="voice-preview-title">
-        <div>
-          <h2 id="voice-preview-title">Try a more natural voice</h2>
-          <p>Preview a Malayalam voice generated locally with Indic Parler-TTS.</p>
-        </div>
-        <button class="button secondary" id="play-neural-preview" type="button">🎧 Play sample</button>
-      </section>
-      <p class="script-feedback" id="preview-feedback" aria-live="polite"></p>
       <section class="script-section" aria-labelledby="consonants-title">
         <h2 id="consonants-title">Consonants</h2>
         <div class="consonant-grid">
@@ -1013,7 +1005,6 @@ function renderScriptExplorer(selectedConsonant = malayalamConsonants[0], playSe
     </section>`;
 
   document.querySelector("#script-back").addEventListener("click", renderHome);
-  document.querySelector("#play-neural-preview").addEventListener("click", playNeuralPreview);
   app.querySelectorAll("[data-vowel]").forEach((button) => {
     button.addEventListener("click", () => speakMalayalam(button.dataset.vowel, setScriptFeedback));
   });
@@ -1246,35 +1237,6 @@ function renderLetterWritingPractice() {
     letterPracticeIndex += 1;
     renderLetterWritingPractice();
   });
-}
-
-function playNeuralPreview() {
-  stopPronunciation();
-  const audio = new Audio("./audio/indic-parler-preview.wav");
-  activeAudio = audio;
-  audio.onended = () => {
-    if (activeAudio !== audio) return;
-    activeAudio = null;
-    setPreviewFeedback("Preview finished.");
-  };
-  audio.onerror = () => {
-    if (activeAudio !== audio) return;
-    activeAudio = null;
-    setPreviewFeedback("Generate the preview first with python3 generate_indic_preview.py.", "error");
-  };
-  setPreviewFeedback("Playing the local Malayalam voice preview…");
-  audio.play().catch((error) => {
-    if (activeAudio !== audio) return;
-    activeAudio = null;
-    setPreviewFeedback(`Couldn't play the preview (${error.name}).`, "error");
-  });
-}
-
-function setPreviewFeedback(message, state = "") {
-  const feedback = document.querySelector("#preview-feedback");
-  if (!feedback) return;
-  feedback.textContent = message;
-  feedback.className = `script-feedback${state ? ` ${state}` : ""}`;
 }
 
 function normalizeSpeechText(text) {
