@@ -1235,7 +1235,8 @@ function renderQuestion() {
         ${question.choices.map((choice, index) => `
           <button class="answer${question.script ? " malayalam" : ""}" data-choice="${index}" ${question.script ? 'lang="ml"' : ""}>${escapeHtml(choice)}${question.choiceRoman?.[index] ? `<span class="answer-roman" lang="en">${escapeHtml(question.choiceRoman[index])}</span>` : ""}</button>
         `).join("")}
-      </div>`;
+      </div>
+      ${question.script ? '<p class="pronunciation-feedback" id="answer-pronunciation-feedback" aria-live="polite"></p>' : ""}`;
   app.innerHTML = `
     <section class="lesson-screen">
       ${lessonProgressMarkup(step, activeLesson.cards.length + activeLesson.questions.length)}
@@ -1304,6 +1305,14 @@ function renderQuestion() {
         if (answerLocked) return;
         answerLocked = true;
         const selected = question.choices[Number(button.dataset.choice)];
+        if (question.script) {
+          speakMalayalam(selected, (message, state = "") => {
+            const pronunciationFeedback = document.querySelector("#answer-pronunciation-feedback");
+            if (!pronunciationFeedback) return;
+            pronunciationFeedback.textContent = message;
+            pronunciationFeedback.className = `pronunciation-feedback${state === "error" ? " error" : ""}`;
+          });
+        }
         const isCorrect = selected === question.answer;
         if (isCorrect) correctAnswers += 1;
         buttons.forEach((option) => {
