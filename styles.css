@@ -325,6 +325,33 @@ h1 {
 .quiz-prompt { margin-bottom: 7px; color: var(--muted); font-size: .92rem; }
 .quiz-answers { display: grid; gap: 11px; }
 .oral-controls { display: flex; flex-wrap: wrap; gap: 10px; }
+.matching-count { margin: -12px 0 16px; color: var(--muted); font-size: .9rem; font-weight: 700; }
+.matching-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.matching-column {
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .75);
+}
+.matching-column h2 { margin: 0 0 9px; font-size: .9rem; text-align: center; }
+.matching-options { display: grid; gap: 8px; }
+.match-option {
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 5px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  cursor: pointer;
+  font-size: .85rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.match-option.malayalam { font-family: "Noto Sans Malayalam", sans-serif; font-size: .95rem; }
+.match-option:hover:not(:disabled) { border-color: var(--green); }
+.match-option.selected { border-color: var(--green); background: var(--green-light); box-shadow: 0 0 0 2px rgba(24, 121, 91, .12); }
+.match-option.matched, .match-option:disabled { border-color: #a7d0b2; background: #eaf7ef; color: var(--green-dark); cursor: default; }
+.matching-screen .feedback { min-height: 42px; }
 .call-simulation {
   overflow: hidden;
   margin-bottom: 20px;
@@ -421,6 +448,13 @@ h1 {
 .feedback.try-again { color: #b64c43; }
 @media (prefers-reduced-motion: reduce) {
   .call-avatar, .call-waveform span { animation: none; }
+}
+
+@media (max-width: 380px) {
+  .matching-board { gap: 7px; }
+  .matching-column { padding: 7px; }
+  .match-option { font-size: .76rem; }
+  .match-option.malayalam { font-size: .88rem; }
 }
 
 .quiz-footer { display: flex; justify-content: flex-end; margin-top: 18px; }

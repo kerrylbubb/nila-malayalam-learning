@@ -415,6 +415,57 @@ const lessons = [
   },
 ];
 
+const matchingChallenges = [
+  {
+    id: "word-match-1",
+    type: "matching",
+    afterLessonLevel: 5,
+    title: "Word match: conversation basics",
+    description: "Match six familiar Malayalam words with their meanings.",
+    icon: "🔗",
+    matchingPairs: [
+      { malayalam: "നന്ദി", meaning: "Thank you" },
+      { malayalam: "സുഖമാണോ?", meaning: "How are you?" },
+      { malayalam: "വളരെ", meaning: "Very" },
+      { malayalam: "ചായ", meaning: "Tea" },
+      { malayalam: "വെള്ളം", meaning: "Water" },
+      { malayalam: "വേണം", meaning: "Want / need" },
+    ],
+  },
+  {
+    id: "word-match-2",
+    type: "matching",
+    afterLessonLevel: 10,
+    title: "Word match: days and plans",
+    description: "Recall words for time, activities, and things you enjoy.",
+    icon: "🔗",
+    matchingPairs: [
+      { malayalam: "ഇന്ന്", meaning: "Today" },
+      { malayalam: "നാളെ", meaning: "Tomorrow" },
+      { malayalam: "വീട്ടിൽ", meaning: "At home" },
+      { malayalam: "നടക്കാൻ", meaning: "To walk" },
+      { malayalam: "സിനിമ", meaning: "Movie" },
+      { malayalam: "ഇഷ്ടമാണ്", meaning: "Like" },
+    ],
+  },
+  {
+    id: "word-match-3",
+    type: "matching",
+    afterLessonLevel: 15,
+    title: "Word match: dinner and invitations",
+    description: "Match food, cooking, and invitation words.",
+    icon: "🔗",
+    matchingPairs: [
+      { malayalam: "അത്താഴം", meaning: "Dinner" },
+      { malayalam: "അരി", meaning: "Rice" },
+      { malayalam: "കറി", meaning: "Curry" },
+      { malayalam: "ദോശ", meaning: "Dosa" },
+      { malayalam: "നിനക്ക്", meaning: "To you" },
+      { malayalam: "പോകാമോ?", meaning: "Shall we go?" },
+    ],
+  },
+];
+
 const malayalamVowels = [
   { letter: "അ", roman: "a" },
   { letter: "ആ", roman: "aa" },
@@ -485,6 +536,9 @@ let activeLesson = null;
 let cardIndex = 0;
 let questionIndex = 0;
 let correctAnswers = 0;
+let matchedPairIndexes = new Set();
+let matchingMeaningOrder = [];
+let selectedMalayalamMatch = null;
 let answerLocked = false;
 let activeRecognition = null;
 let activeUtterance = null;
@@ -535,7 +589,12 @@ function renderHome() {
   activeLesson = null;
   const pathLessons = lessons.filter((lesson) => !lesson.callSimulation);
   const completedPathLessons = pathLessons.filter((lesson) => progress.completedLessons.includes(lesson.id)).length;
+  const completedMatchingChallenges = matchingChallenges.filter((challenge) => progress.completedLessons.includes(challenge.id)).length;
   const callCompleted = progress.completedLessons.includes("small-talk-call");
+  const pathItems = pathLessons.flatMap((lesson) => {
+    const checkpoint = matchingChallenges.find((challenge) => challenge.afterLessonLevel === lesson.level);
+    return checkpoint ? [lesson, checkpoint] : [lesson];
+  });
   app.innerHTML = `
     <section class="welcome">
       <p class="eyebrow">A little Malayalam, every day</p>
@@ -545,11 +604,23 @@ function renderHome() {
     <section aria-labelledby="path-title">
       <div class="path-heading">
         <h2 id="path-title">Your learning path</h2>
-        <span>${completedPathLessons} of ${pathLessons.length} lessons</span>
+        <span>${completedPathLessons} of ${pathLessons.length} lessons · ${completedMatchingChallenges}/3 match checks</span>
       </div>
       <div class="lesson-list">
-        ${pathLessons.map((lesson) => {
+        ${pathItems.map((lesson) => {
           const completed = progress.completedLessons.includes(lesson.id);
+          if (lesson.type === "matching") {
+            return `
+              <article class="lesson-tile matching-tile">
+                <span class="lesson-icon" aria-hidden="true">${lesson.icon}</span>
+                <div>
+                  <h3 class="lesson-title">${escapeHtml(lesson.title)}</h3>
+                  <p class="lesson-meta">Checkpoint after Level ${lesson.afterLessonLevel} · 6 word pairs · about 2 min</p>
+                </div>
+                <button class="button lesson-start" data-lesson="${lesson.id}" aria-label="${completed ? "Review" : "Start"} ${escapeHtml(lesson.title)}">${completed ? "Review" : "Start"}</button>
+              </article>
+            `;
+          }
           return `
             <article class="lesson-tile">
               <span class="lesson-icon" aria-hidden="true">${lesson.icon}</span>
@@ -586,13 +657,29 @@ function renderHome() {
 }
 
 function startLesson(lessonId) {
-  activeLesson = lessons.find((lesson) => lesson.id === lessonId);
+  activeLesson = lessons.find((lesson) => lesson.id === lessonId)
+    || matchingChallenges.find((challenge) => challenge.id === lessonId);
   if (!activeLesson) return;
   cardIndex = 0;
   questionIndex = 0;
   correctAnswers = 0;
-  if (activeLesson.callSimulation) renderQuestion();
+  matchedPairIndexes = new Set();
+  selectedMalayalamMatch = null;
+  matchingMeaningOrder = activeLesson.matchingPairs
+    ? shuffledIndexes(activeLesson.matchingPairs.length)
+    : [];
+  if (activeLesson.matchingPairs) renderMatchingChallenge();
+  else if (activeLesson.callSimulation) renderQuestion();
   else renderCard();
+}
+
+function shuffledIndexes(length) {
+  const indexes = Array.from({ length }, (_, index) => index);
+  for (let index = indexes.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [indexes[index], indexes[swapIndex]] = [indexes[swapIndex], indexes[index]];
+  }
+  return indexes;
 }
 
 function lessonProgressMarkup(step, total) {
@@ -991,6 +1078,114 @@ function renderCard() {
   });
 }
 
+function renderMatchingChallenge() {
+  stopPronunciation();
+  const pairs = activeLesson.matchingPairs;
+  const total = pairs.length;
+  const matched = matchedPairIndexes.size;
+  const leftChoices = pairs.map((pair, index) => `
+    <button class="match-option malayalam${matchedPairIndexes.has(index) ? " matched" : ""}${selectedMalayalamMatch === index ? " selected" : ""}"
+      type="button" data-malayalam-match="${index}" lang="ml" ${matchedPairIndexes.has(index) ? "disabled" : ""}>
+      ${escapeHtml(pair.malayalam)}
+    </button>
+  `).join("");
+  const rightChoices = matchingMeaningOrder.map((index) => `
+    <button class="match-option${matchedPairIndexes.has(index) ? " matched" : ""}"
+      type="button" data-meaning-match="${index}" ${matchedPairIndexes.has(index) ? "disabled" : ""}>
+      ${escapeHtml(pairs[index].meaning)}
+    </button>
+  `).join("");
+
+  app.innerHTML = `
+    <section class="lesson-screen matching-screen">
+      ${lessonProgressMarkup(matched + 1, total)}
+      <p class="eyebrow">Review checkpoint · ${escapeHtml(activeLesson.title)}</p>
+      <h1 class="quiz-question">Match each Malayalam word with its meaning</h1>
+      <p class="matching-count" id="matching-count">${matched} of ${total} pairs matched</p>
+      <div class="matching-board">
+        <section class="matching-column" aria-labelledby="malayalam-matches-title">
+          <h2 id="malayalam-matches-title">Malayalam</h2>
+          <div class="matching-options" role="group" aria-label="Malayalam words">${leftChoices}</div>
+        </section>
+        <section class="matching-column" aria-labelledby="meaning-matches-title">
+          <h2 id="meaning-matches-title">Meaning</h2>
+          <div class="matching-options" role="group" aria-label="English meanings">${rightChoices}</div>
+        </section>
+      </div>
+      <p class="feedback" id="match-feedback" aria-live="polite">Select a Malayalam word, then choose its meaning.</p>
+    </section>`;
+  wireExit();
+
+  app.querySelectorAll("[data-malayalam-match]").forEach((button) => {
+    button.addEventListener("click", () => {
+      app.querySelectorAll(".match-option.incorrect").forEach((incorrect) => {
+        incorrect.classList.remove("incorrect");
+      });
+      app.querySelectorAll("[data-malayalam-match].selected").forEach((selected) => {
+        selected.classList.remove("selected");
+      });
+      selectedMalayalamMatch = Number(button.dataset.malayalamMatch);
+      button.classList.add("selected");
+      const feedback = document.querySelector("#match-feedback");
+      feedback.className = "feedback";
+      feedback.textContent = "Now choose its English meaning.";
+    });
+  });
+
+  app.querySelectorAll("[data-meaning-match]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const feedback = document.querySelector("#match-feedback");
+      if (selectedMalayalamMatch === null) {
+        feedback.className = "feedback try-again";
+        feedback.textContent = "Choose a Malayalam word first.";
+        return;
+      }
+
+      const meaningIndex = Number(button.dataset.meaningMatch);
+      if (selectedMalayalamMatch !== meaningIndex) {
+        app.querySelectorAll(".match-option.incorrect").forEach((incorrect) => {
+          incorrect.classList.remove("incorrect");
+        });
+        app.querySelector(`[data-malayalam-match="${selectedMalayalamMatch}"]`).classList.add("incorrect");
+        button.classList.add("incorrect");
+        feedback.className = "feedback try-again";
+        feedback.textContent = "Not that pair. Try another meaning.";
+        return;
+      }
+
+      const matchedIndex = selectedMalayalamMatch;
+      app.querySelectorAll(".match-option.incorrect").forEach((incorrect) => {
+        incorrect.classList.remove("incorrect");
+      });
+      matchedPairIndexes.add(matchedIndex);
+      correctAnswers += 1;
+      selectedMalayalamMatch = null;
+      button.disabled = true;
+      button.classList.remove("selected", "incorrect");
+      button.classList.add("matched");
+      const wordButton = app.querySelector(`[data-malayalam-match="${matchedIndex}"]`);
+      wordButton.disabled = true;
+      wordButton.classList.remove("selected", "incorrect");
+      wordButton.classList.add("matched");
+
+      feedback.className = "feedback good";
+      feedback.textContent = `Good match! ${pairs[matchedIndex].malayalam} means “${pairs[matchedIndex].meaning}”.`;
+      document.querySelector("#matching-count").textContent = `${matchedPairIndexes.size} of ${total} pairs matched`;
+      const progress = document.querySelector('[role="progressbar"]');
+      progress.setAttribute("aria-valuenow", String(Math.min(matchedPairIndexes.size + 1, total)));
+      progress.querySelector(".progress-fill").style.width = `${Math.round(matchedPairIndexes.size / total * 100)}%`;
+      document.querySelector(".lesson-topline > span").textContent = `${matchedPairIndexes.size}/${total}`;
+
+      if (matchedPairIndexes.size === total) {
+        finishLesson();
+      } else {
+        const nextUnmatchedIndex = pairs.findIndex((_, index) => !matchedPairIndexes.has(index));
+        app.querySelector(`[data-malayalam-match="${nextUnmatchedIndex}"]`).focus();
+      }
+    });
+  });
+}
+
 function renderQuestion() {
   answerLocked = false;
   const question = activeLesson.questions[questionIndex];
@@ -1150,6 +1345,7 @@ function finishLesson() {
 }
 
 function renderComplete(earnedXp) {
+  const activityCount = activeLesson.matchingPairs?.length ?? activeLesson.questions.length;
   app.innerHTML = `
     <section class="complete-screen">
       <div class="complete-emoji" aria-hidden="true">🎉</div>
@@ -1158,7 +1354,7 @@ function renderComplete(earnedXp) {
       <p class="complete-summary">You finished <strong>${escapeHtml(activeLesson.title)}</strong>. Every new word is a step closer to a real conversation.</p>
       <div class="score-card">
         <div><strong>+${earnedXp} ✨</strong><span>XP earned</span></div>
-        <div><strong>${correctAnswers}/${activeLesson.questions.length}</strong><span>answers correct</span></div>
+        <div><strong>${correctAnswers}/${activityCount}</strong><span>${activeLesson.matchingPairs ? "pairs matched" : "answers correct"}</span></div>
         <div><strong>${progress.streak} 🔥</strong><span>day streak</span></div>
       </div>
       <div class="complete-actions">
