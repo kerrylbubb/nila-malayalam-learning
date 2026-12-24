@@ -601,6 +601,13 @@ function renderHome() {
       <h1>നമസ്കാരം! Hello!</h1>
       <p>Meet the Malayalam script from your very first lesson.<br>Read each word first; use transliteration as a pronunciation guide.</p>
     </section>
+    <article class="script-callout">
+      <div>
+        <h3>Explore Malayalam letters</h3>
+        <p>Tap consonants, vowels, and vowel signs to hear each sound.</p>
+      </div>
+      <button class="button secondary" id="open-script-explorer" type="button">Explore script</button>
+    </article>
     <section aria-labelledby="path-title">
       <div class="path-heading">
         <h2 id="path-title">Your learning path</h2>
@@ -639,13 +646,6 @@ function renderHome() {
           <p>Practice weekend plans and dinner with Maya. Available anytime.</p>
         </div>
         <button class="button secondary" id="open-small-talk-call" type="button">${callCompleted ? "Replay call" : "Start call"}</button>
-      </article>
-      <article class="script-callout">
-        <div>
-          <h3>Explore Malayalam letters</h3>
-          <p>Tap consonants, vowels, and vowel signs to hear each sound.</p>
-        </div>
-        <button class="button secondary" id="open-script-explorer" type="button">Explore script</button>
       </article>
     </section>`;
 
