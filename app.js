@@ -589,6 +589,13 @@ function escapeHtml(value) {
   })[character]);
 }
 
+function renderQuestionPrompt(prompt) {
+  return escapeHtml(prompt).replace(/“([^”]+)”/g, (quotedText, phrase) => {
+    if (!/[\u0D00-\u0D7F]/.test(phrase)) return quotedText;
+    return `“<button class="prompt-malayalam-audio" type="button" lang="ml" data-prompt-audio="${escapeHtml(phrase)}" aria-label="Play Malayalam: ${escapeHtml(phrase)}">${phrase}</button>”`;
+  });
+}
+
 function renderHome() {
   stopPronunciation();
   activeLesson = null;
@@ -1261,12 +1268,24 @@ function renderQuestion() {
       <p class="eyebrow">${escapeHtml(activeLesson.title)} · Quick practice</p>
       ${callMarkup}
       <p class="quiz-prompt">${practicePrompt}</p>
-      <h1 class="quiz-question">${escapeHtml(question.prompt)}</h1>
+      <h1 class="quiz-question">${renderQuestionPrompt(question.prompt)}</h1>
+      ${/“[^”]*[\u0D00-\u0D7F][^”]*”/.test(question.prompt) ? '<p class="pronunciation-feedback" id="prompt-audio-feedback" aria-live="polite"></p>' : ""}
       ${answerMarkup}
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <div class="quiz-footer"><button class="button" id="continue" disabled>${questionIndex === activeLesson.questions.length - 1 ? "Finish lesson" : "Continue"}</button></div>
     </section>`;
   wireExit();
+
+  app.querySelectorAll("[data-prompt-audio]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const feedback = document.querySelector("#prompt-audio-feedback");
+      speakMalayalam(button.dataset.promptAudio, (message, state = "") => {
+        if (!feedback) return;
+        feedback.textContent = message;
+        feedback.className = `pronunciation-feedback${state === "error" ? " error" : ""}`;
+      });
+    });
+  });
 
   if (activeLesson.callSimulation) {
     const callFeedback = document.querySelector("#call-feedback");

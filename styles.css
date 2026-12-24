@@ -322,6 +322,20 @@ h1 {
   line-height: 1.25;
 }
 
+.prompt-malayalam-audio {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #1769c2;
+  cursor: pointer;
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.prompt-malayalam-audio:hover { color: #0b4b91; }
+.prompt-malayalam-audio:focus-visible { border-radius: 3px; outline: 3px solid var(--green); outline-offset: 3px; }
+
 .quiz-prompt { margin-bottom: 7px; color: var(--muted); font-size: .92rem; }
 .quiz-answers { display: grid; gap: 11px; }
 .quiz-select { display: flex; justify-content: flex-end; margin-top: 12px; }
