@@ -79,6 +79,7 @@ const lessons = [
       { prompt: "Which word means “one” in “ഒരു ചായ വേണം”?", choices: ["ചായ", "ഒരു", "വേണം"], answer: "ഒരു", script: true },
       { prompt: "What does “വെള്ളം വേണം” communicate?", choices: ["I want water", "One tea", "I want tea"], answer: "I want water" },
       { prompt: "Choose the Malayalam for “I want one water.”", choices: ["ഒരു വെള്ളം വേണം", "വെള്ളം ഒരു", "ഒരു ചായ വേണം"], answer: "ഒരു വെള്ളം വേണം", script: true },
+      { prompt: "What does the speaker want?", audioText: "ഒരു ചായ വേണം.", listening: true, choices: ["One tea", "Some water", "A greeting"], answer: "One tea" },
     ],
   },
   {
@@ -163,6 +164,7 @@ const lessons = [
       { prompt: "Which phrase means “I want one tea”?", choices: ["ഒരു ചായ വേണം", "ഒരു വെള്ളം വേണം", "ചായ വെള്ളം"], answer: "ഒരു ചായ വേണം", script: true },
       { prompt: "Choose the full phrase for “Hello, I want one tea.”", choices: ["നമസ്കാരം, ഒരു ചായ വേണം", "നന്ദി, വെള്ളം വേണം", "അതെ, ഒരു വെള്ളം"], answer: "നമസ്കാരം, ഒരു ചായ വേണം", script: true },
       { prompt: "A customer says “ഒരു വെള്ളം വേണം”. What do they want?", choices: ["One water", "One tea", "A greeting"], answer: "One water" },
+      { prompt: "How is the speaker feeling, and what do they say?", audioText: "സുഖമാണ്. നന്ദി.", listening: true, choices: ["They are well and say thank you", "They want tea", "They are asking how to get home"], answer: "They are well and say thank you" },
     ],
   },
   {
@@ -217,6 +219,7 @@ const lessons = [
       { prompt: "Choose the word meaning “to watch”.", choices: ["പോകുന്നു", "കാണാൻ", "ഇഷ്ടമാണ്"], answer: "കാണാൻ", script: true },
       { prompt: "Which phrase means “I'm going to watch a movie”?", choices: ["ഞാൻ സിനിമ കാണാൻ പോകുന്നു.", "എനിക്ക് ചായ വേണം.", "ഞാൻ വീട്ടിൽ വിശ്രമിക്കുന്നു."], answer: "ഞാൻ സിനിമ കാണാൻ പോകുന്നു.", script: true },
       { prompt: "Say “movie” aloud in Malayalam.", answer: "സിനിമ", roman: "cinema", spoken: true },
+      { prompt: "What is the speaker saying?", audioText: "ഈ വാരാന്ത്യത്തിൽ വീട്ടിൽ വിശ്രമിക്കുക.", listening: true, choices: ["Rest at home this weekend", "Go watch a movie", "Order tea"], answer: "Rest at home this weekend" },
     ],
   },
   {
@@ -289,6 +292,7 @@ const lessons = [
       { prompt: "What does “കഴിക്കാം” mean?", choices: ["Let's eat", "Let's watch", "Let's go"], answer: "Let's eat" },
       { prompt: "Choose the phrase meaning “Let's make dosa.”", choices: ["നമുക്ക് ദോശ ഉണ്ടാക്കാം.", "നമുക്ക് സിനിമ കാണാം.", "ഇന്ന് രാത്രി അത്താഴം."], answer: "നമുക്ക് ദോശ ഉണ്ടാക്കാം.", script: true },
       { prompt: "Say “Let's make dosa” aloud in Malayalam.", answer: "നമുക്ക് ദോശ ഉണ്ടാക്കാം", roman: "namukku dosha undaakkaam", spoken: true },
+      { prompt: "What does the speaker suggest doing?", audioText: "നമുക്ക് ദോശ ഉണ്ടാക്കാം.", listening: true, choices: ["Make dosa together", "Watch a movie", "Drink tea"], answer: "Make dosa together" },
     ],
   },
   {
@@ -325,6 +329,7 @@ const lessons = [
       { prompt: "Choose the question meaning “Shall we go?”", choices: ["പോകുന്നു.", "പോകാമോ?", "പോകാൻ."], answer: "പോകാമോ?", script: true },
       { prompt: "What does “നാളെ സിനിമ കാണാൻ പോകാമോ?” mean?", choices: ["Shall we go watch a movie tomorrow?", "I watched a movie yesterday.", "What shall we cook tonight?"], answer: "Shall we go watch a movie tomorrow?" },
       { prompt: "Say “Shall we go tomorrow?” aloud in Malayalam.", answer: "നാളെ പോകാമോ", roman: "naale pokaamo", spoken: true },
+      { prompt: "What is the speaker asking?", audioText: "നാളെ സിനിമ കാണാൻ പോകാമോ?", listening: true, choices: ["Shall we watch a movie tomorrow?", "Would you like tea?", "What should we cook tonight?"], answer: "Shall we watch a movie tomorrow?" },
     ],
   },
   {
@@ -1220,9 +1225,18 @@ function renderQuestion() {
         <p class="call-disclaimer">Scripted role-play with an illustrated avatar; no live person or video stream.</p>
       </section>`
     : "";
-  const practicePrompt = activeLesson.callSimulation
+  const practicePrompt = question.listening
+    ? "Listening practice · choose the English meaning"
+    : activeLesson.callSimulation
     ? question.spoken ? "Your turn · say it aloud" : "Your turn · choose a reply"
     : question.spoken ? "Speak your answer" : "Choose the best answer";
+  const listeningMarkup = question.listening
+    ? `
+      <div class="listening-controls">
+        <button class="button secondary" id="play-listening-audio" type="button">🔊 Play audio</button>
+        <p class="call-feedback" id="listening-feedback" aria-live="polite"></p>
+      </div>`
+    : "";
   const answerMarkup = question.spoken
     ? `
       <div class="oral-controls">
@@ -1231,6 +1245,7 @@ function renderQuestion() {
       </div>
       <p class="privacy-note">Speech recognition compares a transcript, not pronunciation quality. Your browser may process microphone audio with its speech service; Nila doesn't save recordings.</p>`
     : `
+      ${listeningMarkup}
       <div class="quiz-answers" role="group" aria-label="Answer choices">
         ${question.choices.map((choice, index) => `
           <button class="answer${question.script ? " malayalam" : ""}" data-choice="${index}" ${question.script ? 'lang="ml"' : ""}>${escapeHtml(choice)}${question.choiceRoman?.[index] ? `<span class="answer-roman" lang="en">${escapeHtml(question.choiceRoman[index])}</span>` : ""}</button>
@@ -1263,6 +1278,18 @@ function renderQuestion() {
       speakMalayalam(question.partnerLine, setCallFeedback);
     });
     document.querySelector("#end-call").addEventListener("click", renderHome);
+  }
+
+  if (question.listening) {
+    const listeningFeedback = document.querySelector("#listening-feedback");
+    const setListeningFeedback = (message, state = "") => {
+      if (!listeningFeedback.isConnected) return;
+      listeningFeedback.textContent = message;
+      listeningFeedback.className = `call-feedback${state ? ` ${state}` : ""}`;
+    };
+    document.querySelector("#play-listening-audio").addEventListener("click", () => {
+      speakMalayalam(question.audioText, setListeningFeedback);
+    });
   }
 
   if (question.spoken) {

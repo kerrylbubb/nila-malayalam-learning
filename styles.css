@@ -325,6 +325,7 @@ h1 {
 .quiz-prompt { margin-bottom: 7px; color: var(--muted); font-size: .92rem; }
 .quiz-answers { display: grid; gap: 11px; }
 .quiz-select { display: flex; justify-content: flex-end; margin-top: 12px; }
+.listening-controls { margin-bottom: 12px; }
 .oral-controls { display: flex; flex-wrap: wrap; gap: 10px; }
 .matching-count { margin: -12px 0 16px; color: var(--muted); font-size: .9rem; font-weight: 700; }
 .matching-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
