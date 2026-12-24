@@ -1,4 +1,4 @@
-const CACHE_NAME = "nila-static-v20";
+const CACHE_NAME = "nila-static-v21";
 const APP_SHELL = ["./", "./index.html", "./styles.css", "./audio-manifest.js", "./app.js", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
