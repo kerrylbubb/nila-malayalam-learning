@@ -771,14 +771,14 @@ function speakMalayalam(text, setFeedback) {
     audio.onended = () => {
       if (activeAudio !== audio) return;
       activeAudio = null;
-      setFeedback("Pronunciation played using eSpeak NG.");
+      setFeedback("Generated Malayalam pronunciation played.");
     };
     audio.onerror = () => {
       if (activeAudio !== audio) return;
       activeAudio = null;
-      setFeedback("Couldn't load the generated audio. Run python3 generate_audio.py again.", "error");
+      setFeedback("Couldn't load the generated Malayalam audio. Check the audio file and manifest.", "error");
     };
-    setFeedback("Playing Malayalam pronunciation (eSpeak NG)…");
+    setFeedback("Playing generated Malayalam pronunciation…");
     audio.play().catch((error) => {
       if (activeAudio !== audio) return;
       activeAudio = null;
@@ -1129,6 +1129,10 @@ function renderMatchingChallenge() {
       const feedback = document.querySelector("#match-feedback");
       feedback.className = "feedback";
       feedback.textContent = "Now choose its English meaning.";
+      speakMalayalam(pairs[selectedMalayalamMatch].malayalam, (message, state = "") => {
+        feedback.textContent = message;
+        feedback.className = `feedback${state === "error" ? " try-again" : ""}`;
+      });
     });
   });
 
