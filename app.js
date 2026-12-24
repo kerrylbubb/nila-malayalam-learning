@@ -1214,7 +1214,7 @@ function renderQuestion() {
           <span class="call-turn">Turn ${questionIndex + 1} of ${activeLesson.questions.length}</span>
         </div>
         <div class="call-stage">
-          <div class="call-avatar" aria-hidden="true">👩🏿</div>
+          <div class="call-avatar" aria-hidden="true">👩🏿‍🦱</div>
           <p class="call-person">Maya</p>
           <p class="call-person-role">Malayalam practice partner</p>
           <div class="call-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
