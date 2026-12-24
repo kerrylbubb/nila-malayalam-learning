@@ -1,0 +1,17 @@
+Stroke-order data
+-----------------
+
+stroke-guide-data.json contains a selected subset of the Malayalam hand-drawn
+stroke data from Jayasree by Sachin Nandakumar and contributors:
+https://github.com/sachn1/jayasree
+
+Source file: js/src/stroke-data.json
+Source revision: 6c24a0d9b0020e89fe6a300c0892f00b587ab0c6
+Changes: selected 15 introductory Malayalam letter and vowel-form entries;
+the stroke paths themselves are unchanged.
+
+The data subset is licensed under the Creative Commons Attribution-ShareAlike
+4.0 International license (CC BY-SA 4.0). See CC-BY-SA-4.0.txt for the full
+license text and https://creativecommons.org/licenses/by-sa/4.0/ for details.
+
+Jayasree and its contributors are not affiliated with or endorsing Nila.

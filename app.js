@@ -616,9 +616,13 @@ let matchingMeaningOrder = [];
 let selectedMalayalamMatch = null;
 let answerLocked = false;
 let activeRecognition = null;
+let activeRecognitionButton = null;
+let activeRecognitionButtonLabel = "";
 let activeUtterance = null;
 let activeVoiceWait = null;
 let activeAudio = null;
+let strokeGuideDataPromise = null;
+let activeStrokeGuideController = null;
 
 function loadProgress() {
   const saved = localStorage.getItem(STORAGE_KEY);
@@ -668,6 +672,7 @@ function renderQuestionPrompt(prompt) {
 
 function renderHome() {
   stopPronunciation();
+  cancelStrokeGuideAnimation();
   activeLesson = null;
   const pathLessons = lessons.filter((lesson) => !lesson.callSimulation);
   const completedPathLessons = pathLessons.filter((lesson) => progress.completedLessons.includes(lesson.id)).length;
@@ -822,12 +827,23 @@ function stopPronunciation() {
     recognition.onend = null;
     recognition.abort();
   }
+  restoreRecognitionButton();
   if (activeUtterance) {
     activeUtterance.onend = null;
     activeUtterance.onerror = null;
     activeUtterance = null;
   }
   if (window.speechSynthesis) window.speechSynthesis.cancel();
+}
+
+function restoreRecognitionButton(button = activeRecognitionButton, buttonLabel = activeRecognitionButtonLabel) {
+  if (!button) return;
+  button.disabled = false;
+  if (buttonLabel) button.textContent = buttonLabel;
+  if (activeRecognitionButton === button) {
+    activeRecognitionButton = null;
+    activeRecognitionButtonLabel = "";
+  }
 }
 
 function setPronunciationFeedback(message, state = "") {
@@ -1178,10 +1194,20 @@ function startScriptWritingPractice() {
 
 function renderLetterWritingPractice() {
   stopPronunciation();
+  cancelStrokeGuideAnimation();
   const targets = activeLesson.writeTargets;
   const target = targets[letterPracticeIndex];
   const unit = activeLesson.practiceUnit;
   const isLastLetter = letterPracticeIndex === targets.length - 1;
+  const strokeGuideMarkup = unit === "word" ? "" : `
+        <div class="letter-writing-controls">
+          <button class="button secondary" id="show-writing-stroke" type="button">✍️ Show how it's written</button>
+          <button class="button secondary" id="hear-writing-target" type="button">🔊 Hear it</button>
+          <button class="button secondary" id="say-writing-target" type="button">🎙️ Say it</button>
+        </div>
+        <div class="letter-stroke-stage" id="letter-stroke-stage" hidden></div>
+        <p class="script-feedback letter-stroke-feedback" id="letter-stroke-feedback" aria-live="polite"></p>
+        <p class="letter-stroke-attribution"><a href="./THIRD-PARTY-NOTICES.txt">Stroke guide data attribution and license</a></p>`;
   app.innerHTML = `
     <section class="script-explorer script-lesson">
       ${lessonProgressMarkup(letterPracticeIndex + 1, targets.length)}
@@ -1190,7 +1216,7 @@ function renderLetterWritingPractice() {
       <p class="script-intro">Use your phone's Malayalam keyboard to enter the text shown below. You can tap to hear it again.</p>
       <div class="letter-writing-card">
         <span class="letter-writing-target" lang="ml">${escapeHtml(target)}</span>
-        <button class="button secondary" id="hear-writing-target" type="button">🔊 Hear it</button>
+        ${strokeGuideMarkup || '<button class="button secondary" id="hear-writing-target" type="button">🔊 Hear it</button>'}
       </div>
       <form class="letter-writing-form" id="letter-writing-form">
         <label for="letter-input">Type the text exactly</label>
@@ -1198,6 +1224,9 @@ function renderLetterWritingPractice() {
         <button class="button" id="check-letter" type="submit">Check</button>
       </form>
       <p class="script-feedback" id="letter-writing-feedback" aria-live="polite"></p>
+      ${unit === "word" ? "" : `
+      <p class="pronunciation-feedback" id="letter-pronunciation-feedback" aria-live="polite"></p>
+      <p class="privacy-note letter-pronunciation-note">This is an approximate speech-recognition check, not a score. Your browser may process microphone audio; Nila doesn't store recordings.</p>`}
       <p class="script-note">This checks that you entered the correct text; it cannot judge handwriting or stroke shape.</p>
       <div class="script-lesson-actions">
         <button class="button" id="next-writing-letter" type="button" disabled>${isLastLetter ? "Finish lesson" : "Next"}</button>
@@ -1208,6 +1237,36 @@ function renderLetterWritingPractice() {
   const input = document.querySelector("#letter-input");
   const checkButton = document.querySelector("#check-letter");
   const feedback = document.querySelector("#letter-writing-feedback");
+  const strokeButton = document.querySelector("#show-writing-stroke");
+  if (strokeButton) {
+    strokeButton.addEventListener("click", () => {
+      showWritingStrokeOrder(
+        target,
+        document.querySelector("#letter-stroke-stage"),
+        document.querySelector("#letter-stroke-feedback"),
+        strokeButton,
+      );
+    });
+  }
+  const sayButton = document.querySelector("#say-writing-target");
+  if (sayButton) {
+    const speechFeedback = document.querySelector("#letter-pronunciation-feedback");
+    const roman = scriptPracticeRoman(target, unit);
+    sayButton.addEventListener("click", () => {
+      listenForPronunciation(
+        { word: target, roman },
+        {
+          button: sayButton,
+          buttonLabel: "🎙️ Say it",
+          instruction: "Say this Malayalam sound now…",
+          setFeedback: (message, state = "") => {
+            speechFeedback.textContent = message;
+            speechFeedback.className = `pronunciation-feedback${state ? ` ${state}` : ""}`;
+          },
+        },
+      );
+    });
+  }
   document.querySelector("#hear-writing-target").addEventListener("click", () => {
     speakMalayalam(target, (message) => {
       feedback.textContent = message;
@@ -1239,6 +1298,180 @@ function renderLetterWritingPractice() {
   });
 }
 
+function cancelStrokeGuideAnimation() {
+  activeStrokeGuideController?.abort();
+  activeStrokeGuideController = null;
+}
+
+function scriptPracticeRoman(target, unit) {
+  if (unit === "letter") {
+    return malayalamConsonants.find((consonant) => consonant.letter === target)?.roman || "";
+  }
+  if (unit === "vowel") {
+    return malayalamVowels.find((vowel) => vowel.letter === target)?.roman || "";
+  }
+  if (unit === "consonant form") {
+    const consonant = malayalamConsonants.find((item) => target.startsWith(item.letter));
+    const modifier = vowelModifiers.find((item) => item.sign && target.endsWith(item.sign));
+    if (consonant && modifier) return `${consonant.roman.slice(0, -1)}${modifier.roman}`;
+  }
+  return "";
+}
+
+function loadStrokeGuideData() {
+  if (!strokeGuideDataPromise) {
+    strokeGuideDataPromise = fetch("./stroke-guide-data.json")
+      .then((response) => {
+        if (!response.ok) throw new Error(`Failed to load stroke guide data (${response.status}).`);
+        return response.json();
+      })
+      .then((data) => {
+        if (!data || typeof data !== "object" || Array.isArray(data)) {
+          throw new Error("Stroke guide data has an invalid format.");
+        }
+        return data;
+      })
+      .catch((error) => {
+        strokeGuideDataPromise = null;
+        throw error;
+      });
+  }
+  return strokeGuideDataPromise;
+}
+
+async function showWritingStrokeOrder(target, stage, feedback, button) {
+  stopPronunciation();
+  cancelStrokeGuideAnimation();
+  const controller = new AbortController();
+  activeStrokeGuideController = controller;
+  const { signal } = controller;
+  button.disabled = true;
+  stage.hidden = false;
+  stage.replaceChildren();
+  feedback.className = "script-feedback letter-stroke-feedback";
+  feedback.textContent = "Preparing the stroke guide...";
+
+  try {
+    const strokeData = await loadStrokeGuideData();
+    if (signal.aborted) return;
+    const entry = strokeData[target];
+    if (!entry || !Array.isArray(entry.strokes) || entry.strokes.length === 0) {
+      throw new Error(`No stroke-order data is available for ${target}.`);
+    }
+
+    const svgNamespace = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNamespace, "svg");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", `Stroke-by-stroke writing guide for ${target}`);
+    svg.setAttribute("viewBox", "0 0 2048 2048");
+    const group = document.createElementNS(svgNamespace, "g");
+    const paths = entry.strokes.map((stroke) => {
+      if (typeof stroke.d !== "string" || !stroke.d) {
+        throw new Error(`Stroke data for ${target} contains an invalid path.`);
+      }
+      const path = document.createElementNS(svgNamespace, "path");
+      path.setAttribute("d", stroke.d);
+      path.setAttribute("class", "letter-stroke-path");
+      group.appendChild(path);
+      return path;
+    });
+    svg.appendChild(group);
+    stage.replaceChildren(svg);
+
+    const bounds = group.getBBox();
+    if (!Number.isFinite(bounds.x) || bounds.width <= 0 || bounds.height <= 0) {
+      throw new Error(`Stroke data for ${target} could not be measured.`);
+    }
+    const padding = 150;
+    svg.setAttribute(
+      "viewBox",
+      `${bounds.x - padding} ${bounds.y - padding} ${bounds.width + padding * 2} ${bounds.height + padding * 2}`,
+    );
+
+    const stylus = document.createElementNS(svgNamespace, "circle");
+    stylus.setAttribute("class", "letter-stroke-tip");
+    stylus.setAttribute("r", "34");
+    stylus.setAttribute("opacity", "0");
+    svg.appendChild(stylus);
+
+    const strokeLengths = paths.map((path) => {
+      const length = path.getTotalLength();
+      if (length > 0) {
+        path.setAttribute("stroke-dasharray", `${length}`);
+        path.setAttribute("stroke-dashoffset", `${length}`);
+      }
+      return length;
+    });
+    const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    feedback.textContent = `Drawing ${target} in stroke order...`;
+    for (const [index, path] of paths.entries()) {
+      if (signal.aborted) return;
+      const length = strokeLengths[index];
+      if (length <= 0) continue;
+      const duration = reducedMotion ? 0 : Math.max(180, Math.min(900, length / 6));
+      await animateStrokePath(path, stylus, length, duration, signal);
+    }
+    if (signal.aborted) return;
+    stylus.setAttribute("opacity", "0");
+    feedback.className = "script-feedback letter-stroke-feedback success";
+    feedback.textContent = "Stroke order complete. Tap the button again to replay.";
+  } catch (error) {
+    if (!signal.aborted) {
+      console.error("Could not show the Malayalam stroke guide.", error);
+      feedback.className = "script-feedback letter-stroke-feedback error";
+      feedback.textContent = "The stroke guide could not be loaded. Please try again.";
+    }
+  } finally {
+    if (activeStrokeGuideController === controller) activeStrokeGuideController = null;
+    if (!signal.aborted) button.disabled = false;
+  }
+}
+
+function animateStrokePath(path, stylus, length, duration, signal) {
+  const startPoint = path.getPointAtLength(0);
+  stylus.setAttribute("cx", `${startPoint.x}`);
+  stylus.setAttribute("cy", `${startPoint.y}`);
+  stylus.setAttribute("opacity", "1");
+  if (duration === 0) {
+    path.setAttribute("stroke-dashoffset", "0");
+    const endPoint = path.getPointAtLength(length);
+    stylus.setAttribute("cx", `${endPoint.x}`);
+    stylus.setAttribute("cy", `${endPoint.y}`);
+    return Promise.resolve();
+  }
+
+  return new Promise((resolve) => {
+    let frameId = 0;
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      signal.removeEventListener("abort", onAbort);
+      resolve();
+    };
+    const onAbort = () => {
+      cancelAnimationFrame(frameId);
+      finish();
+    };
+    signal.addEventListener("abort", onAbort, { once: true });
+    const startTime = performance.now();
+    const drawFrame = (now) => {
+      if (signal.aborted) {
+        onAbort();
+        return;
+      }
+      const progress = Math.min(1, (now - startTime) / duration);
+      path.setAttribute("stroke-dashoffset", `${length * (1 - progress)}`);
+      const point = path.getPointAtLength(length * progress);
+      stylus.setAttribute("cx", `${point.x}`);
+      stylus.setAttribute("cy", `${point.y}`);
+      if (progress < 1) frameId = requestAnimationFrame(drawFrame);
+      else finish();
+    };
+    frameId = requestAnimationFrame(drawFrame);
+  });
+}
+
 function normalizeSpeechText(text) {
   return text.normalize("NFC").toLocaleLowerCase().replace(/[\s.,!?;:।]/g, "");
 }
@@ -1251,7 +1484,7 @@ function listenForPronunciation(card, options = {}) {
   const onMatch = options.onMatch || (() => {});
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Recognition) {
-    setFeedback("Speech recognition isn't supported in this browser. Try a current version of Chrome.", "error");
+    setFeedback("Speech recognition isn't supported in this browser. Try another browser or device with Malayalam speech recognition.", "error");
     return;
   }
   if (!window.isSecureContext) {
@@ -1268,6 +1501,8 @@ function listenForPronunciation(card, options = {}) {
 
   button.disabled = true;
   button.textContent = "Listening…";
+  activeRecognitionButton = button;
+  activeRecognitionButtonLabel = buttonLabel;
   setFeedback(instruction);
 
   recognition.onresult = (event) => {
@@ -1279,8 +1514,7 @@ function listenForPronunciation(card, options = {}) {
       .map(normalizeSpeechText);
     const matches = alternatives.some((alternative) => expected.includes(normalizeSpeechText(alternative)));
     activeRecognition = null;
-    button.disabled = false;
-    button.textContent = buttonLabel;
+    restoreRecognitionButton(button, buttonLabel);
     if (matches) onMatch();
     setFeedback(
       matches
@@ -1294,8 +1528,7 @@ function listenForPronunciation(card, options = {}) {
   recognition.onerror = (event) => {
     if (activeRecognition !== recognition) return;
     activeRecognition = null;
-    button.disabled = false;
-    button.textContent = buttonLabel;
+    restoreRecognitionButton(button, buttonLabel);
     const messages = {
       "not-allowed": "Microphone permission was denied. Allow microphone access in your browser settings.",
       "service-not-allowed": "The browser's speech recognition service isn't available.",
@@ -1309,8 +1542,7 @@ function listenForPronunciation(card, options = {}) {
   recognition.onend = () => {
     if (activeRecognition !== recognition) return;
     activeRecognition = null;
-    button.disabled = false;
-    button.textContent = buttonLabel;
+    restoreRecognitionButton(button, buttonLabel);
     setFeedback("No clear word was recognized. Try again.", "error");
   };
 
@@ -1318,8 +1550,7 @@ function listenForPronunciation(card, options = {}) {
     recognition.start();
   } catch (error) {
     activeRecognition = null;
-    button.disabled = false;
-    button.textContent = buttonLabel;
+    restoreRecognitionButton(button, buttonLabel);
     setFeedback(`Couldn't start microphone practice (${error.name}).`, "error");
   }
 }
@@ -1675,6 +1906,7 @@ function renderQuestion() {
 }
 
 function finishLesson() {
+  cancelStrokeGuideAnimation();
   const isNewCompletion = !progress.completedLessons.includes(activeLesson.id);
   const earnedXp = correctAnswers * 10 + (isNewCompletion ? 20 : 0);
   progress.xp += earnedXp;

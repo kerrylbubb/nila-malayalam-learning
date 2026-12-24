@@ -1,5 +1,16 @@
-const CACHE_NAME = "nila-static-v29";
-const APP_SHELL = ["./", "./index.html", "./styles.css", "./audio-manifest.js", "./app.js", "./manifest.json", "./icon.svg"];
+const CACHE_NAME = "nila-static-v31";
+const APP_SHELL = [
+  "./",
+  "./index.html",
+  "./styles.css",
+  "./audio-manifest.js",
+  "./app.js",
+  "./manifest.json",
+  "./icon.svg",
+  "./stroke-guide-data.json",
+  "./THIRD-PARTY-NOTICES.txt",
+  "./CC-BY-SA-4.0.txt",
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)));
