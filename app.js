@@ -1236,7 +1236,10 @@ function renderQuestion() {
           <button class="answer${question.script ? " malayalam" : ""}" data-choice="${index}" ${question.script ? 'lang="ml"' : ""}>${escapeHtml(choice)}${question.choiceRoman?.[index] ? `<span class="answer-roman" lang="en">${escapeHtml(question.choiceRoman[index])}</span>` : ""}</button>
         `).join("")}
       </div>
-      ${question.script ? '<p class="pronunciation-feedback" id="answer-pronunciation-feedback" aria-live="polite"></p>' : ""}`;
+      ${question.script ? `
+        <p class="pronunciation-feedback" id="answer-pronunciation-feedback" aria-live="polite"></p>
+        <div class="quiz-select"><button class="button" id="select-answer" type="button" disabled>Select</button></div>
+      ` : ""}`;
   app.innerHTML = `
     <section class="lesson-screen">
       ${lessonProgressMarkup(step, activeLesson.cards.length + activeLesson.questions.length)}
@@ -1300,33 +1303,49 @@ function renderQuestion() {
     });
   } else {
     const buttons = [...app.querySelectorAll(".answer")];
+    const selectButton = question.script ? document.querySelector("#select-answer") : null;
+    let selectedChoiceIndex = null;
+    const submitAnswer = (button) => {
+      if (answerLocked) return;
+      answerLocked = true;
+      const selected = question.choices[Number(button.dataset.choice)];
+      const isCorrect = selected === question.answer;
+      if (isCorrect) correctAnswers += 1;
+      buttons.forEach((option) => {
+        option.disabled = true;
+        option.classList.remove("selected");
+        if (Number(option.dataset.choice) === question.choices.indexOf(question.answer)) {
+          option.classList.add("correct");
+        }
+      });
+      if (!isCorrect) button.classList.add("incorrect");
+      const feedback = document.querySelector("#feedback");
+      feedback.className = `feedback ${isCorrect ? "good" : "try-again"}`;
+      feedback.textContent = isCorrect ? "Correct! Nice work." : `Not quite. The answer is ${question.answer}.`;
+      document.querySelector("#continue").disabled = false;
+    };
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
         if (answerLocked) return;
-        answerLocked = true;
-        const selected = question.choices[Number(button.dataset.choice)];
-        if (question.script) {
-          speakMalayalam(selected, (message, state = "") => {
-            const pronunciationFeedback = document.querySelector("#answer-pronunciation-feedback");
-            if (!pronunciationFeedback) return;
-            pronunciationFeedback.textContent = message;
-            pronunciationFeedback.className = `pronunciation-feedback${state === "error" ? " error" : ""}`;
-          });
+        if (!question.script) {
+          submitAnswer(button);
+          return;
         }
-        const isCorrect = selected === question.answer;
-        if (isCorrect) correctAnswers += 1;
-        buttons.forEach((option) => {
-          option.disabled = true;
-          if (Number(option.dataset.choice) === question.choices.indexOf(question.answer)) {
-            option.classList.add("correct");
-          }
+        selectedChoiceIndex = Number(button.dataset.choice);
+        buttons.forEach((option) => option.classList.remove("selected"));
+        button.classList.add("selected");
+        selectButton.disabled = false;
+        speakMalayalam(question.choices[selectedChoiceIndex], (message, state = "") => {
+          const pronunciationFeedback = document.querySelector("#answer-pronunciation-feedback");
+          if (!pronunciationFeedback) return;
+          pronunciationFeedback.textContent = message;
+          pronunciationFeedback.className = `pronunciation-feedback${state === "error" ? " error" : ""}`;
         });
-        if (!isCorrect) button.classList.add("incorrect");
-        const feedback = document.querySelector("#feedback");
-        feedback.className = `feedback ${isCorrect ? "good" : "try-again"}`;
-        feedback.textContent = isCorrect ? "Correct! Nice work." : `Not quite. The answer is ${question.answer}.`;
-        document.querySelector("#continue").disabled = false;
       });
+    });
+    selectButton?.addEventListener("click", () => {
+      if (selectedChoiceIndex === null) return;
+      submitAnswer(buttons[selectedChoiceIndex]);
     });
   }
   document.querySelector("#continue").addEventListener("click", () => {

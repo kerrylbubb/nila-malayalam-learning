@@ -324,6 +324,7 @@ h1 {
 
 .quiz-prompt { margin-bottom: 7px; color: var(--muted); font-size: .92rem; }
 .quiz-answers { display: grid; gap: 11px; }
+.quiz-select { display: flex; justify-content: flex-end; margin-top: 12px; }
 .oral-controls { display: flex; flex-wrap: wrap; gap: 10px; }
 .matching-count { margin: -12px 0 16px; color: var(--muted); font-size: .9rem; font-weight: 700; }
 .matching-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
@@ -439,6 +440,7 @@ h1 {
   font-weight: 600;
 }
 .answer:hover:not(:disabled) { border-color: var(--green); }
+.answer.selected { border-color: var(--green); background: var(--green-light); box-shadow: 0 0 0 2px rgba(24, 121, 91, .12); }
 .answer.correct { border-color: #70b58e; background: #eaf7ef; }
 .answer.incorrect { border-color: #e9a29a; background: #fff0ee; }
 .answer:disabled { cursor: default; }
