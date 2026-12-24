@@ -1,4 +1,4 @@
-const CACHE_NAME = "nila-static-v23";
+const CACHE_NAME = "nila-static-v24";
 const APP_SHELL = ["./", "./index.html", "./styles.css", "./audio-manifest.js", "./app.js", "./manifest.json", "./icon.svg"];
 
 self.addEventListener("install", (event) => {
@@ -17,7 +17,11 @@ self.addEventListener("activate", (event) => {
 
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET" || new URL(event.request.url).origin !== self.location.origin) return;
-  if (new URL(event.request.url).pathname.endsWith("/audio-manifest.js")) {
+  const url = new URL(event.request.url);
+  const refreshOnVisit = event.request.mode === "navigate"
+    || ["/index.html", "/styles.css", "/app.js", "/audio-manifest.js"]
+      .some((path) => url.pathname.endsWith(path));
+  if (refreshOnVisit) {
     event.respondWith(
       fetch(event.request).then((response) => {
         if (response.ok) {
