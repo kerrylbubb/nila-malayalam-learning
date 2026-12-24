@@ -234,6 +234,78 @@ h1 {
 .script-feedback { min-height: 1.3em; margin: 18px 0 6px; color: var(--green-dark); font-size: .9rem; font-weight: 700; }
 .script-feedback.error { color: #b64c43; }
 .script-note { margin: 0; font-size: .78rem; }
+.script-lesson { max-width: 760px; }
+.consonant-learning-grid { overflow-x: auto; margin: 18px 0; }
+.consonant-learning-grid table { width: 100%; min-width: 620px; border-collapse: separate; border-spacing: 5px; }
+.consonant-learning-grid th { color: var(--muted); font-size: .75rem; font-weight: 700; text-align: center; }
+.consonant-learning-grid th[scope="row"] { min-width: 116px; padding-right: 5px; text-align: left; }
+.consonant-learning-grid td { padding: 0; }
+.independent-vowel-grid { margin-top: 18px; }
+.modifier-form-grid { margin: 18px 0; }
+.grid-letter-button {
+  width: 100%;
+  min-height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: white;
+  color: var(--green-dark);
+  cursor: pointer;
+  font-family: "Noto Sans Malayalam", sans-serif;
+  font-size: 1.35rem;
+}
+.grid-letter-button:hover { border-color: var(--green); background: var(--green-light); }
+.grid-letter-button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.script-lesson-actions { display: flex; justify-content: flex-end; margin-top: 18px; }
+.letter-writing-card {
+  display: flex;
+  min-height: 180px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 18px 0;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+}
+.letter-writing-target {
+  color: var(--green-dark);
+  font-family: "Noto Sans Malayalam", sans-serif;
+  font-size: 4rem;
+  line-height: 1.4;
+}
+.letter-writing-form { display: grid; gap: 10px; }
+.letter-writing-form label { font-size: .92rem; font-weight: 700; }
+.letter-writing-form input {
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  font-family: "Noto Sans Malayalam", sans-serif;
+  font-size: 1.5rem;
+}
+.letter-writing-form input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.double-consonant-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 18px 0; }
+.double-consonant-example {
+  display: flex;
+  min-height: 104px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  cursor: pointer;
+}
+.double-consonant-example:hover { border-color: var(--green); background: var(--green-light); }
+.double-consonant-example:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.double-consonant-word { color: var(--green-dark); font-family: "Noto Sans Malayalam", sans-serif; font-size: 1.7rem; }
+.double-consonant-word strong { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.double-consonant-meaning { color: var(--muted); font-size: .8rem; }
+.script-feedback.success { color: var(--green); }
 .voice-preview {
   display: flex;
   align-items: center;

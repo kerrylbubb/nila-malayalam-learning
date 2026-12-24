@@ -509,14 +509,83 @@ const malayalamConsonants = [
 ];
 
 const consonantRows = [
-  { name: "Ka group", letters: ["ക", "ഖ", "ഗ", "ഘ", "ങ"] },
-  { name: "Cha group", letters: ["ച", "ഛ", "ജ", "ഝ", "ഞ"] },
-  { name: "Retroflex Ta group", letters: ["ട", "ഠ", "ഡ", "ഢ", "ണ"] },
-  { name: "Dental Ta group", letters: ["ത", "ഥ", "ദ", "ധ", "ന"] },
-  { name: "Pa group", letters: ["പ", "ഫ", "ബ", "ഭ", "മ"] },
+  { name: "Ka group", place: "Back of mouth", letters: ["ക", "ഖ", "ഗ", "ഘ", "ങ"] },
+  { name: "Cha group", place: "Palate", letters: ["ച", "ഛ", "ജ", "ഝ", "ഞ"] },
+  { name: "Retroflex Ta group", place: "Tongue curled back", letters: ["ട", "ഠ", "ഡ", "ഢ", "ണ"] },
+  { name: "Dental Ta group", place: "Teeth", letters: ["ത", "ഥ", "ദ", "ധ", "ന"] },
+  { name: "Pa group", place: "Lips", letters: ["പ", "ഫ", "ബ", "ഭ", "മ"] },
   { name: "Other consonants", letters: ["യ", "ര", "ല", "വ", "ശ", "ഷ", "സ", "ഹ", "ള", "ഴ", "റ"] },
 ];
 
+const firstConsonantRow = consonantRows[0].letters;
+const firstIndependentVowels = malayalamVowels.slice(0, 5).map((vowel) => vowel.letter);
+const vowelModifierPracticeForms = ["കാ", "കി", "കീ", "കു", "കൂ"];
+const doubleConsonantWords = ["അമ്മ", "കുട്ടി", "കല്ല്"];
+const doubleConsonantExamples = [
+  { word: doubleConsonantWords[0], doubled: "മ്മ", meaning: "mother" },
+  { word: doubleConsonantWords[1], doubled: "ട്ട", meaning: "child" },
+  { word: doubleConsonantWords[2], doubled: "ല്ല", meaning: "stone" },
+];
+
+const scriptPracticeLessons = [
+  {
+    id: "consonant-grid-intro",
+    type: "consonant-grid-practice",
+    title: "How the consonant grid works",
+    description: "Explore the pattern behind 25 Malayalam consonants.",
+    icon: "🔠",
+    practiceUnit: "letter",
+    writeTargets: firstConsonantRow,
+    activityCount: firstConsonantRow.length,
+    activityLabel: "letters typed correctly",
+    meta: "Alphabet concept · 5 letters · about 3 min",
+  },
+  {
+    id: "independent-vowels",
+    type: "independent-vowel-practice",
+    title: "Stand-alone vowels",
+    description: "Learn vowels that can be written on their own.",
+    icon: "🔤",
+    practiceUnit: "vowel",
+    writeTargets: firstIndependentVowels,
+    activityCount: firstIndependentVowels.length,
+    activityLabel: "vowels typed correctly",
+    meta: "Alphabet concept · 5 vowels · about 3 min",
+  },
+  {
+    id: "vowel-modifiers",
+    type: "vowel-modifier-practice",
+    title: "Vowel modifiers on consonants",
+    description: "See how a vowel sign changes a consonant's sound.",
+    icon: "🔡",
+    practiceUnit: "consonant form",
+    writeTargets: vowelModifierPracticeForms,
+    activityCount: vowelModifierPracticeForms.length,
+    activityLabel: "consonant forms typed correctly",
+    meta: "Alphabet concept · 5 forms · about 3 min",
+  },
+  {
+    id: "double-consonants",
+    type: "double-consonant-practice",
+    title: "Double consonants",
+    description: "Recognize and type common doubled consonants.",
+    icon: "✍️",
+    practiceUnit: "word",
+    writeTargets: doubleConsonantExamples.map((example) => example.word),
+    audioWords: doubleConsonantExamples.map((example) => example.word),
+    activityCount: doubleConsonantExamples.length,
+    activityLabel: "words typed correctly",
+    meta: "Alphabet concept · 3 examples · about 2 min",
+  },
+];
+
+const consonantGridColumns = [
+  "Plain",
+  "Breathy",
+  "Voiced",
+  "Voiced + breath",
+  "Nasal",
+];
 const vowelModifiers = [
   { sign: "", label: "a · inherent", roman: "a" },
   { sign: "ാ", label: "aa", roman: "aa" },
@@ -540,6 +609,7 @@ let progress = loadProgress();
 let activeLesson = null;
 let cardIndex = 0;
 let questionIndex = 0;
+let letterPracticeIndex = 0;
 let correctAnswers = 0;
 let matchedPairIndexes = new Set();
 let matchingMeaningOrder = [];
@@ -602,11 +672,15 @@ function renderHome() {
   const pathLessons = lessons.filter((lesson) => !lesson.callSimulation);
   const completedPathLessons = pathLessons.filter((lesson) => progress.completedLessons.includes(lesson.id)).length;
   const completedMatchingChallenges = matchingChallenges.filter((challenge) => progress.completedLessons.includes(challenge.id)).length;
+  const completedScriptPractices = scriptPracticeLessons.filter((lesson) => progress.completedLessons.includes(lesson.id)).length;
   const callCompleted = progress.completedLessons.includes("small-talk-call");
-  const pathItems = pathLessons.flatMap((lesson) => {
+  const pathItems = [
+    ...scriptPracticeLessons,
+    ...pathLessons.flatMap((lesson) => {
     const checkpoint = matchingChallenges.find((challenge) => challenge.afterLessonLevel === lesson.level);
     return checkpoint ? [lesson, checkpoint] : [lesson];
-  });
+    }),
+  ];
   app.innerHTML = `
     <section class="welcome">
       <p class="eyebrow">A little Malayalam, every day</p>
@@ -623,11 +697,23 @@ function renderHome() {
     <section aria-labelledby="path-title">
       <div class="path-heading">
         <h2 id="path-title">Your learning path</h2>
-        <span>${completedPathLessons} of ${pathLessons.length} lessons · ${completedMatchingChallenges}/3 match checks</span>
+        <span>${completedScriptPractices}/${scriptPracticeLessons.length} script lessons · ${completedPathLessons} of ${pathLessons.length} lessons · ${completedMatchingChallenges}/3 match checks</span>
       </div>
       <div class="lesson-list">
         ${pathItems.map((lesson) => {
           const completed = progress.completedLessons.includes(lesson.id);
+          if (lesson.writeTargets) {
+            return `
+              <article class="lesson-tile">
+                <span class="lesson-icon" aria-hidden="true">${lesson.icon}</span>
+                <div>
+                  <h3 class="lesson-title">${escapeHtml(lesson.title)}</h3>
+                  <p class="lesson-meta">${escapeHtml(lesson.meta)}</p>
+                </div>
+                <button class="button lesson-start" data-lesson="${lesson.id}" aria-label="${completed ? "Review" : "Start"} ${escapeHtml(lesson.title)}">${completed ? "Review" : "Start"}</button>
+              </article>
+            `;
+          }
           if (lesson.type === "matching") {
             return `
               <article class="lesson-tile matching-tile">
@@ -670,17 +756,23 @@ function renderHome() {
 
 function startLesson(lessonId) {
   activeLesson = lessons.find((lesson) => lesson.id === lessonId)
-    || matchingChallenges.find((challenge) => challenge.id === lessonId);
+    || matchingChallenges.find((challenge) => challenge.id === lessonId)
+    || scriptPracticeLessons.find((lesson) => lesson.id === lessonId);
   if (!activeLesson) return;
   cardIndex = 0;
   questionIndex = 0;
   correctAnswers = 0;
+  letterPracticeIndex = 0;
   matchedPairIndexes = new Set();
   selectedMalayalamMatch = null;
   matchingMeaningOrder = activeLesson.matchingPairs
     ? shuffledIndexes(activeLesson.matchingPairs.length)
     : [];
   if (activeLesson.matchingPairs) renderMatchingChallenge();
+  else if (activeLesson.type === "consonant-grid-practice") renderConsonantGridPractice();
+  else if (activeLesson.type === "independent-vowel-practice") renderIndependentVowelPractice();
+  else if (activeLesson.type === "vowel-modifier-practice") renderVowelModifierPractice();
+  else if (activeLesson.type === "double-consonant-practice") renderDoubleConsonantPractice();
   else if (activeLesson.callSimulation) renderQuestion();
   else renderCard();
 }
@@ -939,6 +1031,221 @@ function renderScriptExplorer(selectedConsonant = malayalamConsonants[0], playSe
     app.querySelector(`[data-consonant="${selectedConsonant.letter}"]`).focus();
     speakMalayalam(selectedConsonant.letter, setScriptFeedback);
   }
+}
+
+function renderConsonantGridPractice() {
+  stopPronunciation();
+  app.innerHTML = `
+    <section class="script-explorer script-lesson">
+      ${lessonProgressMarkup(1, activeLesson.activityCount)}
+      <p class="eyebrow">Beginning script lesson</p>
+      <h1>The Malayalam consonant grid</h1>
+      <p class="script-intro">The first 25 consonants form a five-by-five grid. Each row uses a different part of the mouth: back, palate, curled tongue, teeth, then lips. Across a row, the sound changes in a pattern.</p>
+      <p class="script-intro">Across a row, the first two sounds are unvoiced (without or with a puff of air); the next two are voiced (without or with a puff); the last is nasal. Tap any letter to hear it.</p>
+      <div class="consonant-learning-grid">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Mouth position</th>
+              ${consonantGridColumns.map((column) => `<th scope="col">${escapeHtml(column)}</th>`).join("")}
+            </tr>
+          </thead>
+          <tbody>
+            ${consonantRows.slice(0, 5).map((row) => `
+              <tr>
+                <th scope="row">${escapeHtml(row.place)}</th>
+                ${row.letters.map((letter) => `
+                  <td><button class="grid-letter-button" type="button" data-grid-letter="${escapeHtml(letter)}" lang="ml" aria-label="Hear ${escapeHtml(letter)}">${escapeHtml(letter)}</button></td>
+                `).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+      <p class="script-feedback" id="grid-feedback" aria-live="polite"></p>
+      <p class="script-note">The remaining consonants do not fit this five-by-five pattern and are grouped separately.</p>
+      <div class="script-lesson-actions">
+        <button class="button" id="start-grid-writing" type="button">Practice these letters</button>
+      </div>
+    </section>`;
+  wireExit();
+  app.querySelectorAll("[data-grid-letter]").forEach((button) => button.addEventListener("click", () => {
+    speakMalayalam(button.dataset.gridLetter, (message, state = "") => {
+      const feedback = document.querySelector("#grid-feedback");
+      if (!feedback) return;
+      feedback.textContent = message;
+      feedback.className = `script-feedback${state === "error" ? " error" : ""}`;
+    });
+  }));
+  document.querySelector("#start-grid-writing").addEventListener("click", startScriptWritingPractice);
+}
+
+function wireScriptPracticeAudio(feedbackId) {
+  app.querySelectorAll("[data-practice-audio]").forEach((button) => {
+    button.addEventListener("click", () => {
+      speakMalayalam(button.dataset.practiceAudio, (message, state = "") => {
+        const feedback = document.querySelector(`#${feedbackId}`);
+        if (!feedback) return;
+        feedback.textContent = message;
+        feedback.className = `script-feedback${state === "error" ? " error" : ""}`;
+      });
+    });
+  });
+}
+
+function renderIndependentVowelPractice() {
+  stopPronunciation();
+  app.innerHTML = `
+    <section class="script-explorer script-lesson">
+      ${lessonProgressMarkup(1, activeLesson.activityCount)}
+      <p class="eyebrow">Beginning script lesson</p>
+      <h1>Stand-alone vowels</h1>
+      <p class="script-intro">These are full vowel letters. Use a stand-alone vowel when the vowel begins a syllable, rather than attaching a sign to a consonant. Tap a vowel to hear it.</p>
+      <div class="letter-grid independent-vowel-grid">
+        ${malayalamVowels.map((vowel) => `
+          <button class="letter-choice" type="button" data-practice-audio="${escapeHtml(vowel.letter)}" lang="ml" aria-label="Hear ${escapeHtml(vowel.letter)}">
+            <span class="letter-glyph">${escapeHtml(vowel.letter)}</span>
+          </button>
+        `).join("")}
+      </div>
+      <p class="script-feedback" id="vowel-feedback" aria-live="polite"></p>
+      <p class="script-note">The chart shows the full vowel set. Practice starts with five familiar vowels.</p>
+      <div class="script-lesson-actions">
+        <button class="button" id="start-vowel-writing" type="button">Practice these vowels</button>
+      </div>
+    </section>`;
+  wireExit();
+  wireScriptPracticeAudio("vowel-feedback");
+  document.querySelector("#start-vowel-writing").addEventListener("click", startScriptWritingPractice);
+}
+
+function renderVowelModifierPractice() {
+  stopPronunciation();
+  const forms = [
+    { form: "ക", sign: "No added sign", sound: "a" },
+    ...vowelModifiers.slice(1, -1).map((modifier) => ({
+      form: `ക${modifier.sign}`,
+      sign: modifier.sign,
+      sound: modifier.roman,
+    })),
+  ];
+  app.innerHTML = `
+    <section class="script-explorer script-lesson">
+      ${lessonProgressMarkup(1, activeLesson.activityCount)}
+      <p class="eyebrow">Beginning script lesson</p>
+      <h1>Vowel signs change a consonant</h1>
+      <p class="script-intro">A consonant such as <span lang="ml">ക</span> has an inherent “a” vowel. Add a vowel sign to change that sound: the consonant and sign combine into one written form. Some signs appear to the left or around the consonant when rendered.</p>
+      <div class="letter-grid modifier-form-grid">
+        ${forms.map((item) => `
+          <button class="syllable-choice" type="button" data-practice-audio="${escapeHtml(item.form)}" lang="ml" aria-label="Hear ${escapeHtml(item.form)}">
+            <span class="syllable-letter">${escapeHtml(item.form)}</span>
+            <span class="letter-roman">${escapeHtml(item.sound)} · ${escapeHtml(item.sign)}</span>
+          </button>
+        `).join("")}
+      </div>
+      <p class="script-feedback" id="modifier-feedback" aria-live="polite"></p>
+      <div class="script-lesson-actions">
+        <button class="button" id="start-modifier-writing" type="button">Practice these forms</button>
+      </div>
+    </section>`;
+  wireExit();
+  wireScriptPracticeAudio("modifier-feedback");
+  document.querySelector("#start-modifier-writing").addEventListener("click", startScriptWritingPractice);
+}
+
+function renderDoubleConsonantPractice() {
+  stopPronunciation();
+  app.innerHTML = `
+    <section class="script-explorer script-lesson">
+      ${lessonProgressMarkup(1, activeLesson.activityCount)}
+      <p class="eyebrow">Beginning script lesson</p>
+      <h1>Double consonants</h1>
+      <p class="script-intro">Malayalam can hold a consonant sound longer by doubling it. In writing, the first consonant is joined to the next with a virama. Tap each example to hear the word.</p>
+      <div class="double-consonant-list">
+        ${doubleConsonantExamples.map((example) => `
+          <button class="double-consonant-example" type="button" data-practice-audio="${escapeHtml(example.word)}" lang="ml" aria-label="Hear ${escapeHtml(example.word)}, meaning ${escapeHtml(example.meaning)}">
+            <span class="double-consonant-word">${escapeHtml(example.word.slice(0, example.word.indexOf(example.doubled)))}<strong>${escapeHtml(example.doubled)}</strong>${escapeHtml(example.word.slice(example.word.indexOf(example.doubled) + example.doubled.length))}</span>
+            <span class="double-consonant-meaning">${escapeHtml(example.meaning)}</span>
+          </button>
+        `).join("")}
+      </div>
+      <p class="script-feedback" id="double-feedback" aria-live="polite"></p>
+      <p class="script-note">Type each whole example word in the practice step; the check confirms the characters, not handwriting.</p>
+      <div class="script-lesson-actions">
+        <button class="button" id="start-double-writing" type="button">Practice these words</button>
+      </div>
+    </section>`;
+  wireExit();
+  wireScriptPracticeAudio("double-feedback");
+  document.querySelector("#start-double-writing").addEventListener("click", startScriptWritingPractice);
+}
+
+function startScriptWritingPractice() {
+  letterPracticeIndex = 0;
+  renderLetterWritingPractice();
+}
+
+function renderLetterWritingPractice() {
+  stopPronunciation();
+  const targets = activeLesson.writeTargets;
+  const target = targets[letterPracticeIndex];
+  const unit = activeLesson.practiceUnit;
+  const isLastLetter = letterPracticeIndex === targets.length - 1;
+  app.innerHTML = `
+    <section class="script-explorer script-lesson">
+      ${lessonProgressMarkup(letterPracticeIndex + 1, targets.length)}
+      <p class="eyebrow">Practice · ${letterPracticeIndex + 1} of ${targets.length} ${escapeHtml(unit)}s</p>
+      <h1>Type this Malayalam ${escapeHtml(unit)}</h1>
+      <p class="script-intro">Use your phone's Malayalam keyboard to enter the text shown below. You can tap to hear it again.</p>
+      <div class="letter-writing-card">
+        <span class="letter-writing-target" lang="ml">${escapeHtml(target)}</span>
+        <button class="button secondary" id="hear-writing-target" type="button">🔊 Hear it</button>
+      </div>
+      <form class="letter-writing-form" id="letter-writing-form">
+        <label for="letter-input">Type the text exactly</label>
+        <input id="letter-input" name="letter" type="text" lang="ml" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="മലയാളം" aria-describedby="letter-writing-feedback">
+        <button class="button" id="check-letter" type="submit">Check</button>
+      </form>
+      <p class="script-feedback" id="letter-writing-feedback" aria-live="polite"></p>
+      <p class="script-note">This checks that you entered the correct text; it cannot judge handwriting or stroke shape.</p>
+      <div class="script-lesson-actions">
+        <button class="button" id="next-writing-letter" type="button" disabled>${isLastLetter ? "Finish lesson" : "Next"}</button>
+      </div>
+    </section>`;
+  wireExit();
+
+  const input = document.querySelector("#letter-input");
+  const checkButton = document.querySelector("#check-letter");
+  const feedback = document.querySelector("#letter-writing-feedback");
+  document.querySelector("#hear-writing-target").addEventListener("click", () => {
+    speakMalayalam(target, (message) => {
+      feedback.textContent = message;
+      feedback.className = "script-feedback";
+    });
+  });
+  document.querySelector("#letter-writing-form").addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (input.value.trim().normalize("NFC") === target) {
+      correctAnswers += 1;
+      input.disabled = true;
+      checkButton.disabled = true;
+      feedback.textContent = `Correct! You typed ${target}.`;
+      feedback.className = "script-feedback success";
+      document.querySelector("#next-writing-letter").disabled = false;
+    } else {
+      feedback.textContent = `Not quite. Enter ${target} exactly, then try again.`;
+      feedback.className = "script-feedback error";
+      input.focus();
+    }
+  });
+  document.querySelector("#next-writing-letter").addEventListener("click", () => {
+    if (isLastLetter) {
+      finishLesson();
+      return;
+    }
+    letterPracticeIndex += 1;
+    renderLetterWritingPractice();
+  });
 }
 
 function playNeuralPreview() {
@@ -1424,7 +1731,11 @@ function finishLesson() {
 }
 
 function renderComplete(earnedXp) {
-  const activityCount = activeLesson.matchingPairs?.length ?? activeLesson.questions.length;
+  const activityCount = activeLesson.matchingPairs?.length
+    ?? activeLesson.activityCount
+    ?? activeLesson.questions.length;
+  const activityLabel = activeLesson.activityLabel
+    || (activeLesson.matchingPairs ? "pairs matched" : "answers correct");
   app.innerHTML = `
     <section class="complete-screen">
       <div class="complete-emoji" aria-hidden="true">🎉</div>
@@ -1433,7 +1744,7 @@ function renderComplete(earnedXp) {
       <p class="complete-summary">You finished <strong>${escapeHtml(activeLesson.title)}</strong>. Every new word is a step closer to a real conversation.</p>
       <div class="score-card">
         <div><strong>+${earnedXp} ✨</strong><span>XP earned</span></div>
-        <div><strong>${correctAnswers}/${activityCount}</strong><span>${activeLesson.matchingPairs ? "pairs matched" : "answers correct"}</span></div>
+        <div><strong>${correctAnswers}/${activityCount}</strong><span>${escapeHtml(activityLabel)}</span></div>
         <div><strong>${progress.streak} 🔥</strong><span>day streak</span></div>
       </div>
       <div class="complete-actions">
