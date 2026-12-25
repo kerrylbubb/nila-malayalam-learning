@@ -522,9 +522,9 @@ const firstIndependentVowels = malayalamVowels.slice(0, 5).map((vowel) => vowel.
 const vowelModifierPracticeForms = ["കാ", "കി", "കീ", "കു", "കൂ"];
 const doubleConsonantWords = ["അമ്മ", "കുട്ടി", "കല്ല്"];
 const doubleConsonantExamples = [
-  { word: doubleConsonantWords[0], doubled: "മ്മ", meaning: "mother" },
-  { word: doubleConsonantWords[1], doubled: "ട്ട", meaning: "child" },
-  { word: doubleConsonantWords[2], doubled: "ല്ല", meaning: "stone" },
+  { word: doubleConsonantWords[0], doubled: "മ്മ", roman: "amma", meaning: "mother" },
+  { word: doubleConsonantWords[1], doubled: "ട്ട", roman: "kutti", meaning: "child" },
+  { word: doubleConsonantWords[2], doubled: "ല്ല", roman: "kallu", meaning: "stone" },
 ];
 
 const scriptPracticeLessons = [
@@ -1199,7 +1199,13 @@ function renderLetterWritingPractice() {
   const target = targets[letterPracticeIndex];
   const unit = activeLesson.practiceUnit;
   const isLastLetter = letterPracticeIndex === targets.length - 1;
-  const strokeGuideMarkup = unit === "word" ? "" : `
+  const strokeTarget = unit === "word"
+    ? doubleConsonantExamples.find((example) => example.word === target)?.doubled || target
+    : target;
+  const writingInstructions = unit === "word"
+    ? "Type the full word. Show strokes traces the doubled consonant; use Say it to check pronunciation."
+    : "Typing is optional. Enter it to practice, or tap Next to continue without typing.";
+  const strokeGuideMarkup = `
         <div class="letter-writing-controls">
           <button class="button secondary" id="show-writing-stroke" type="button">✍️ Show strokes</button>
           <button class="button secondary" id="hear-writing-target" type="button">🔊 Hear it</button>
@@ -1213,7 +1219,7 @@ function renderLetterWritingPractice() {
       ${lessonProgressMarkup(letterPracticeIndex + 1, targets.length)}
       <p class="eyebrow">Practice · ${letterPracticeIndex + 1} of ${targets.length} ${escapeHtml(unit)}s</p>
       <h1>Type this Malayalam ${escapeHtml(unit)}</h1>
-      <p class="script-intro">Use your phone's Malayalam keyboard to enter the text shown below. You can tap to hear it again.</p>
+      <p class="script-intro">${writingInstructions}</p>
       <div class="letter-writing-card">
         <span class="letter-writing-target" lang="ml">${escapeHtml(target)}</span>
         ${strokeGuideMarkup || '<button class="button secondary" id="hear-writing-target" type="button">🔊 Hear it</button>'}
@@ -1224,12 +1230,11 @@ function renderLetterWritingPractice() {
         <button class="button" id="check-letter" type="submit">Check</button>
       </form>
       <p class="script-feedback" id="letter-writing-feedback" aria-live="polite"></p>
-      ${unit === "word" ? "" : `
       <p class="pronunciation-feedback" id="letter-pronunciation-feedback" aria-live="polite"></p>
-      <p class="privacy-note letter-pronunciation-note">This is an approximate speech-recognition check, not a score. Your browser may process microphone audio; Nila doesn't store recordings.</p>`}
+      <p class="privacy-note letter-pronunciation-note">This is an approximate speech-recognition check, not a score. Your browser may process microphone audio; Nila doesn't store recordings.</p>
       <p class="script-note">This checks that you entered the correct text; it cannot judge handwriting or stroke shape.</p>
       <div class="script-lesson-actions">
-        <button class="button" id="next-writing-letter" type="button" disabled>${isLastLetter ? "Finish lesson" : "Next"}</button>
+        <button class="button" id="next-writing-letter" type="button" ${unit === "word" ? "disabled" : ""}>${isLastLetter ? "Finish lesson" : "Next"}</button>
       </div>
     </section>`;
   wireExit();
@@ -1241,7 +1246,7 @@ function renderLetterWritingPractice() {
   if (strokeButton) {
     strokeButton.addEventListener("click", () => {
       showWritingStrokeOrder(
-        target,
+        strokeTarget,
         document.querySelector("#letter-stroke-stage"),
         document.querySelector("#letter-stroke-feedback"),
         strokeButton,
@@ -1314,6 +1319,9 @@ function scriptPracticeRoman(target, unit) {
     const consonant = malayalamConsonants.find((item) => target.startsWith(item.letter));
     const modifier = vowelModifiers.find((item) => item.sign && target.endsWith(item.sign));
     if (consonant && modifier) return `${consonant.roman.slice(0, -1)}${modifier.roman}`;
+  }
+  if (unit === "word") {
+    return doubleConsonantExamples.find((example) => example.word === target)?.roman || "";
   }
   return "";
 }

@@ -1,4 +1,4 @@
-const CACHE_NAME = "nila-static-v32";
+const CACHE_NAME = "nila-static-v34";
 const APP_SHELL = [
   "./",
   "./index.html",
