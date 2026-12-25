@@ -7,8 +7,8 @@ https://github.com/sachn1/jayasree
 
 Source file: js/src/stroke-data.json
 Source revision: 6c24a0d9b0020e89fe6a300c0892f00b587ab0c6
-Changes: selected 15 introductory Malayalam letter and vowel-form entries;
-the stroke paths themselves are unchanged.
+Changes: selected 18 introductory Malayalam letter, vowel-form, and
+double-consonant cluster entries; the stroke paths themselves are unchanged.
 
 The data subset is licensed under the Creative Commons Attribution-ShareAlike
 4.0 International license (CC BY-SA 4.0). See CC-BY-SA-4.0.txt for the full

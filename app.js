@@ -1199,21 +1199,25 @@ function renderLetterWritingPractice() {
   const target = targets[letterPracticeIndex];
   const unit = activeLesson.practiceUnit;
   const isLastLetter = letterPracticeIndex === targets.length - 1;
+  const showStrokeGuide = activeLesson.supportsStrokeGuides !== false;
   const strokeTarget = unit === "word"
     ? doubleConsonantExamples.find((example) => example.word === target)?.doubled || target
     : target;
   const writingInstructions = unit === "word"
-    ? "Type the full word. Show strokes traces the doubled consonant; use Say it to check pronunciation."
+    ? showStrokeGuide
+      ? "Type the full word. Show strokes traces the doubled consonant; use Say it to check pronunciation."
+      : "Type the full word. Use Say it to check pronunciation."
     : "Typing is optional. Enter it to practice, or tap Next to continue without typing.";
   const strokeGuideMarkup = `
         <div class="letter-writing-controls">
-          <button class="button secondary" id="show-writing-stroke" type="button">✍️ Show strokes</button>
+          ${showStrokeGuide ? '<button class="button secondary" id="show-writing-stroke" type="button">✍️ Show strokes</button>' : ""}
           <button class="button secondary" id="hear-writing-target" type="button">🔊 Hear it</button>
           <button class="button secondary" id="say-writing-target" type="button">🎙️ Say it</button>
         </div>
+        ${showStrokeGuide ? `
         <div class="letter-stroke-stage" id="letter-stroke-stage" hidden></div>
         <p class="script-feedback letter-stroke-feedback" id="letter-stroke-feedback" aria-live="polite"></p>
-        <p class="letter-stroke-attribution"><a href="./THIRD-PARTY-NOTICES.txt">Stroke guide data attribution and license</a></p>`;
+        <p class="letter-stroke-attribution"><a href="./THIRD-PARTY-NOTICES.txt">Stroke guide data attribution and license</a></p>` : ""}`;
   app.innerHTML = `
     <section class="script-explorer script-lesson">
       ${lessonProgressMarkup(letterPracticeIndex + 1, targets.length)}

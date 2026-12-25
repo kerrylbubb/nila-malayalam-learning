@@ -1,4 +1,5 @@
-const CACHE_NAME = "nila-static-v34";
+const CACHE_NAME = "nila-static-v35";
+const CACHE_PREFIX = "nila-static-";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -20,7 +21,8 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) => Promise.all(
-      keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key)),
+      keys.filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
+        .map((key) => caches.delete(key)),
     )),
   );
   self.clients.claim();
