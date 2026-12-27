@@ -73,7 +73,7 @@ const lessons = [
       { prompt: "What does “ഒരു ചായ” mean?", choices: ["One tea", "Tea and water", "Need one"], answer: "One tea" },
       { prompt: "What does “വെള്ളം വേണം” mean?", choices: ["I want tea", "I want water", "One water"], answer: "I want water" },
       { prompt: "What does “ഒരു ചായ വേണം” mean?", choices: ["I want one tea", "I want water and tea", "I need tea and water"], answer: "I want one tea" },
-      { prompt: "At a cafe, how do you say you want one tea?", choices: ["I want one tea", "I want one water", "I want tea"], answer: "I want one tea" },
+      { prompt: "At a cafe, how do you say you want one tea?", choices: ["ഒരു ചായ വേണം", "ഒരു വെള്ളം വേണം", "ചായ വേണം"], answer: "ഒരു ചായ വേണം", script: true },
       { prompt: "Which English phrase asks for water rather than tea?", choices: ["I want water", "I want tea", "One tea"], answer: "I want water" },
       { prompt: "What does “ഒരു വെള്ളം വേണം” mean?", choices: ["I want one water", "I want tea", "How are you?"], answer: "I want one water" },
       { prompt: "Which word means “one” in “ഒരു ചായ വേണം”?", choices: ["Tea", "One / a", "Want / need"], answer: "One / a" },
