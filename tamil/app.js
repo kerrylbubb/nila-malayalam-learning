@@ -1,6 +1,7 @@
 const {
   lessons,
   matchingChallenges,
+  mayaConversationContent,
   malayalamVowels,
   malayalamConsonants,
   consonantRows,
@@ -19,11 +20,16 @@ let progress = loadProgress();
 let activeLesson = null;
 let cardIndex = 0;
 let questionIndex = 0;
+let questionOrder = [];
+let missedQuestionIndexes = new Set();
+let retryRound = false;
 let letterPracticeIndex = 0;
 let correctAnswers = 0;
 let matchedPairIndexes = new Set();
 let matchingMeaningOrder = [];
 let selectedTamilMatch = null;
+let mayaConversationTurns = [];
+let mayaCurrentReply = null;
 let answerLocked = false;
 let activeRecognition = null;
 let activeRecognitionButton = null;
@@ -159,10 +165,10 @@ function renderHome() {
       </div>
       <article class="script-callout call-callout">
         <div>
-          <h3>Small-talk video call</h3>
-          <p>Practice weekend plans and dinner with Maya. Available anytime.</p>
+          <h3>Talk with Maya</h3>
+          <p>Have a flexible voice chat about everyday topics. Maya responds to common intents in your speech.</p>
         </div>
-        <button class="button secondary" id="open-small-talk-call" type="button">${callCompleted ? "Replay call" : "Start call"}</button>
+        <button class="button secondary" id="open-small-talk-call" type="button">${callCompleted ? "Chat again" : "Start chat"}</button>
       </article>
     </section>`;
 
@@ -180,6 +186,9 @@ function startLesson(lessonId) {
   if (!activeLesson) return;
   cardIndex = 0;
   questionIndex = 0;
+  questionOrder = activeLesson.questions?.map((_, index) => index) || [];
+  missedQuestionIndexes = new Set();
+  retryRound = false;
   correctAnswers = 0;
   letterPracticeIndex = 0;
   matchedPairIndexes = new Set();
@@ -192,7 +201,11 @@ function startLesson(lessonId) {
   else if (activeLesson.type === "independent-vowel-practice") renderIndependentVowelPractice();
   else if (activeLesson.type === "vowel-modifier-practice") renderVowelModifierPractice();
   else if (activeLesson.type === "double-consonant-practice") renderDoubleConsonantPractice();
-  else if (activeLesson.callSimulation) renderQuestion();
+  else if (activeLesson.freeConversation) {
+    mayaConversationTurns = [];
+    mayaCurrentReply = mayaConversationContent.opening;
+    renderMayaConversation();
+  } else if (activeLesson.callSimulation) renderQuestion();
   else renderCard();
 }
 
@@ -905,6 +918,7 @@ function listenForPronunciation(card, options = {}) {
   const buttonLabel = options.buttonLabel || "🎙️ Try saying it";
   const instruction = options.instruction || "Say the Tamil word now…";
   const onMatch = options.onMatch || (() => {});
+  const onTranscript = options.onTranscript;
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!Recognition) {
     setFeedback("Speech recognition isn't supported in this browser. Try another browser or device with Tamil speech recognition.", "error");
@@ -932,6 +946,16 @@ function listenForPronunciation(card, options = {}) {
     if (activeRecognition !== recognition) return;
     const alternatives = Array.from(event.results[0], (result) => result.transcript);
     const heard = alternatives[0] || "";
+    if (onTranscript) {
+      activeRecognition = null;
+      restoreRecognitionButton(button, buttonLabel);
+      if (!heard) {
+        setFeedback("No clear speech was recognized. Try again.", "error");
+        return;
+      }
+      onTranscript(heard);
+      return;
+    }
     const expected = [card.word, card.roman]
       .filter(Boolean)
       .map(normalizeSpeechText);
@@ -1125,16 +1149,141 @@ function renderMatchingChallenge() {
   });
 }
 
+function renderMayaReply(reply) {
+  return `
+    <article class="maya-message maya-message-maya">
+      <span class="maya-speaker">Maya</span>
+      <p class="call-line-malayalam" lang="ta">${escapeHtml(reply.line)}</p>
+      <p class="call-line-roman">${escapeHtml(reply.roman)}</p>
+      <p class="call-line-meaning">${escapeHtml(reply.meaning)}</p>
+    </article>`;
+}
+
+function getMayaReply(transcript) {
+  const normalized = transcript.normalize("NFC").toLocaleLowerCase();
+  const intent = mayaConversationContent.intents.find((item) => (
+    item.keywords.some((keyword) => normalized.includes(keyword.normalize("NFC").toLocaleLowerCase()))
+  ));
+  if (!intent) {
+    const reply = mayaConversationContent.fallback;
+    return reply[Math.floor(Math.random() * reply.length)];
+  }
+
+  const isNegative = intent.negativeKeywords?.some((keyword) => (
+    normalized.includes(keyword.normalize("NFC").toLocaleLowerCase())
+  ));
+  const replies = isNegative && intent.negativeReplies?.length
+    ? intent.negativeReplies
+    : intent.replies;
+  return replies[Math.floor(Math.random() * replies.length)];
+}
+
+function setMayaConversationFeedback(message, state = "") {
+  const feedback = document.querySelector("#maya-feedback");
+  if (!feedback) return;
+  feedback.textContent = message;
+  feedback.className = `call-feedback${state ? ` ${state}` : ""}`;
+}
+
+function handleMayaTranscript(transcript) {
+  const reply = getMayaReply(transcript);
+  mayaConversationTurns.push({ heard: transcript, reply });
+  mayaCurrentReply = reply;
+
+  const history = document.querySelector("#maya-chat-history");
+  if (!history) return;
+  history.insertAdjacentHTML(
+    "beforeend",
+    `<article class="maya-message maya-message-user">
+      <span class="maya-speaker">You</span>
+      <p class="call-line-malayalam" lang="ta">${escapeHtml(transcript)}</p>
+    </article>${renderMayaReply(reply)}`,
+  );
+  document.querySelector("#maya-turn-count").textContent = `${mayaConversationTurns.length} turns`;
+  history.scrollTop = history.scrollHeight;
+  setMayaConversationFeedback("Maya is replying…");
+  speakTamil(reply.line, setMayaConversationFeedback);
+}
+
+function renderMayaConversation() {
+  stopPronunciation();
+  const opening = mayaConversationContent.opening;
+  app.innerHTML = `
+    <section class="lesson-screen">
+      <div class="lesson-topline">
+        <button class="back-button" id="exit-lesson" aria-label="Exit conversation">←</button>
+        <span class="maya-turn-count" id="maya-turn-count">0 turns</span>
+      </div>
+      <section class="call-simulation" aria-label="Voice conversation with Maya">
+        <div class="call-header">
+          <span class="call-status"><span aria-hidden="true"></span> VOICE PRACTICE</span>
+          <span class="call-turn">Maya</span>
+        </div>
+        <div class="call-stage">
+          <div class="call-avatar" aria-hidden="true">👩🏿</div>
+          <p class="call-person">Maya</p>
+          <p class="call-person-role">Tamil practice partner</p>
+        </div>
+        <div class="maya-chat-history" id="maya-chat-history" role="log" aria-live="polite" aria-relevant="additions">
+          ${renderMayaReply(opening)}
+        </div>
+        <div class="call-transcript">
+          <div class="call-actions">
+            <button class="button secondary" id="talk-to-maya" type="button">🎙️ Talk to Maya</button>
+            <button class="button secondary" id="hear-maya" type="button">🔊 Hear Maya</button>
+            <button class="call-end-button" id="end-maya-chat" type="button">End chat</button>
+          </div>
+          <p class="call-feedback" id="maya-feedback" aria-live="polite"></p>
+        </div>
+        <p class="maya-privacy-note">Maya reacts on this device to common topics like greetings, plans, food, and movies; unfamiliar speech may need rephrasing. The browser may process microphone audio with its speech service. Nila doesn't send chat text to an AI or save this conversation.</p>
+      </section>
+    </section>`;
+  wireExit();
+  document.querySelector("#talk-to-maya").addEventListener("click", (event) => {
+    listenForPronunciation(
+      { word: "", roman: "" },
+      {
+        button: event.currentTarget,
+        buttonLabel: "🎙️ Talk to Maya",
+        instruction: "Listening… speak freely in Tamil.",
+        onTranscript: handleMayaTranscript,
+        setFeedback: setMayaConversationFeedback,
+      },
+    );
+  });
+  document.querySelector("#hear-maya").addEventListener("click", () => {
+    speakTamil(mayaCurrentReply.line, setMayaConversationFeedback);
+  });
+  document.querySelector("#end-maya-chat").addEventListener("click", endMayaConversation);
+  speakTamil(opening.line, setMayaConversationFeedback);
+}
+
+function endMayaConversation() {
+  stopPronunciation();
+  if (mayaConversationTurns.length === 0) {
+    renderHome();
+    return;
+  }
+  correctAnswers = mayaConversationTurns.length;
+  finishLesson();
+}
+
 function renderQuestion() {
+  stopPronunciation();
   answerLocked = false;
-  const question = activeLesson.questions[questionIndex];
+  const currentQuestionIndex = questionOrder[questionIndex];
+  const question = activeLesson.questions[currentQuestionIndex];
   const step = activeLesson.cards.length + questionIndex + 1;
+  const isLastQuestionInRound = questionIndex === questionOrder.length - 1;
+  const continueLabel = isLastQuestionInRound
+    ? missedQuestionIndexes.size > 0 ? "Redo missed answers" : "Finish lesson"
+    : "Continue";
   const callMarkup = activeLesson.callSimulation
     ? `
       <section class="call-simulation" aria-label="Scripted video call">
         <div class="call-header">
           <span class="call-status"><span aria-hidden="true"></span> SIMULATED CALL</span>
-          <span class="call-turn">Turn ${questionIndex + 1} of ${activeLesson.questions.length}</span>
+          <span class="call-turn">Turn ${questionIndex + 1} of ${questionOrder.length}</span>
         </div>
         <div class="call-stage">
           <div class="call-avatar" aria-hidden="true">👩🏿</div>
@@ -1184,19 +1333,22 @@ function renderQuestion() {
       </div>
       ${question.script ? `
         <p class="pronunciation-feedback" id="answer-pronunciation-feedback" aria-live="polite"></p>
-        <div class="quiz-select"><button class="button" id="select-answer" type="button" disabled>Select</button></div>
+        <div class="quiz-select">
+          <button class="button" id="select-answer" type="button" disabled>Select</button>
+          <button class="button secondary" id="play-correct-answer" type="button" aria-label="Play the correct Tamil answer" hidden>🔊 Hear correct answer</button>
+        </div>
       ` : ""}`;
   app.innerHTML = `
     <section class="lesson-screen">
       ${lessonProgressMarkup(step, activeLesson.cards.length + activeLesson.questions.length)}
       <p class="eyebrow">${escapeHtml(activeLesson.title)} · Quick practice</p>
       ${callMarkup}
-      <p class="quiz-prompt">${practicePrompt}</p>
+      <p class="quiz-prompt">${retryRound ? "Review missed answers · " : ""}${practicePrompt}</p>
       <h1 class="quiz-question">${renderQuestionPrompt(question.prompt)}</h1>
       ${/“[^”]*[\u0B80-\u0BFF][^”]*”/.test(question.prompt) ? '<p class="pronunciation-feedback" id="prompt-audio-feedback" aria-live="polite"></p>' : ""}
       ${answerMarkup}
       <p class="feedback" id="feedback" aria-live="polite"></p>
-      <div class="quiz-footer"><button class="button" id="continue" disabled>${questionIndex === activeLesson.questions.length - 1 ? "Finish lesson" : "Continue"}</button></div>
+      <div class="quiz-footer"><button class="button" id="continue" disabled>${continueLabel}</button></div>
     </section>`;
   wireExit();
 
@@ -1274,6 +1426,15 @@ function renderQuestion() {
   } else {
     const buttons = [...app.querySelectorAll(".answer")];
     const selectButton = question.script ? document.querySelector("#select-answer") : null;
+    const correctAnswerAudioButton = question.script
+      ? document.querySelector("#play-correct-answer")
+      : null;
+    const setAnswerPronunciationFeedback = (message, state = "") => {
+      const feedback = document.querySelector("#answer-pronunciation-feedback");
+      if (!feedback) return;
+      feedback.textContent = message;
+      feedback.className = `pronunciation-feedback${state === "error" ? " error" : ""}`;
+    };
     let selectedChoiceIndex = null;
     const submitAnswer = (button) => {
       if (answerLocked) return;
@@ -1281,6 +1442,8 @@ function renderQuestion() {
       const selected = question.choices[Number(button.dataset.choice)];
       const isCorrect = selected === question.answer;
       if (isCorrect) correctAnswers += 1;
+      else missedQuestionIndexes.add(currentQuestionIndex);
+      if (selectButton) selectButton.disabled = true;
       buttons.forEach((option) => {
         option.disabled = true;
         option.classList.remove("selected");
@@ -1292,8 +1455,14 @@ function renderQuestion() {
       const feedback = document.querySelector("#feedback");
       feedback.className = `feedback ${isCorrect ? "good" : "try-again"}`;
       feedback.textContent = isCorrect ? "Correct! Nice work." : `Not quite. The answer is ${question.answer}.`;
+      if (!isCorrect && question.script && correctAnswerAudioButton) {
+        correctAnswerAudioButton.hidden = false;
+      }
       document.querySelector("#continue").disabled = false;
     };
+    correctAnswerAudioButton?.addEventListener("click", () => {
+      speakTamil(question.answer, setAnswerPronunciationFeedback);
+    });
     buttons.forEach((button) => {
       button.addEventListener("click", () => {
         if (answerLocked) return;
@@ -1305,12 +1474,7 @@ function renderQuestion() {
         buttons.forEach((option) => option.classList.remove("selected"));
         button.classList.add("selected");
         selectButton.disabled = false;
-        speakTamil(question.choices[selectedChoiceIndex], (message, state = "") => {
-          const pronunciationFeedback = document.querySelector("#answer-pronunciation-feedback");
-          if (!pronunciationFeedback) return;
-          pronunciationFeedback.textContent = message;
-          pronunciationFeedback.className = `pronunciation-feedback${state === "error" ? " error" : ""}`;
-        });
+        speakTamil(question.choices[selectedChoiceIndex], setAnswerPronunciationFeedback);
       });
     });
     selectButton?.addEventListener("click", () => {
@@ -1319,8 +1483,14 @@ function renderQuestion() {
     });
   }
   document.querySelector("#continue").addEventListener("click", () => {
-    if (questionIndex < activeLesson.questions.length - 1) {
+    if (questionIndex < questionOrder.length - 1) {
       questionIndex += 1;
+      renderQuestion();
+    } else if (missedQuestionIndexes.size > 0) {
+      questionOrder = [...missedQuestionIndexes].sort((left, right) => left - right);
+      missedQuestionIndexes = new Set();
+      questionIndex = 0;
+      retryRound = true;
       renderQuestion();
     } else {
       finishLesson();
@@ -1348,17 +1518,24 @@ function finishLesson() {
 }
 
 function renderComplete(earnedXp) {
-  const activityCount = activeLesson.matchingPairs?.length
+  const activityCount = activeLesson.freeConversation
+    ? mayaConversationTurns.length
+    : activeLesson.matchingPairs?.length
     ?? activeLesson.activityCount
     ?? activeLesson.questions.length;
-  const activityLabel = activeLesson.activityLabel
-    || (activeLesson.matchingPairs ? "pairs matched" : "answers correct");
+  const activityLabel = activeLesson.freeConversation
+    ? "conversation turns"
+    : activeLesson.activityLabel
+      || (activeLesson.matchingPairs ? "pairs matched" : "answers correct");
+  const completionSummary = activeLesson.freeConversation
+    ? "You practiced a flexible conversation with Maya."
+    : "Every new word is a step closer to a real conversation.";
   app.innerHTML = `
     <section class="complete-screen">
       <div class="complete-emoji" aria-hidden="true">🎉</div>
       <p class="eyebrow">Lesson complete</p>
       <h1>அருமை! Well done!</h1>
-      <p class="complete-summary">You finished <strong>${escapeHtml(activeLesson.title)}</strong>. Every new word is a step closer to a real conversation.</p>
+      <p class="complete-summary">You finished <strong>${escapeHtml(activeLesson.title)}</strong>. ${completionSummary}</p>
       <div class="score-card">
         <div><strong>+${earnedXp} ✨</strong><span>XP earned</span></div>
         <div><strong>${correctAnswers}/${activityCount}</strong><span>${escapeHtml(activityLabel)}</span></div>

@@ -1,12 +1,12 @@
 :root {
   color-scheme: light;
-  --ink: #20302b;
-  --muted: #78827c;
-  --green: #18795b;
-  --green-dark: #116348;
-  --green-light: #e6f4ec;
-  --cream: #fffaf1;
-  --line: #e9e9df;
+  --ink: #1d2b39;
+  --muted: #718091;
+  --green: #1769aa;
+  --green-dark: #155383;
+  --green-light: #e8f2fb;
+  --cream: #f5f9fd;
+  --line: #dce7f0;
   --orange: #f2a64a;
   font-family: "DM Sans", "Noto Sans Malayalam", "Noto Sans Tamil", sans-serif;
   font-synthesis: none;
@@ -19,7 +19,7 @@ body {
   min-height: 100vh;
   margin: 0;
   background:
-    radial-gradient(ellipse at 86% 12%, rgba(245, 220, 167, .27), transparent 28rem),
+    radial-gradient(ellipse at 86% 12%, rgba(157, 203, 237, .24), transparent 28rem),
     var(--cream);
   color: var(--ink);
 }
@@ -40,7 +40,7 @@ button { color: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(32, 48, 43, .08);
+  border-bottom: 1px solid rgba(29, 43, 57, .08);
 }
 
 .brand {
@@ -134,7 +134,7 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 18px;
   background: rgba(255, 255, 255, .82);
-  box-shadow: 0 7px 22px rgba(34, 52, 45, .035);
+  box-shadow: 0 7px 22px rgba(29, 43, 57, .035);
 }
 
 .lesson-icon {
@@ -160,7 +160,7 @@ h1 {
   gap: 16px;
   margin-top: 18px;
   padding: 18px;
-  border: 1px solid #d5e9db;
+  border: 1px solid #cbdfee;
   border-radius: 18px;
   background: var(--green-light);
 }
@@ -383,7 +383,7 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 24px;
   background: white;
-  box-shadow: 0 12px 32px rgba(34, 52, 45, .06);
+  box-shadow: 0 12px 32px rgba(29, 43, 57, .06);
   text-align: center;
 }
 
@@ -416,19 +416,20 @@ h1 {
   padding: 0;
   border: 0;
   background: none;
-  color: #1769c2;
+  color: #1769aa;
   cursor: pointer;
   font: inherit;
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-.prompt-malayalam-audio:hover { color: #0b4b91; }
+.prompt-malayalam-audio:hover { color: #155383; }
 .prompt-malayalam-audio:focus-visible { border-radius: 3px; outline: 3px solid var(--green); outline-offset: 3px; }
 
 .quiz-prompt { margin-bottom: 7px; color: var(--muted); font-size: .92rem; }
 .quiz-answers { display: grid; gap: 11px; }
-.quiz-select { display: flex; justify-content: flex-end; margin-top: 12px; }
+.quiz-select { display: flex; justify-content: flex-end; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+.quiz-select [hidden] { display: none; }
 .listening-controls { margin-bottom: 12px; }
 .oral-controls { display: flex; flex-wrap: wrap; gap: 10px; }
 .matching-count { margin: -12px 0 16px; color: var(--muted); font-size: .9rem; font-weight: 700; }
@@ -455,7 +456,7 @@ h1 {
 }
 .match-option.malayalam { font-family: "Noto Sans Malayalam", "Noto Sans Tamil", sans-serif; font-size: .95rem; }
 .match-option:hover:not(:disabled) { border-color: var(--green); }
-.match-option.selected { border-color: var(--green); background: var(--green-light); box-shadow: 0 0 0 2px rgba(24, 121, 91, .12); }
+.match-option.selected { border-color: var(--green); background: var(--green-light); box-shadow: 0 0 0 2px rgba(23, 105, 170, .12); }
 .match-option.matched, .match-option:disabled { border-color: #a7d0b2; background: #eaf7ef; color: var(--green-dark); cursor: default; }
 .matching-screen .feedback { min-height: 42px; }
 .call-simulation {
@@ -464,7 +465,7 @@ h1 {
   border: 1px solid var(--line);
   border-radius: 20px;
   background: white;
-  box-shadow: 0 7px 22px rgba(34, 52, 45, .06);
+  box-shadow: 0 7px 22px rgba(29, 43, 57, .06);
 }
 .call-header {
   display: flex;
@@ -472,7 +473,7 @@ h1 {
   justify-content: space-between;
   gap: 12px;
   padding: 11px 15px;
-  background: #20302b;
+  background: #1b3550;
   color: white;
   font-size: .72rem;
   font-weight: 800;
@@ -483,10 +484,11 @@ h1 {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #70d69a;
-  box-shadow: 0 0 0 4px rgba(112, 214, 154, .15);
+  background: #68c2ee;
+  box-shadow: 0 0 0 4px rgba(104, 194, 238, .15);
 }
 .call-turn { color: rgba(255, 255, 255, .75); font-weight: 600; letter-spacing: 0; }
+.maya-turn-count { color: var(--muted); font-size: .82rem; font-weight: 700; }
 .call-stage {
   display: flex;
   min-height: 190px;
@@ -494,7 +496,7 @@ h1 {
   align-items: center;
   justify-content: center;
   padding: 19px;
-  background: radial-gradient(ellipse at 50% 20%, #476e63, #243b3a 75%);
+  background: radial-gradient(ellipse at 50% 20%, #4b7597, #1e3a53 75%);
   color: white;
   text-align: center;
 }
@@ -509,7 +511,7 @@ h1 {
 .call-person { margin: 13px 0 2px; font-size: 1rem; font-weight: 800; }
 .call-person-role { margin: 0; color: rgba(255, 255, 255, .78); font-size: .78rem; }
 .call-waveform { display: flex; height: 18px; align-items: center; gap: 4px; margin-top: 10px; }
-.call-waveform span { width: 3px; height: 5px; border-radius: 4px; background: #b9e4ce; animation: call-wave .8s ease-in-out infinite alternate; }
+.call-waveform span { width: 3px; height: 5px; border-radius: 4px; background: #c0e5f8; animation: call-wave .8s ease-in-out infinite alternate; }
 .call-waveform span:nth-child(2), .call-waveform span:nth-child(4) { animation-delay: .2s; }
 .call-waveform span:nth-child(3) { animation-delay: .4s; }
 .call-transcript { padding: 17px 18px 10px; text-align: center; }
@@ -523,6 +525,20 @@ h1 {
 }
 .call-line-roman { margin: 0 0 4px; color: var(--muted); font-size: .88rem; }
 .call-line-meaning { margin: 0; color: var(--ink); font-size: .9rem; }
+.maya-chat-history {
+  display: flex;
+  max-height: min(42vh, 360px);
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding: 15px;
+}
+.maya-message { max-width: 94%; padding: 11px 13px; border-radius: 15px; background: var(--green-light); }
+.maya-message-user { align-self: flex-end; background: #eef2f8; }
+.maya-speaker { display: block; margin-bottom: 5px; color: var(--muted); font-size: .72rem; font-weight: 800; }
+.maya-message .call-line-malayalam { margin-bottom: 4px; font-size: 1.12rem; }
+.maya-message .call-line-roman, .maya-message .call-line-meaning { margin-bottom: 0; font-size: .82rem; }
+.maya-privacy-note { margin: 0; padding: 0 14px 13px; color: var(--muted); font-size: .72rem; line-height: 1.5; text-align: center; }
 .call-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 14px; }
 .call-actions .button, .call-end-button { min-height: 40px; padding: 0 13px; border-radius: 10px; font-size: .84rem; }
 .call-end-button { border: 1px solid #f0d1cf; background: #fff2f0; color: #a33c35; cursor: pointer; font-weight: 800; }
@@ -546,7 +562,7 @@ h1 {
 }
 .answer.audio-answer { font-size: 1.25rem; text-align: center; }
 .answer:hover:not(:disabled) { border-color: var(--green); }
-.answer.selected { border-color: var(--green); background: var(--green-light); box-shadow: 0 0 0 2px rgba(24, 121, 91, .12); }
+.answer.selected { border-color: var(--green); background: var(--green-light); box-shadow: 0 0 0 2px rgba(23, 105, 170, .12); }
 .answer.correct { border-color: #70b58e; background: #eaf7ef; }
 .answer.incorrect { border-color: #e9a29a; background: #fff0ee; }
 .answer:disabled { cursor: default; }
