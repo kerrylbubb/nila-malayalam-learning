@@ -582,6 +582,31 @@ h1 {
 }
 
 .quiz-footer { display: flex; justify-content: flex-end; margin-top: 18px; }
+.bug-report { margin-top: 24px; color: var(--muted); font-size: .84rem; }
+.bug-report summary, .keyboard-help summary { padding: 8px 0; cursor: pointer; }
+.bug-report-ant { font-size: 1.4rem; vertical-align: middle; }
+.bug-report-options { display: flex; flex-wrap: wrap; gap: 10px; margin: 8px 0; }
+.bug-report a { text-decoration: none; }
+.bug-report textarea { width: 100%; font: inherit; }
+#toggle-keyboard { width: 100%; }
+.script-keyboard { margin-top: 12px; }
+.script-keyboard[hidden] { display: none; }
+.keyboard-scroll { max-height: 42vh; overflow-y: auto; padding: 2px; }
+.keyboard-label { margin: 10px 0 6px; color: var(--muted); font-size: .78rem; font-weight: 700; }
+.keyboard-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; }
+.keyboard-key {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  font-family: "Noto Sans Malayalam", "Noto Sans Tamil", sans-serif;
+  font-size: 1.25rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.keyboard-key:active { background: var(--green-light); }
+.keyboard-backspace { width: 100%; font-size: 1rem; }
+.keyboard-help { margin: 8px 0 0; font-size: .86rem; line-height: 1.5; }
 .complete-screen { padding-top: 12px; text-align: center; }
 .complete-emoji { margin-bottom: 12px; font-size: 3.6rem; }
 .complete-screen h1 { font-size: clamp(2rem, 7vw, 2.8rem); }

@@ -11,6 +11,8 @@ Product requirements and learning preferences for Nila.
 - Use Malayalam script for answers when a question asks learners how to say something. Tapping a script answer plays it; learners confirm with **Select**.
 - Let learners play the correct Malayalam answer after a mistake, and retry missed multiple-choice questions until they answer correctly.
 - In introductory letter practice, typing is optional and never blocks moving on. Text entry checks characters, not handwriting.
+- Put an ant (🐜) on every quiz and typing-practice page for reporting a problem, via a prefilled GitHub issue or copied details.
+- Offer an in-app script keyboard in typing practice, plus steps for adding the phone's own keyboard.
 - Use the label **Show Strokes** for licensed stroke-order guides. Malayalam double-consonant practice also offers **Hear it** and **Say it**.
 
 ## Audio and privacy

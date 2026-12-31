@@ -1,3 +1,4 @@
+const keyboardExtras = ["ஃ"];
 const {
   lessons,
   matchingChallenges,
@@ -24,6 +25,7 @@ let questionOrder = [];
 let missedQuestionIndexes = new Set();
 let retryRound = false;
 let letterPracticeIndex = 0;
+let scriptKeyboardOpen = false;
 let correctAnswers = 0;
 let matchedPairIndexes = new Set();
 let matchingMeaningOrder = [];
@@ -77,6 +79,98 @@ function escapeHtml(value) {
     '"': "&quot;",
     "'": "&#39;",
   })[character]);
+}
+
+const REPORT_ISSUE_URL = "https://github.com/kerrylbubb/nila-malayalam-learning/issues/new";
+
+function reportProblemMarkup(details) {
+  const text = ["Course: Tamil", `Lesson: ${activeLesson.title}`, ...details, "", "What is wrong:"].join("\n");
+  const url = `${REPORT_ISSUE_URL}?title=${encodeURIComponent(`Tamil question problem: ${activeLesson.title}`)}&body=${encodeURIComponent(text)}`;
+  return `
+    <details class="bug-report">
+      <summary><span class="bug-report-ant" aria-hidden="true">🐜</span> Problem with this question? Tap the ant</summary>
+      <div class="bug-report-options">
+        <a class="button secondary" href="${escapeHtml(url)}" target="_blank" rel="noopener">Report on GitHub</a>
+        <button class="button secondary" type="button" data-copy-report="${escapeHtml(text)}">Copy details</button>
+      </div>
+      <p class="privacy-note">GitHub reports need a free account and are public. Without one, copy the details and send them to whoever shared Nila with you.</p>
+      <p class="pronunciation-feedback" data-copy-status aria-live="polite"></p>
+    </details>`;
+}
+
+async function copyProblemReport(button) {
+  const report = button.closest(".bug-report");
+  const status = report.querySelector("[data-copy-status]");
+  try {
+    await navigator.clipboard.writeText(button.dataset.copyReport);
+    status.textContent = "Copied. Paste it into a message and add what is wrong.";
+  } catch {
+    let fallback = report.querySelector("textarea");
+    if (!fallback) {
+      fallback = document.createElement("textarea");
+      fallback.readOnly = true;
+      fallback.rows = 6;
+      fallback.value = button.dataset.copyReport;
+      report.append(fallback);
+    }
+    fallback.select();
+    status.textContent = "Copying is blocked here. Select the text below and copy it.";
+  }
+}
+
+app.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-copy-report]");
+  if (button) copyProblemReport(button);
+});
+
+function scriptKeyboardMarkup() {
+  const keys = (characters, prefix = "") => characters.map((character) => `
+    <button class="keyboard-key" type="button" data-key="${character}" lang="ta">${prefix}${character}</button>`).join("");
+  const group = (title, buttons) => `
+    <p class="keyboard-label">${title}</p>
+    <div class="keyboard-keys" role="group" aria-label="${title}">${buttons}</div>`;
+  return `
+    <button class="button secondary" id="toggle-keyboard" type="button" aria-controls="script-keyboard"></button>
+    <div class="script-keyboard" id="script-keyboard">
+      <button class="keyboard-key keyboard-backspace" type="button" data-backspace>⌫ Delete</button>
+      <div class="keyboard-scroll">
+        ${group("Consonants", keys(malayalamConsonants.map((item) => item.letter)))}
+        ${group("Vowel signs", keys(vowelModifiers.map((item) => item.sign).filter(Boolean), "◌"))}
+        ${group("Vowels", keys(malayalamVowels.map((item) => item.letter)))}
+        ${group("Other", keys(keyboardExtras))}
+      </div>
+    </div>
+    <details class="keyboard-help">
+      <summary>Add a Tamil keyboard to your phone</summary>
+      <p>A website can't install a keyboard for you, but it only takes a minute:</p>
+      <p><strong>Android (Gboard):</strong> open Gboard settings → Languages → Add keyboard → Tamil.</p>
+      <p><strong>iPhone or iPad:</strong> Settings → General → Keyboard → Keyboards → Add New Keyboard → Tamil.</p>
+      <p>Then come back and tap the globe key (or hold the space bar) to switch. Hide Nila's keyboard above to use your own.</p>
+    </details>`;
+}
+
+function wireScriptKeyboard(input) {
+  const toggle = document.querySelector("#toggle-keyboard");
+  const keyboard = document.querySelector("#script-keyboard");
+  const update = () => {
+    keyboard.hidden = !scriptKeyboardOpen;
+    // Keeps the phone's keyboard from covering the in-app one.
+    input.inputMode = scriptKeyboardOpen ? "none" : "text";
+    toggle.textContent = scriptKeyboardOpen ? "⌨️ Hide Tamil keyboard" : "⌨️ Show Tamil keyboard";
+    toggle.setAttribute("aria-expanded", String(scriptKeyboardOpen));
+  };
+  toggle.addEventListener("click", () => {
+    scriptKeyboardOpen = !scriptKeyboardOpen;
+    update();
+  });
+  keyboard.addEventListener("click", (event) => {
+    const key = event.target.closest(".keyboard-key");
+    if (!key || input.disabled) return;
+    let { selectionStart: start, selectionEnd: end } = input;
+    if ("backspace" in key.dataset && start === end) start = Math.max(0, start - 1);
+    input.setRangeText(key.dataset.key || "", start, end, "end");
+  });
+  update();
 }
 
 function renderQuestionPrompt(prompt) {
@@ -658,16 +752,19 @@ function renderLetterWritingPractice() {
         <button class="button" id="check-letter" type="submit">Check</button>
       </form>
       <p class="script-feedback" id="letter-writing-feedback" aria-live="polite"></p>
+      ${scriptKeyboardMarkup()}
       <p class="pronunciation-feedback" id="letter-pronunciation-feedback" aria-live="polite"></p>
       <p class="privacy-note letter-pronunciation-note">This is an approximate speech-recognition check, not a score. Your browser may process microphone audio; Nila doesn't store recordings.</p>
       <p class="script-note">This checks that you entered the correct text; it cannot judge handwriting or stroke shape.</p>
       <div class="script-lesson-actions">
         <button class="button" id="next-writing-letter" type="button" ${unit === "word" ? "disabled" : ""}>${isLastLetter ? "Finish lesson" : "Next"}</button>
       </div>
+      ${reportProblemMarkup([`Typing practice: ${target}`])}
     </section>`;
   wireExit();
 
   const input = document.querySelector("#letter-input");
+  wireScriptKeyboard(input);
   const checkButton = document.querySelector("#check-letter");
   const feedback = document.querySelector("#letter-writing-feedback");
   const strokeButton = document.querySelector("#show-writing-stroke");
@@ -1072,6 +1169,7 @@ function renderMatchingChallenge() {
         </section>
       </div>
       <p class="feedback" id="match-feedback" aria-live="polite">Select a Tamil word, then choose its meaning.</p>
+      ${reportProblemMarkup(["Matching pairs:", ...pairs.map((pair) => `${pair.malayalam} = ${pair.meaning}`)])}
     </section>`;
   wireExit();
 
@@ -1349,6 +1447,12 @@ function renderQuestion() {
       ${answerMarkup}
       <p class="feedback" id="feedback" aria-live="polite"></p>
       <div class="quiz-footer"><button class="button" id="continue" disabled>${continueLabel}</button></div>
+      ${reportProblemMarkup([
+        `Question: ${question.prompt}`,
+        ...(question.audioText ? [`Audio: ${question.audioText}`] : []),
+        ...(question.choices ? [`Choices: ${question.choices.join(" | ")}`] : []),
+        `Expected answer: ${question.answer}`,
+      ])}
     </section>`;
   wireExit();
 
