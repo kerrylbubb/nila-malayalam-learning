@@ -347,60 +347,13 @@ const tamilLessons = [
   {
     id: "small-talk-call",
     level: 17,
-    title: "Small-talk video call",
-    description: "Practice chatting about weekend plans and dinner.",
+    title: "Talk with Maya",
+    description: "Have a flexible voice chat about everyday topics.",
     icon: "📹",
     callSimulation: true,
+    freeConversation: true,
     cards: [],
-    questions: [
-      {
-        prompt: "Reply aloud in Tamil: “I'm well, thank you.”",
-        answer: "நான் நன்றாக இருக்கிறேன், நன்றி",
-        roman: "naan nandraaga irukkiren nandri",
-        spoken: true,
-        partnerLine: "வணக்கம்! எப்படி இருக்கிறீர்கள்?",
-        partnerRoman: "vanakkam! eppadi irukkireergal?",
-        partnerMeaning: "Hello! How are you?",
-      },
-      {
-        prompt: "How will you say “I'm going to watch a movie”?",
-        choices: ["நான் திரைப்படம் பார்க்கப் போகிறேன்.", "எனக்கு தேநீர் வேண்டும்.", "வணக்கம், நன்றி."],
-        choiceRoman: ["naan thiraippadam paarkka pogiren", "enakku theneer vendum", "vanakkam, nandri"],
-        answer: "நான் திரைப்படம் பார்க்கப் போகிறேன்.",
-        script: true,
-        partnerLine: "இந்த வார இறுதியில் என்ன செய்ய விரும்புகிறீர்கள்?",
-        partnerRoman: "indha vaar irudiyil enna seyya virumbugireergal?",
-        partnerMeaning: "What would you like to do this weekend?",
-      },
-      {
-        prompt: "Choose the reply: “Yes, I like movies.”",
-        choices: ["ஆம், எனக்கு திரைப்படங்கள் பிடிக்கும்.", "இல்லை, தண்ணீர் வேண்டும்.", "நான் நன்றாக இருக்கிறேன்."],
-        choiceRoman: ["aam, enakku thiraippadangal pidikkum", "illai, thanneer vendum", "naan nandraaga irukkiren"],
-        answer: "ஆம், எனக்கு திரைப்படங்கள் பிடிக்கும்.",
-        script: true,
-        partnerLine: "நல்லது! உங்களுக்கு திரைப்படங்கள் பிடிக்குமா?",
-        partnerRoman: "nalladhu! ungalukku thiraippadangal pidikkumaa?",
-        partnerMeaning: "Nice! Do you like movies?",
-      },
-      {
-        prompt: "Answer aloud in Tamil: “Let's cook dosa.”",
-        answer: "நாம் தோசை சமைப்போம்.",
-        roman: "naam dosai samaippom",
-        spoken: true,
-        partnerLine: "இன்று இரவு என்ன சமைப்போம்?",
-        partnerRoman: "indru iravu enna samaippom?",
-        partnerMeaning: "What shall we cook tonight?",
-      },
-      {
-        prompt: "Say goodbye in Tamil.",
-        answer: "சரி, பிறகு பார்க்கலாம்!",
-        roman: "sari, piragu paarkkalaam",
-        spoken: true,
-        partnerLine: "சரி, பிறகு பார்க்கலாம்!",
-        partnerRoman: "sari, piragu paarkkalaam",
-        partnerMeaning: "Okay, see you later!",
-      },
-    ],
+    questions: [],
   },
 ];
 
@@ -527,9 +480,125 @@ const tamilScriptPracticeLessons = [
   },
 ];
 
+const tamilMayaConversationContent = {
+  opening: {
+    line: "வணக்கம்! நலமாக இருக்கிறீர்களா?",
+    roman: "vanakkam! nalamaaga irukkireergalaa?",
+    meaning: "Hello! How are you?",
+  },
+  intents: [
+    {
+      keywords: ["பிறகு பார்க்கலாம்", "விடைபெறுகிறேன்", "goodbye", "bye"],
+      replies: [
+        { line: "சரி, பிறகு பார்க்கலாம்!", roman: "sari, piraku paarkkalaam!", meaning: "Okay, see you later!" },
+        { line: "உங்களுடன் பேசியது மகிழ்ச்சி. பிறகு சந்திப்போம்!", roman: "ungaludan pesiyathu magizhchi. piraku santhippom!", meaning: "It was nice talking. See you later!" },
+      ],
+    },
+    {
+      keywords: ["நன்றி", "thanks", "thank you"],
+      replies: [
+        { line: "மகிழ்ச்சி! இன்னும் பேசலாம்.", roman: "magizhchi! innum pesalaam.", meaning: "My pleasure! Let's keep talking." },
+        { line: "பரவாயில்லை! இன்று பேசுவது நன்றாக இருக்கிறது.", roman: "paravaayillai! indru pesuvathu nandraga irukkirathu.", meaning: "You're welcome! It's nice talking today." },
+      ],
+    },
+    {
+      keywords: ["என் பெயர்", "என்னுடைய பெயர்", "my name is", "i am called"],
+      replies: [
+        { line: "உங்களைச் சந்தித்ததில் மகிழ்ச்சி! உங்கள் நாள் எப்படி இருக்கிறது?", roman: "ungalai santhithathil magizhchi! ungal naal eppadi irukkirathu?", meaning: "Nice to meet you! How is your day?" },
+        { line: "அழகான பெயர்! இன்று என்ன செய்கிறீர்கள்?", roman: "azhagaana peyar! indru enna seykireergal?", meaning: "That's a nice name! What are you doing today?" },
+      ],
+    },
+    {
+      keywords: ["உங்கள் பெயர்", "உன் பெயர்", "பெயர் என்ன", "what is your name", "what's your name"],
+      replies: [
+        { line: "என் பெயர் மாயா. உங்கள் பெயர் என்ன?", roman: "en peyar maayaa. ungal peyar enna?", meaning: "My name is Maya. What's yours?" },
+      ],
+    },
+    {
+      keywords: ["நலமாக", "நலமா", "எப்படி இருக்கிறீர்கள்", "how are you", "i am fine", "i'm fine"],
+      replies: [
+        { line: "நான் நலமாக இருக்கிறேன், நன்றி! இன்று என்ன செய்கிறீர்கள்?", roman: "naan nalamaaga irukkiren, nandri! indru enna seykireergal?", meaning: "I'm well, thank you! What are you doing today?" },
+        { line: "நன்றாக இருக்கிறேன்! உங்கள் நாள் எப்படி இருக்கிறது?", roman: "nandraaga irukkiren! ungal naal eppadi irukkirathu?", meaning: "I'm doing well! How is your day?" },
+      ],
+    },
+    {
+      keywords: ["வார இறுதி", "விடுமுறை", "weekend"],
+      replies: [
+        { line: "இந்த வார இறுதியில் ஓய்வெடுக்கப் போகிறேன். நீங்கள் என்ன செய்யப் போகிறீர்கள்?", roman: "intha vaara iruthiyil oivu edukkap pogiren. neengal enna seyyap pogireergal?", meaning: "I'm planning to relax this weekend. What are you going to do?" },
+        { line: "ஒரு திரைப்படம் பார்க்கலாம் என்று நினைக்கிறேன். உங்களுக்கு திரைப்படங்கள் பிடிக்குமா?", roman: "oru thiraippadam paarkkalaam endru ninaikkiren. ungalukku thiraippadangal pidikkumaa?", meaning: "I might watch a movie. Do you like movies?" },
+      ],
+    },
+    {
+      keywords: ["திரைப்படம்", "சினிமா", "movie", "film"],
+      negativeKeywords: ["பிடிக்காது", "பிடிக்கவில்லை", "வேண்டாம்", "not", "don't", "do not"],
+      replies: [
+        { line: "எனக்கும் திரைப்படங்கள் பிடிக்கும். உங்களுக்கு எந்த வகை பிடிக்கும்?", roman: "enakkum thiraippadangal pidikkum. ungalukku entha vagai pidikkum?", meaning: "I like movies too. What kind do you like?" },
+        { line: "சமீபத்தில் ஒரு நல்ல திரைப்படம் பார்த்தேன். நீங்கள் என்ன பார்த்தீர்கள்?", roman: "sameebathil oru nalla thiraippadam paarthen. neengal enna paarththeergal?", meaning: "I saw a good movie recently. What have you seen?" },
+      ],
+      negativeReplies: [
+        { line: "சரி! உங்களுக்கு வேறு என்ன பிடிக்கும்?", roman: "sari! ungalukku veru enna pidikkum?", meaning: "Okay! What else do you like?" },
+      ],
+    },
+    {
+      keywords: ["தேநீர்", "காபி", "தண்ணீர்", "tea", "coffee", "water"],
+      replies: [
+        { line: "ஒரு தேநீர் நன்றாக இருக்கும். உங்களுக்கு தேநீரா, காபியா பிடிக்கும்?", roman: "oru theneer nandraga irukkum. ungalukku theneeraa, kaapiyaa pidikkum?", meaning: "Tea sounds nice. Do you prefer tea or coffee?" },
+        { line: "எனக்கு தேநீர் பிடிக்கும். உங்களுக்கு சூடான தேநீர் வேண்டுமா?", roman: "enakku theneer pidikkum. ungalukku soodaana theneer vendumaa?", meaning: "I like tea. Would you like some hot tea?" },
+      ],
+    },
+    {
+      keywords: ["உணவு", "சாப்பிட", "தோசை", "பசி", "food", "eat", "dosa", "dinner", "lunch"],
+      negativeKeywords: ["பசிக்கவில்லை", "வேண்டாம்", "not", "don't", "do not"],
+      replies: [
+        { line: "எனக்கு தோசை பிடிக்கும். உங்களுக்கு என்ன சாப்பிடப் பிடிக்கும்?", roman: "enakku dosai pidikkum. ungalukku enna saappida pidikkum?", meaning: "I like dosa. What do you like to eat?" },
+        { line: "சுவையான ஏதாவது சாப்பிடலாம். உங்களுக்கு தோசை பிடிக்குமா?", roman: "suva yaana ethaavathu saappidalaam. ungalukku dosai pidikkumaa?", meaning: "Let's have something tasty. Do you like dosa?" },
+      ],
+      negativeReplies: [
+        { line: "சரி, பரவாயில்லை. தேநீர் அல்லது தண்ணீர் வேண்டுமா?", roman: "sari, paravaayillai. theneer allathu thanneer vendumaa?", meaning: "Okay, no problem. Would you like tea or water?" },
+      ],
+    },
+    {
+      keywords: ["எங்கே", "எங்கிருந்து", "where"],
+      replies: [
+        { line: "நான் கேரளாவில் இருக்கிறேன். நீங்கள் எங்கிருந்து வருகிறீர்கள்?", roman: "naan keralavil irukkiren. neengal engirunthu varugireergal?", meaning: "I'm in Kerala. Where are you from?" },
+      ],
+    },
+    {
+      keywords: ["ஆம்", "சரி", "yes", "okay", "ok"],
+      replies: [
+        { line: "நன்றாக இருக்கிறது! உணவு, திரைப்படம், அல்லது பயணம் பற்றிப் பேசலாம்.", roman: "nandraaga irukkirathu! unavu, thiraippadam, allathu payanam patri pesalaam.", meaning: "Great! We can talk about food, movies, or travel." },
+      ],
+    },
+    {
+      keywords: ["இல்லை", "வேண்டாம்", "no"],
+      replies: [
+        { line: "சரி, பரவாயில்லை. வேறு எதைப் பற்றிப் பேசலாம்?", roman: "sari, paravaayillai. veru ethai patri pesalaam?", meaning: "Okay, no problem. What else shall we talk about?" },
+      ],
+    },
+    {
+      keywords: ["வணக்கம்", "ஹலோ", "ஹாய்", "hello", "hi"],
+      replies: [
+        { line: "வணக்கம்! உங்கள் நாள் எப்படி இருக்கிறது?", roman: "vanakkam! ungal naal eppadi irukkirathu?", meaning: "Hello! How is your day?" },
+        { line: "ஹாய்! இன்று என்ன செய்கிறீர்கள்?", roman: "haai! indru enna seykireergal?", meaning: "Hi! What are you doing today?" },
+      ],
+    },
+    {
+      keywords: ["என்ன", "எப்படி", "யார்", "எப்போது", "what", "how", "who", "when"],
+      replies: [
+        { line: "நல்ல கேள்வி! இன்னும் எளிமையாகக் கேட்க முடியுமா?", roman: "nalla kelvi! innum elimiyaaga ketka mudiyumaa?", meaning: "Good question! Could you ask that a little more simply?" },
+      ],
+    },
+  ],
+  fallback: [
+    { line: "அது எனக்குப் புரியவில்லை. உணவு, திரைப்படம், பயணம், அல்லது உங்கள் நாளைப் பற்றிச் சொல்ல முடியுமா?", roman: "athu enakku puriyavillai. unavu, thiraippadam, payanam, allathu ungal naalaip patri solla mudiyumaa?", meaning: "I didn't catch that. Could you tell me about food, movies, travel, or your day?" },
+    { line: "மன்னிக்கவும், புரியவில்லை. இன்னொரு முறை சொல்ல முடியுமா?", roman: "mannikkavum, puriyavillai. innoru murai solla mudiyumaa?", meaning: "Sorry, I didn't catch that. Could you say it again?" },
+  ],
+};
+
 window.NILA_TAMIL_DATA = {
   lessons: tamilLessons,
   matchingChallenges: tamilMatchingChallenges,
+  mayaConversationContent: tamilMayaConversationContent,
   malayalamVowels: tamilVowels,
   malayalamConsonants: tamilConsonants,
   consonantRows: tamilConsonantRows,

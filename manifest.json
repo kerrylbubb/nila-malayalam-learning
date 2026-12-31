@@ -4,8 +4,8 @@
   "description": "Build a daily Malayalam learning habit with short lessons and friendly quizzes.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#fffaf1",
-  "theme_color": "#fffaf1",
+  "background_color": "#f5f9fd",
+  "theme_color": "#f5f9fd",
   "icons": [
     {
       "src": "icon.svg",
