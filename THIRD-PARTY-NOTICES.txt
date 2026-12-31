@@ -15,3 +15,15 @@ The data subset is licensed under the Creative Commons Attribution-ShareAlike
 license text and https://creativecommons.org/licenses/by-sa/4.0/ for details.
 
 Jayasree and its contributors are not affiliated with or endorsing Nila.
+
+Frequency-informed Malayalam vocabulary
+----------------------------------------
+
+The common-word curriculum is informed by the Malayalam 2018 frequency list
+from HermitDave's FrequencyWords repository:
+https://github.com/hermitdave/FrequencyWords
+
+The list was generated from OpenSubtitles 2018 and its content is licensed
+under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0).
+Nila curates and normalizes learner-friendly forms rather than reproducing the
+raw ranking. See CC-BY-SA-4.0.txt for the license text.

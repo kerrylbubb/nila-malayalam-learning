@@ -88,6 +88,10 @@ function renderHome() {
   const completedPathLessons = pathLessons.filter((lesson) => progress.completedLessons.includes(lesson.id)).length;
   const completedMatchingChallenges = matchingChallenges.filter((challenge) => progress.completedLessons.includes(challenge.id)).length;
   const completedScriptPractices = scriptPracticeLessons.filter((lesson) => progress.completedLessons.includes(lesson.id)).length;
+  const totalCommonWords = pathLessons.reduce((total, lesson) => total + lesson.cards.length, 0);
+  const learnedCommonWords = pathLessons
+    .filter((lesson) => progress.completedLessons.includes(lesson.id))
+    .reduce((total, lesson) => total + lesson.cards.length, 0);
   const callCompleted = progress.completedLessons.includes("small-talk-call");
   const pathItems = [
     ...scriptPracticeLessons,
@@ -112,7 +116,7 @@ function renderHome() {
     <section aria-labelledby="path-title">
       <div class="path-heading">
         <h2 id="path-title">Your learning path</h2>
-        <span>${completedScriptPractices}/${scriptPracticeLessons.length} script lessons · ${completedPathLessons} of ${pathLessons.length} lessons · ${completedMatchingChallenges}/3 match checks</span>
+        <span>${learnedCommonWords}/${totalCommonWords} common words · ${completedScriptPractices}/${scriptPracticeLessons.length} script lessons · ${completedPathLessons} of ${pathLessons.length} lessons · ${completedMatchingChallenges}/3 match checks</span>
       </div>
       <div class="lesson-list">
         ${pathItems.map((lesson) => {
@@ -1163,7 +1167,7 @@ function renderQuestion() {
         <p class="call-feedback" id="listening-feedback" aria-live="polite"></p>
       </div>`
     : "";
-  const audioChoices = question.script && activeLesson.level > 10;
+  const audioChoices = question.script && question.audioChoices !== false && activeLesson.level > 10;
   const answerMarkup = question.spoken
     ? `
       <div class="oral-controls">
