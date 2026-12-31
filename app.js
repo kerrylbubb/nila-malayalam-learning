@@ -553,7 +553,6 @@ const vowelModifiers = [
   { sign: "ൗ", label: "au", roman: "au" },
   { sign: "്", label: "no vowel", roman: " (no vowel)" },
 ];
-const keyboardExtras = ["ം", "ഃ", "ൺ", "ൻ", "ർ", "ൽ", "ൾ"];
 
 const STORAGE_KEY = "nila-learning-progress-v1";
 const app = document.querySelector("#app");
@@ -565,7 +564,6 @@ let questionOrder = [];
 let missedQuestionIndexes = new Set();
 let retryRound = false;
 let letterPracticeIndex = 0;
-let scriptKeyboardOpen = false;
 let correctAnswers = 0;
 let matchedPairIndexes = new Set();
 let matchingMeaningOrder = [];
@@ -663,54 +661,21 @@ app.addEventListener("click", (event) => {
   if (button) copyProblemReport(button);
 });
 
-function scriptKeyboardMarkup() {
-  const keys = (characters, prefix = "") => characters.map((character) => `
-    <button class="keyboard-key" type="button" data-key="${character}" lang="ml">${prefix}${character}</button>`).join("");
-  const group = (title, buttons) => `
-    <p class="keyboard-label">${title}</p>
-    <div class="keyboard-keys" role="group" aria-label="${title}">${buttons}</div>`;
+function keyboardHelpMarkup() {
   return `
-    <button class="button secondary" id="toggle-keyboard" type="button" aria-controls="script-keyboard"></button>
-    <div class="script-keyboard" id="script-keyboard">
-      <button class="keyboard-key keyboard-backspace" type="button" data-backspace>⌫ Delete</button>
-      <div class="keyboard-scroll">
-        ${group("Consonants", keys(malayalamConsonants.map((item) => item.letter)))}
-        ${group("Vowel signs", keys(vowelModifiers.map((item) => item.sign).filter(Boolean), "◌"))}
-        ${group("Vowels", keys(malayalamVowels.map((item) => item.letter)))}
-        ${group("Other", keys(keyboardExtras))}
-      </div>
-    </div>
     <details class="keyboard-help">
-      <summary>Add a Malayalam keyboard to your phone</summary>
-      <p>A website can't install a keyboard for you, but it only takes a minute:</p>
-      <p><strong>Android (Gboard):</strong> open Gboard settings → Languages → Add keyboard → Malayalam.</p>
-      <p><strong>iPhone or iPad:</strong> Settings → General → Keyboard → Keyboards → Add New Keyboard → Malayalam.</p>
-      <p>Then come back and tap the globe key (or hold the space bar) to switch. Hide Nila's keyboard above to use your own.</p>
+      <summary>✍️ Write with your finger: set up Malayalam handwriting</summary>
+      <p>On an Android phone with Google's keyboard (Gboard):</p>
+      <ol>
+        <li>Tap the typing box above so the keyboard opens.</li>
+        <li>Tap the keyboard's <strong>Settings</strong> (gear) icon, then <strong>Languages</strong>.</li>
+        <li>If Malayalam isn't listed, tap <strong>Add keyboard</strong> and choose it. If it is, tap it.</li>
+        <li>Swipe to the <strong>Handwriting</strong> layout, turn it on and tap <strong>Done</strong>.</li>
+        <li>Back here, touch and hold the globe key and pick <strong>Malayalam Handwriting</strong>.</li>
+      </ol>
+      <p>Then draw each letter with your finger in the blank space where the keys were.</p>
+      <p><strong>iPhone or iPad:</strong> add the regular keyboard in Settings → General → Keyboard → Keyboards → Add New Keyboard → Malayalam.</p>
     </details>`;
-}
-
-function wireScriptKeyboard(input) {
-  const toggle = document.querySelector("#toggle-keyboard");
-  const keyboard = document.querySelector("#script-keyboard");
-  const update = () => {
-    keyboard.hidden = !scriptKeyboardOpen;
-    // Keeps the phone's keyboard from covering the in-app one.
-    input.inputMode = scriptKeyboardOpen ? "none" : "text";
-    toggle.textContent = scriptKeyboardOpen ? "⌨️ Hide Malayalam keyboard" : "⌨️ Show Malayalam keyboard";
-    toggle.setAttribute("aria-expanded", String(scriptKeyboardOpen));
-  };
-  toggle.addEventListener("click", () => {
-    scriptKeyboardOpen = !scriptKeyboardOpen;
-    update();
-  });
-  keyboard.addEventListener("click", (event) => {
-    const key = event.target.closest(".keyboard-key");
-    if (!key || input.disabled) return;
-    let { selectionStart: start, selectionEnd: end } = input;
-    if ("backspace" in key.dataset && start === end) start = Math.max(0, start - 1);
-    input.setRangeText(key.dataset.key || "", start, end, "end");
-  });
-  update();
 }
 
 function renderQuestionPrompt(prompt) {
@@ -1295,7 +1260,7 @@ function renderLetterWritingPractice() {
         <button class="button" id="check-letter" type="submit">Check</button>
       </form>
       <p class="script-feedback" id="letter-writing-feedback" aria-live="polite"></p>
-      ${scriptKeyboardMarkup()}
+      ${keyboardHelpMarkup()}
       <p class="pronunciation-feedback" id="letter-pronunciation-feedback" aria-live="polite"></p>
       <p class="privacy-note letter-pronunciation-note">This is an approximate speech-recognition check, not a score. Your browser may process microphone audio; Nila doesn't store recordings.</p>
       <p class="script-note">This checks that you entered the correct text; it cannot judge handwriting or stroke shape.</p>
@@ -1307,7 +1272,6 @@ function renderLetterWritingPractice() {
   wireExit();
 
   const input = document.querySelector("#letter-input");
-  wireScriptKeyboard(input);
   const checkButton = document.querySelector("#check-letter");
   const feedback = document.querySelector("#letter-writing-feedback");
   const strokeButton = document.querySelector("#show-writing-stroke");
