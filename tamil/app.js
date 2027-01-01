@@ -15,7 +15,7 @@ const {
   vowelModifiers,
 } = window.NILA_TAMIL_DATA;
 const STORAGE_KEY = "nila-tamil-learning-progress-v1";
-const SITE_LAST_UPDATED = "2027-01-01T12:24:37-08:00";
+const SITE_LAST_UPDATED = "2027-01-01T14:46:18-08:00";
 const app = document.querySelector("#app");
 let progress = loadProgress();
 let activeLesson = null;
@@ -369,9 +369,9 @@ function waitForTamilVoice(synthesis) {
   });
 }
 
-function speakTamil(text, setFeedback) {
+function speakTamil(text, setFeedback, useScriptAudio = false) {
   stopPronunciation();
-  const generatedAudioPath = window.NILA_AUDIO?.[text];
+  const generatedAudioPath = (useScriptAudio && window.NILA_SCRIPT_AUDIO?.[text]) || window.NILA_AUDIO?.[text];
   if (generatedAudioPath) {
     const audio = new Audio(generatedAudioPath);
     activeAudio = audio;
@@ -509,7 +509,7 @@ function renderScriptExplorer(selectedConsonant = malayalamConsonants[0], playSe
 
   document.querySelector("#script-back").addEventListener("click", renderHome);
   app.querySelectorAll("[data-vowel]").forEach((button) => {
-    button.addEventListener("click", () => speakTamil(button.dataset.vowel, setScriptFeedback));
+    button.addEventListener("click", () => speakTamil(button.dataset.vowel, setScriptFeedback, true));
   });
   app.querySelectorAll("[data-consonant]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -519,11 +519,11 @@ function renderScriptExplorer(selectedConsonant = malayalamConsonants[0], playSe
     });
   });
   app.querySelectorAll("[data-form]").forEach((button) => {
-    button.addEventListener("click", () => speakTamil(button.dataset.form, setScriptFeedback));
+    button.addEventListener("click", () => speakTamil(button.dataset.form, setScriptFeedback, true));
   });
   if (playSelection) {
     app.querySelector(`[data-consonant="${selectedConsonant.letter}"]`).focus();
-    speakTamil(selectedConsonant.letter, setScriptFeedback);
+    speakTamil(selectedConsonant.letter, setScriptFeedback, true);
   }
 }
 
@@ -578,7 +578,7 @@ function wireScriptPracticeAudio(feedbackId) {
         if (!feedback) return;
         feedback.textContent = message;
         feedback.className = `script-feedback${state === "error" ? " error" : ""}`;
-      });
+      }, true);
     });
   });
 }
@@ -766,7 +766,7 @@ function renderLetterWritingPractice() {
     speakTamil(target, (message) => {
       feedback.textContent = message;
       feedback.className = "script-feedback";
-    });
+    }, true);
   });
   document.querySelector("#letter-writing-form").addEventListener("submit", (event) => {
     event.preventDefault();

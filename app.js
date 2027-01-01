@@ -555,7 +555,7 @@ const vowelModifiers = [
 ];
 
 const STORAGE_KEY = "nila-learning-progress-v1";
-const SITE_LAST_UPDATED = "2027-01-01T12:24:37-08:00";
+const SITE_LAST_UPDATED = "2027-01-01T14:46:17-08:00";
 const app = document.querySelector("#app");
 let progress = loadProgress();
 let activeLesson = null;
@@ -909,9 +909,9 @@ function waitForMalayalamVoice(synthesis) {
   });
 }
 
-function speakMalayalam(text, setFeedback) {
+function speakMalayalam(text, setFeedback, useScriptAudio = false) {
   stopPronunciation();
-  const generatedAudioPath = window.NILA_AUDIO?.[text];
+  const generatedAudioPath = (useScriptAudio && window.NILA_SCRIPT_AUDIO?.[text]) || window.NILA_AUDIO?.[text];
   if (generatedAudioPath) {
     const audio = new Audio(generatedAudioPath);
     activeAudio = audio;
@@ -1049,7 +1049,7 @@ function renderScriptExplorer(selectedConsonant = malayalamConsonants[0], playSe
 
   document.querySelector("#script-back").addEventListener("click", renderHome);
   app.querySelectorAll("[data-vowel]").forEach((button) => {
-    button.addEventListener("click", () => speakMalayalam(button.dataset.vowel, setScriptFeedback));
+    button.addEventListener("click", () => speakMalayalam(button.dataset.vowel, setScriptFeedback, true));
   });
   app.querySelectorAll("[data-consonant]").forEach((button) => {
     button.addEventListener("click", () => {
@@ -1059,11 +1059,11 @@ function renderScriptExplorer(selectedConsonant = malayalamConsonants[0], playSe
     });
   });
   app.querySelectorAll("[data-form]").forEach((button) => {
-    button.addEventListener("click", () => speakMalayalam(button.dataset.form, setScriptFeedback));
+    button.addEventListener("click", () => speakMalayalam(button.dataset.form, setScriptFeedback, true));
   });
   if (playSelection) {
     app.querySelector(`[data-consonant="${selectedConsonant.letter}"]`).focus();
-    speakMalayalam(selectedConsonant.letter, setScriptFeedback);
+    speakMalayalam(selectedConsonant.letter, setScriptFeedback, true);
   }
 }
 
@@ -1109,7 +1109,7 @@ function renderConsonantGridPractice() {
       if (!feedback) return;
       feedback.textContent = message;
       feedback.className = `script-feedback${state === "error" ? " error" : ""}`;
-    });
+    }, true);
   }));
   document.querySelector("#start-grid-writing").addEventListener("click", startScriptWritingPractice);
 }
@@ -1122,7 +1122,7 @@ function wireScriptPracticeAudio(feedbackId) {
         if (!feedback) return;
         feedback.textContent = message;
         feedback.className = `script-feedback${state === "error" ? " error" : ""}`;
-      });
+      }, true);
     });
   });
 }
@@ -1309,7 +1309,7 @@ function renderLetterWritingPractice() {
     speakMalayalam(target, (message) => {
       feedback.textContent = message;
       feedback.className = "script-feedback";
-    });
+    }, true);
   });
   document.querySelector("#letter-writing-form").addEventListener("submit", (event) => {
     event.preventDefault();
