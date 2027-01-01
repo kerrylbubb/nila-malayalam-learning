@@ -347,7 +347,7 @@ const tamilLessons = [
   {
     id: "small-talk-call",
     level: 17,
-    title: "Talk with Maya",
+    title: "Talk with Nila",
     description: "Have a flexible voice chat about everyday topics.",
     icon: "📹",
     callSimulation: true,
@@ -511,7 +511,7 @@ const tamilMayaConversationContent = {
     {
       keywords: ["உங்கள் பெயர்", "உன் பெயர்", "பெயர் என்ன", "what is your name", "what's your name"],
       replies: [
-        { line: "என் பெயர் மாயா. உங்கள் பெயர் என்ன?", roman: "en peyar maayaa. ungal peyar enna?", meaning: "My name is Maya. What's yours?" },
+        { line: "என் பெயர் நீலா. உங்கள் பெயர் என்ன?", roman: "en peyar neelaa. ungal peyar enna?", meaning: "My name is Nila. What's yours?" },
       ],
     },
     {

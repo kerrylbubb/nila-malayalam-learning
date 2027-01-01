@@ -18,7 +18,7 @@ Product requirements and learning preferences for Nila.
 ## Audio and privacy
 
 - Provide **Hear it** playback and a microphone-based speech-recognition check where supported. Treat recognition as an approximate transcript, not a pronunciation score.
-- Keep Maya's conversation browser-only and intent-reactive; disclose topic limits and possible browser speech-service processing.
+- Keep Nila's conversation browser-only and intent-reactive; disclose topic limits and possible browser speech-service processing.
 - Never claim to save recordings; explain that the browser may process microphone audio.
 - Keep phrase audio complete and use a language-matched voice. Do not silently fall back to English speech.
 

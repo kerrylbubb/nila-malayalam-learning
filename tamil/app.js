@@ -15,7 +15,7 @@ const {
   vowelModifiers,
 } = window.NILA_TAMIL_DATA;
 const STORAGE_KEY = "nila-tamil-learning-progress-v1";
-const SITE_LAST_UPDATED = "2027-01-01T15:18:18-08:00";
+const SITE_LAST_UPDATED = "2027-01-01T15:23:59-08:00";
 const app = document.querySelector("#app");
 let progress = loadProgress();
 let activeLesson = null;
@@ -225,8 +225,8 @@ function renderHome() {
       </div>
       <article class="script-callout call-callout">
         <div>
-          <h3>Talk with Maya</h3>
-          <p>Have a flexible voice chat about everyday topics. Maya responds to common intents in your speech.</p>
+          <h3>Talk with Nila</h3>
+          <p>Have a flexible voice chat about everyday topics. Nila responds to common intents in your speech.</p>
         </div>
         <button class="button secondary" id="open-small-talk-call" type="button">${callCompleted ? "Chat again" : "Start chat"}</button>
       </article>
@@ -1215,7 +1215,7 @@ function renderMatchingChallenge() {
 function renderMayaReply(reply) {
   return `
     <article class="maya-message maya-message-maya">
-      <span class="maya-speaker">Maya</span>
+      <span class="maya-speaker">Nila</span>
       <p class="call-line-malayalam" lang="ta">${escapeHtml(reply.line)}</p>
       <p class="call-line-roman">${escapeHtml(reply.roman)}</p>
       <p class="call-line-meaning">${escapeHtml(reply.meaning)}</p>
@@ -1264,7 +1264,7 @@ function handleMayaTranscript(transcript) {
   );
   document.querySelector("#maya-turn-count").textContent = `${mayaConversationTurns.length} turns`;
   history.scrollTop = history.scrollHeight;
-  setMayaConversationFeedback("Maya is replying…");
+  setMayaConversationFeedback("Nila is replying…");
   speakTamil(reply.line, setMayaConversationFeedback);
 }
 
@@ -1277,14 +1277,14 @@ function renderMayaConversation() {
         <button class="back-button" id="exit-lesson" aria-label="Exit conversation">←</button>
         <span class="maya-turn-count" id="maya-turn-count">0 turns</span>
       </div>
-      <section class="call-simulation" aria-label="Voice conversation with Maya">
+      <section class="call-simulation" aria-label="Voice conversation with Nila">
         <div class="call-header">
           <span class="call-status"><span aria-hidden="true"></span> VOICE PRACTICE</span>
-          <span class="call-turn">Maya</span>
+          <span class="call-turn">Nila</span>
         </div>
         <div class="call-stage">
-          <div class="call-avatar" aria-hidden="true">👩🏿</div>
-          <p class="call-person">Maya</p>
+          <div class="call-avatar" aria-hidden="true">👩🏾</div>
+          <p class="call-person">Nila</p>
           <p class="call-person-role">Tamil practice partner</p>
         </div>
         <div class="maya-chat-history" id="maya-chat-history" role="log" aria-live="polite" aria-relevant="additions">
@@ -1292,13 +1292,13 @@ function renderMayaConversation() {
         </div>
         <div class="call-transcript">
           <div class="call-actions">
-            <button class="button secondary" id="talk-to-maya" type="button">🎙️ Talk to Maya</button>
-            <button class="button secondary" id="hear-maya" type="button">🔊 Hear Maya</button>
+            <button class="button secondary" id="talk-to-maya" type="button">🎙️ Talk to Nila</button>
+            <button class="button secondary" id="hear-maya" type="button">🔊 Hear Nila</button>
             <button class="call-end-button" id="end-maya-chat" type="button">End chat</button>
           </div>
           <p class="call-feedback" id="maya-feedback" aria-live="polite"></p>
         </div>
-        <p class="maya-privacy-note">Maya reacts on this device to common topics like greetings, plans, food, and movies; unfamiliar speech may need rephrasing. The browser may process microphone audio with its speech service. Nila doesn't send chat text to an AI or save this conversation.</p>
+        <p class="maya-privacy-note">Nila reacts on this device to common topics like greetings, plans, food, and movies; unfamiliar speech may need rephrasing. The browser may process microphone audio with its speech service. Nila doesn't send chat text to an AI or save this conversation.</p>
       </section>
     </section>`;
   wireExit();
@@ -1307,7 +1307,7 @@ function renderMayaConversation() {
       { word: "", roman: "" },
       {
         button: event.currentTarget,
-        buttonLabel: "🎙️ Talk to Maya",
+        buttonLabel: "🎙️ Talk to Nila",
         instruction: "Listening… speak freely in Tamil.",
         onTranscript: handleMayaTranscript,
         setFeedback: setMayaConversationFeedback,
@@ -1349,8 +1349,8 @@ function renderQuestion() {
           <span class="call-turn">Turn ${questionIndex + 1} of ${questionOrder.length}</span>
         </div>
         <div class="call-stage">
-          <div class="call-avatar" aria-hidden="true">👩🏿</div>
-          <p class="call-person">Maya</p>
+          <div class="call-avatar" aria-hidden="true">👩🏾</div>
+          <p class="call-person">Nila</p>
           <p class="call-person-role">Tamil practice partner</p>
           <div class="call-waveform" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
         </div>
@@ -1597,7 +1597,7 @@ function renderComplete(earnedXp) {
     : activeLesson.activityLabel
       || (activeLesson.matchingPairs ? "pairs matched" : "answers correct");
   const completionSummary = activeLesson.freeConversation
-    ? "You practiced a flexible conversation with Maya."
+    ? "You practiced a flexible conversation with Nila."
     : "Every new word is a step closer to a real conversation.";
   app.innerHTML = `
     <section class="complete-screen">
