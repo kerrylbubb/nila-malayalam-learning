@@ -113,6 +113,10 @@ h1 {
   line-height: 1.65;
 }
 
+.welcome .last-updated {
+  font-size: .8rem;
+}
+
 .path-heading {
   display: flex;
   align-items: end;
