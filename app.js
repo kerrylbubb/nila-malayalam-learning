@@ -555,7 +555,7 @@ const vowelModifiers = [
 ];
 
 const STORAGE_KEY = "nila-learning-progress-v1";
-const SITE_LAST_UPDATED = "2027-01-01";
+const SITE_LAST_UPDATED = "2027-01-01T12:24:37-08:00";
 const app = document.querySelector("#app");
 let progress = loadProgress();
 let activeLesson = null;
@@ -710,7 +710,7 @@ function renderHome() {
     <section class="welcome">
       <p class="eyebrow">A little Malayalam, every day</p>
       <h1>നമസ്കാരം! Hello!</h1>
-      <p class="last-updated">Last Updated: <time datetime="${SITE_LAST_UPDATED}">${new Date(`${SITE_LAST_UPDATED}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })}</time></p>
+      <p class="last-updated">Last Updated: <time datetime="${SITE_LAST_UPDATED}">${new Date(SITE_LAST_UPDATED).toLocaleString("en-US", { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" })}</time></p>
     </section>
     <article class="script-callout">
       <div>
