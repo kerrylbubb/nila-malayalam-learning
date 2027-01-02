@@ -15,7 +15,7 @@ const {
   vowelModifiers,
 } = window.NILA_TAMIL_DATA;
 const STORAGE_KEY = "nila-tamil-learning-progress-v1";
-const SITE_LAST_UPDATED = "2027-01-01T16:16:44-08:00";
+const SITE_LAST_UPDATED = "2027-01-01T16:25:08-08:00";
 const app = document.querySelector("#app");
 let progress = loadProgress();
 let activeLesson = null;
