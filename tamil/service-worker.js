@@ -1,4 +1,4 @@
-const CACHE_NAME = "nila-tamil-static-dd7938cf53bd";
+const CACHE_NAME = "nila-tamil-static-020ef4f704db";
 const CACHE_PREFIX = "nila-tamil-static-";
 const APP_SHELL = [
   "./",

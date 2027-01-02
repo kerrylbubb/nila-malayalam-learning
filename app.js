@@ -555,7 +555,7 @@ const vowelModifiers = [
 ];
 
 const STORAGE_KEY = "nila-learning-progress-v1";
-const SITE_LAST_UPDATED = "2027-01-01T16:44:56-08:00";
+const SITE_LAST_UPDATED = "2027-01-01T17:22:41-08:00";
 const app = document.querySelector("#app");
 let progress = loadProgress();
 let activeLesson = null;
